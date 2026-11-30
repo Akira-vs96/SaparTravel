@@ -1,17 +1,18 @@
 # Архитектура продукта и материалов курса
 
-Версия 31.10.2026. Точки входа: [продукт](../README.md),
+Версия 30.11.2026. Точки входа: [продукт](../README.md),
 [15 лабораторных](labs/README.md), [проверки релиза](verification-results.md).
 
 ## Границы
 
 ```mermaid
 flowchart LR
-  Visitor[Турист / поставщик / администратор] --> Web[React: страницы и компоненты]
-  Web --> Proxy[Nginx / Vite proxy]
+  Visitor[Турист / поставщик / администратор] --> Web[React 19 + Three.js 3D: Nomad Horizon UI]
+  Web --> Proxy[Nginx / Vite proxy / Render]
   Proxy --> API[FastAPI: авторизация и HTTP-контракт]
-  API --> Services[Catalog / Commerce / Engagement / Support]
-  Services --> DB[(PostgreSQL: транзакции и миграции)]
+  API --> Services[Catalog / Commerce / Engagement / Support / Gemini Concierge]
+  Services --> DB[(PostgreSQL 17 / Neon: транзакции и миграции)]
+  Services --> Gemini[Google Gemini API: подбор туров]
   Worker[Worker: резервы и сверка операций] --> Services
   API --> Mail[Mail delivery: транзакционная очередь]
   Mail --> DB
@@ -20,7 +21,7 @@ flowchart LR
   Ops[Внешние probes и backup/restore] --> Proxy
   Ops --> DB
   Course[Инструменты курса] --> GitHub[GitHub: задачи, переходы, CI, deployments]
-  Course --> Model[Локальная модель: только обезличенные карточки]
+  Course --> GeminiCourse[Google Gemini API: evals ЛЗ12 и PM-черновики ЛЗ13]
   Course --> Evidence[Снимки фактов и расчёты ЛЗ]
   Evidence --> Reports[15 отчётов и отдельный дашборд]
 ```

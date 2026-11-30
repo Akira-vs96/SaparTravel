@@ -1361,7 +1361,7 @@ Object.assign(strings, {
     "АЛМАТЫ ХАБЫ · 24 БАҒЫТ",
     "ALMATY HUB · 24 DESTINATIONS",
   ],
-  moodBudget: ["До 250 000 ₸", "250 000 ₸ дейін", "Under 250k ₸"],
+  moodBudget: ["До 450 000 ₸", "450 000 ₸ дейін", "Under 450k ₸"],
   moodWeekend: ["До 5 дней", "5 күнге дейін", "Up to 5 days"],
   moodMountains: ["Горы и природа", "Таулар мен табиғат", "Mountains & Nature"],
   moodOcean: ["Море и острова", "Теңіз және аралдар", "Ocean & Islands"],

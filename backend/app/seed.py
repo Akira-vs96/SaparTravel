@@ -61,10 +61,10 @@ def seed_data(db, payload: dict) -> None:
         db.add(ExperienceImage(experience_id=item.id, position=0, url=item.image_url, alt=item.title))
         db.add(ExperienceService(experience_id=item.id, name="Индивидуальный трансфер",
                                  name_en="Private transfer", name_kk="Жеке трансфер",
-                                 price=15000, currency="KZT", per_person=False))
+                                 price=35000, currency="KZT", per_person=False))
         db.add(ExperienceService(experience_id=item.id, name="Обед в пути",
                                  name_en="Lunch on the route", name_kk="Жолдағы түскі ас",
-                                 price=5000, currency="KZT", per_person=True))
+                                 price=12000, currency="KZT", per_person=True))
         for departure in row.get("departures", [
             {"days_from_today": 14, "capacity": 12, "price": row["price_from"]},
             {"days_from_today": 35, "capacity": 12, "price": row["price_from"]},

@@ -343,7 +343,7 @@
       "destination_slug": "kazakhstan",
       "category": "Nature",
       "duration_days": 4,
-      "price_from": 210000,
+      "price_from": 249000,
       "image_url": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -471,17 +471,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 210000
+          "price": 249000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 230000
+          "price": 249000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 245000
+          "price": 249000
         }
       ],
       "currency": "KZT"
@@ -491,7 +491,7 @@
       "destination_slug": "georgia",
       "category": "Food",
       "duration_days": 4,
-      "price_from": 195000,
+      "price_from": 395000,
       "image_url": "https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -619,17 +619,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 195000
+          "price": 395000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 215000
+          "price": 395000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 230000
+          "price": 395000
         }
       ],
       "currency": "KZT"
@@ -639,7 +639,7 @@
       "destination_slug": "japan",
       "category": "Culture",
       "duration_days": 5,
-      "price_from": 590000,
+      "price_from": 980000,
       "image_url": "https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -782,17 +782,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 590000
+          "price": 980000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 610000
+          "price": 980000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 625000
+          "price": 980000
         }
       ],
       "currency": "KZT"
@@ -802,7 +802,7 @@
       "destination_slug": "indonesia",
       "category": "Beach",
       "duration_days": 5,
-      "price_from": 380000,
+      "price_from": 695000,
       "image_url": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -945,17 +945,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 380000
+          "price": 695000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 400000
+          "price": 695000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 415000
+          "price": 695000
         }
       ],
       "currency": "KZT"
@@ -965,7 +965,7 @@
       "destination_slug": "thailand",
       "category": "Food",
       "duration_days": 3,
-      "price_from": 170000,
+      "price_from": 445000,
       "image_url": "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -1078,17 +1078,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 170000
+          "price": 445000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 190000
+          "price": 445000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 205000
+          "price": 445000
         }
       ],
       "currency": "KZT"
@@ -1098,7 +1098,7 @@
       "destination_slug": "india",
       "category": "Culture",
       "duration_days": 4,
-      "price_from": 255000,
+      "price_from": 485000,
       "image_url": "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -1226,17 +1226,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 255000
+          "price": 485000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 275000
+          "price": 485000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 290000
+          "price": 485000
         }
       ],
       "currency": "KZT"
@@ -1246,7 +1246,7 @@
       "destination_slug": "italy",
       "category": "Food",
       "duration_days": 4,
-      "price_from": 495000,
+      "price_from": 795000,
       "image_url": "https://images.unsplash.com/photo-1464207687429-7505649dae38?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -1374,17 +1374,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 495000
+          "price": 795000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 515000
+          "price": 795000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 530000
+          "price": 795000
         }
       ],
       "currency": "KZT"
@@ -1394,7 +1394,7 @@
       "destination_slug": "france",
       "category": "Culture",
       "duration_days": 4,
-      "price_from": 540000,
+      "price_from": 845000,
       "image_url": "https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -1522,17 +1522,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 540000
+          "price": 845000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 560000
+          "price": 845000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 575000
+          "price": 845000
         }
       ],
       "currency": "KZT"
@@ -1542,7 +1542,7 @@
       "destination_slug": "spain",
       "category": "City",
       "duration_days": 3,
-      "price_from": 310000,
+      "price_from": 620000,
       "image_url": "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -1655,17 +1655,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 310000
+          "price": 620000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 330000
+          "price": 620000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 345000
+          "price": 620000
         }
       ],
       "currency": "KZT"
@@ -1675,7 +1675,7 @@
       "destination_slug": "iceland",
       "category": "Nature",
       "duration_days": 5,
-      "price_from": 845000,
+      "price_from": 1290000,
       "image_url": "https://images.unsplash.com/photo-1504893524553-b855bce32c67?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -1818,17 +1818,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 845000
+          "price": 1290000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 865000
+          "price": 1290000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 880000
+          "price": 1290000
         }
       ],
       "currency": "KZT"
@@ -1838,7 +1838,7 @@
       "destination_slug": "turkey",
       "category": "Adventure",
       "duration_days": 4,
-      "price_from": 340000,
+      "price_from": 525000,
       "image_url": "https://images.unsplash.com/photo-1570939274717-7eda259b50ed?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -1966,17 +1966,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 340000
+          "price": 525000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 360000
+          "price": 525000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 375000
+          "price": 525000
         }
       ],
       "currency": "KZT"
@@ -1986,7 +1986,7 @@
       "destination_slug": "morocco",
       "category": "Culture",
       "duration_days": 4,
-      "price_from": 295000,
+      "price_from": 565000,
       "image_url": "https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -2114,17 +2114,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 295000
+          "price": 565000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 315000
+          "price": 565000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 330000
+          "price": 565000
         }
       ],
       "currency": "KZT"
@@ -2134,7 +2134,7 @@
       "destination_slug": "tanzania",
       "category": "Nature",
       "duration_days": 5,
-      "price_from": 740000,
+      "price_from": 1150000,
       "image_url": "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -2277,17 +2277,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 740000
+          "price": 1150000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 760000
+          "price": 1150000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 775000
+          "price": 1150000
         }
       ],
       "currency": "KZT"
@@ -2297,7 +2297,7 @@
       "destination_slug": "south-africa",
       "category": "Adventure",
       "duration_days": 4,
-      "price_from": 430000,
+      "price_from": 780000,
       "image_url": "https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -2425,17 +2425,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 430000
+          "price": 780000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 450000
+          "price": 780000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 465000
+          "price": 780000
         }
       ],
       "currency": "KZT"
@@ -2445,7 +2445,7 @@
       "destination_slug": "egypt",
       "category": "Culture",
       "duration_days": 4,
-      "price_from": 325000,
+      "price_from": 545000,
       "image_url": "https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -2573,17 +2573,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 325000
+          "price": 545000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 345000
+          "price": 545000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 360000
+          "price": 545000
         }
       ],
       "currency": "KZT"
@@ -2593,7 +2593,7 @@
       "destination_slug": "usa",
       "category": "Adventure",
       "duration_days": 5,
-      "price_from": 760000,
+      "price_from": 1190000,
       "image_url": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -2736,17 +2736,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 760000
+          "price": 1190000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 780000
+          "price": 1190000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 795000
+          "price": 1190000
         }
       ],
       "currency": "KZT"
@@ -2756,7 +2756,7 @@
       "destination_slug": "canada",
       "category": "Nature",
       "duration_days": 4,
-      "price_from": 660000,
+      "price_from": 1080000,
       "image_url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -2884,17 +2884,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 660000
+          "price": 1080000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 680000
+          "price": 1080000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 695000
+          "price": 1080000
         }
       ],
       "currency": "KZT"
@@ -2904,7 +2904,7 @@
       "destination_slug": "mexico",
       "category": "Food",
       "duration_days": 4,
-      "price_from": 345000,
+      "price_from": 640000,
       "image_url": "https://images.unsplash.com/photo-1512813195386-6cf811ad3542?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -3032,17 +3032,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 345000
+          "price": 640000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 365000
+          "price": 640000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 380000
+          "price": 640000
         }
       ],
       "currency": "KZT"
@@ -3052,7 +3052,7 @@
       "destination_slug": "peru",
       "category": "Culture",
       "duration_days": 5,
-      "price_from": 460000,
+      "price_from": 890000,
       "image_url": "https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -3195,17 +3195,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 460000
+          "price": 890000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 480000
+          "price": 890000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 495000
+          "price": 890000
         }
       ],
       "currency": "KZT"
@@ -3215,7 +3215,7 @@
       "destination_slug": "brazil",
       "category": "Beach",
       "duration_days": 4,
-      "price_from": 415000,
+      "price_from": 795000,
       "image_url": "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -3343,17 +3343,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 415000
+          "price": 795000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 435000
+          "price": 795000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 450000
+          "price": 795000
         }
       ],
       "currency": "KZT"
@@ -3363,7 +3363,7 @@
       "destination_slug": "argentina",
       "category": "Adventure",
       "duration_days": 5,
-      "price_from": 630000,
+      "price_from": 1050000,
       "image_url": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -3506,17 +3506,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 630000
+          "price": 1050000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 650000
+          "price": 1050000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 665000
+          "price": 1050000
         }
       ],
       "currency": "KZT"
@@ -3526,7 +3526,7 @@
       "destination_slug": "australia",
       "category": "Beach",
       "duration_days": 5,
-      "price_from": 720000,
+      "price_from": 1160000,
       "image_url": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -3669,17 +3669,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 720000
+          "price": 1160000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 740000
+          "price": 1160000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 755000
+          "price": 1160000
         }
       ],
       "currency": "KZT"
@@ -3689,7 +3689,7 @@
       "destination_slug": "new-zealand",
       "category": "Nature",
       "duration_days": 5,
-      "price_from": 790000,
+      "price_from": 1240000,
       "image_url": "https://images.unsplash.com/photo-1469521669194-babb45599def?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -3832,17 +3832,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 790000
+          "price": 1240000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 810000
+          "price": 1240000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 825000
+          "price": 1240000
         }
       ],
       "currency": "KZT"
@@ -3852,7 +3852,7 @@
       "destination_slug": "costa-rica",
       "category": "Nature",
       "duration_days": 4,
-      "price_from": 395000,
+      "price_from": 725000,
       "image_url": "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1400&q=85",
       "rating": 0,
       "review_count": 0,
@@ -3980,17 +3980,17 @@
         {
           "days_from_today": 14,
           "capacity": 12,
-          "price": 395000
+          "price": 725000
         },
         {
           "days_from_today": 35,
           "capacity": 10,
-          "price": 415000
+          "price": 725000
         },
         {
           "days_from_today": 63,
           "capacity": 14,
-          "price": 430000
+          "price": 725000
         }
       ],
       "currency": "KZT"

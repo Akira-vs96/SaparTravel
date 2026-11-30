@@ -47,7 +47,7 @@ export default function Home() {
 
   const moodFilters = [
     { key: "moodKazakhstan", to: "/explore?destination=kazakhstan" },
-    { key: "moodBudget", to: "/explore?max_price=250000" },
+    { key: "moodBudget", to: "/explore?max_price=450000" },
     { key: "moodWeekend", to: "/explore?duration_max=5" },
     { key: "moodMountains", to: "/explore?category=Nature" },
     { key: "moodOcean", to: "/explore?category=Beach" },
@@ -57,6 +57,13 @@ export default function Home() {
   return (
     <>
       <section className="journey-hero nomad-hero">
+        <Photo
+          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=90"
+          alt={t("heroLocation")}
+          className="nomad-hero-photo"
+          loading="eager"
+          fetchPriority="high"
+        />
         <div className="nomad-hero-bg-glow" aria-hidden="true" />
         <div className="nomad-hero-grid">
           <div className="journey-content nomad-hero-copy">
