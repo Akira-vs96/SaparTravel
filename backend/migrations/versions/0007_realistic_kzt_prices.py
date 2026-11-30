@@ -2,8 +2,8 @@
 from alembic import op
 from sqlalchemy import text
 
-revision = "0007_realistic_kzt_prices"
-down_revision = "0006_outbound_email"
+revision = "0007"
+down_revision = "0006"
 branch_labels = None
 depends_on = None
 
