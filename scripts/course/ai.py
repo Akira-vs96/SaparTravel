@@ -1,12 +1,9 @@
-"""Local LLM experiments with actual server token counts and auditable raw responses."""
+"""Gemini API evaluation experiments with actual token usage and auditable raw responses."""
 import argparse
-from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
-import time
-from urllib.parse import urlsplit
-from urllib.request import Request, urlopen
+from scripts.course.gemini_api import DEFAULT_MODEL, generate as gemini_generate
 
 LABELS = ("catalog", "access", "booking", "operations", "process")
 RULES = {
@@ -25,20 +22,14 @@ def baseline(text):
     return best if scores[best] and list(scores.values()).count(scores[best]) == 1 else "abstain"
 
 
-def generate(messages, *, origin="http://127.0.0.1:18087", model="sapar-pm-qwen", max_tokens=160):
-    parsed = urlsplit(origin)
-    if parsed.scheme != "http" or parsed.hostname not in {"localhost", "127.0.0.1", "::1"} or parsed.username or parsed.password:
-        raise ValueError("This experiment sends sanitized project facts to a local model only")
-    body = {"model": model, "messages": messages, "temperature": 0, "seed": 42,
-            "max_tokens": max_tokens, "stream": False, "response_format": {"type": "json_object"}}
-    started = time.monotonic()
-    with urlopen(Request(origin.rstrip("/") + "/v1/chat/completions", data=json.dumps(body).encode(),
-                         headers={"Content-Type": "application/json"}), timeout=90) as response:
-        value = json.load(response)
-    return {"text": value["choices"][0]["message"]["content"], "usage": value.get("usage"),
-            "model": value.get("model", model), "temperature": 0, "seed": 42,
-            "seconds": round(time.monotonic() - started, 4),
-            "timestamp_utc": datetime.now(timezone.utc).isoformat()}
+def generate(messages, *, model=None, max_tokens=160):
+    """Send sanitized project facts to Google Gemini API (no Ollama / local model)."""
+    schema = {
+        "type": "object",
+        "properties": {"label": {"type": "string", "enum": [*LABELS, "abstain"]}},
+        "required": ["label"],
+    }
+    return gemini_generate(messages, model=model or DEFAULT_MODEL, max_tokens=max_tokens, response_schema=schema)
 
 
 def quality(truth, predicted):
@@ -55,7 +46,7 @@ def quality(truth, predicted):
             "abstentions": predicted.count("abstain"), "per_class": per_class}
 
 
-def evaluate(dataset, directory, *, origin="http://127.0.0.1:18087", model="sapar-pm-qwen"):
+def evaluate(dataset, directory, *, model=None):
     rows = [json.loads(line) for line in dataset.read_text().splitlines() if line.strip()]
     if len(rows) < 30 or len({r["id"] for r in rows}) != len(rows):
         raise ValueError("At least 30 unique evaluation examples are required")
@@ -75,7 +66,7 @@ def evaluate(dataset, directory, *, origin="http://127.0.0.1:18087", model="sapa
                                '"План спринта" -> process. Reply {"label":"..."} only.')
                 result = generate([{"role": "system", "content": system},
                                    {"role": "user", "content": json.dumps({"task": row["text"]}, ensure_ascii=False)}],
-                                  origin=origin, model=model, max_tokens=40)
+                                  model=model, max_tokens=60)
                 try:
                     predicted = json.loads(result["text"])["label"]
                 except (ValueError, KeyError, TypeError):
@@ -89,6 +80,7 @@ def evaluate(dataset, directory, *, origin="http://127.0.0.1:18087", model="sapa
     truth = [r["proposed_label"] for r in rows]
     approved = all(r.get("annotation_status") == "two-human-reviewed" and len(set(r.get("reviewers", []))) >= 2 for r in rows)
     report = {"examples": len(rows), "gold_approved": approved, "certified": approved,
+              "provider": "Google Gemini API",
               "reference_status": "human-reviewed" if approved else "assistant-proposed labels; human annotation pending",
               "diagnostic_metrics": {mode: quality(truth, values) for mode, values in predictions.items()},
               "errors": [{"id": row["id"], "reference": row["proposed_label"],
@@ -108,10 +100,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--output-directory", type=Path, required=True)
-    parser.add_argument("--origin", default="http://127.0.0.1:18087")
-    parser.add_argument("--model", default="sapar-pm-qwen")
+    parser.add_argument("--model", default=DEFAULT_MODEL)
     args = parser.parse_args()
-    result = evaluate(args.dataset, args.output_directory, origin=args.origin, model=args.model)
+    result = evaluate(args.dataset, args.output_directory, model=args.model)
     print(json.dumps({"examples": result["examples"], "gold_approved": result["gold_approved"],
                       "metrics": result["diagnostic_metrics"]}, ensure_ascii=False))
 

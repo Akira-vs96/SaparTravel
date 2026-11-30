@@ -1348,6 +1348,44 @@ Object.assign(strings, {
     "Бұл шарттардың барлығына сай тур табылмады. Күндерді, бюджетті немесе бағытты өзгертіп көріңіз.",
     "No trips currently match all of those preferences. Try changing the dates, budget, or destination.",
   ],
+  themeLight: ["Светлая тема", "Ашық тақырып", "Light theme"],
+  themeDark: ["Тёмная тема", "Қараңғы тақырып", "Dark theme"],
+  heroAiCta: ["ИИ-подбор Gemini", "Gemini ЖИ таңдау", "Gemini AI Concierge"],
+  heroGlobeHint: [
+    "Вращайте 3D-глобус · маршруты из Алматы",
+    "3D-глобусты айналдырыңыз · Алматыдан бағыттар",
+    "Drag 3D globe · routes from Almaty",
+  ],
+  heroHubBadge: [
+    "ХАБ АЛМАТЫ · 24 НАПРАВЛЕНИЯ",
+    "АЛМАТЫ ХАБЫ · 24 БАҒЫТ",
+    "ALMATY HUB · 24 DESTINATIONS",
+  ],
+  moodBudget: ["До 250 000 ₸", "250 000 ₸ дейін", "Under 250k ₸"],
+  moodWeekend: ["До 5 дней", "5 күнге дейін", "Up to 5 days"],
+  moodMountains: ["Горы и природа", "Таулар мен табиғат", "Mountains & Nature"],
+  moodOcean: ["Море и острова", "Теңіз және аралдар", "Ocean & Islands"],
+  moodGastro: ["Гастротуры", "Гастротурлар", "Food & Wine"],
+  moodKazakhstan: ["По Казахстану", "Қазақстан бойынша", "Across Kazakhstan"],
+  aiBannerEyebrow: ["GEMINI AI · 3D ПРОСТРАНСТВО", "GEMINI AI · 3D КЕҢІСТІК", "GEMINI AI · 3D EXPERIENCE"],
+  aiBannerTitle: [
+    "Опишите мечту своими словами — Gemini подберёт маршрут",
+    "Арманыңызды өз сөзіңізбен жазыңыз — Gemini бағыт таңдайды",
+    "Describe your dream trip — Gemini finds the route",
+  ],
+  aiBannerText: [
+    "Укажите бюджет, даты, компанию и настроение. ИИ преобразует запрос в точные фильтры по реальному каталогу с ценами в KZT и свободными местами.",
+    "Бюджетті, күндерді және қалауыңызды жазыңыз. ЖИ нақты каталогтан KZT бағасымен және бос орындармен тур таңдайды.",
+    "Share your budget, dates, group size and mood. AI translates your words into live catalog filters with real KZT pricing and seat availability.",
+  ],
+  compareBarSelected: ["К сравнению", "Салыстыруға", "Selected to compare"],
+  compareBarOpen: ["Сравнить туры", "Турларды салыстыру", "Compare trips"],
+  compareBarClear: ["Очистить", "Тазалау", "Clear"],
+  assistantPromptKz: [
+    "Покажи горные туры по Казахстану на 3–5 дней для двоих",
+    "Қазақстан бойынша екі адамға 3–5 күндік тау турларын көрсет",
+    "Show mountain trips in Kazakhstan for 3–5 days for two",
+  ],
 });
 export const LANGUAGES = ["ru", "kk", "en"];
 export const CONTINENTS = [
@@ -1379,12 +1417,13 @@ export const money = (amount, lang = "ru", currency = "KZT") =>
     maximumFractionDigits: 2,
     currencyDisplay: "narrowSymbol",
   }).format(Number(amount || 0));
-const DISPLAY_RATES = { USD: 500, RUB: 5.5 };
+const DISPLAY_RATES = { USD: 500, EUR: 545, RUB: 5.5 };
 export const priceBreakdown = (amount, lang = "ru") => {
   const value = Number(amount || 0);
   return {
     primary: money(value, lang, "KZT"),
     usd: money(value / DISPLAY_RATES.USD, "en", "USD"),
+    eur: money(value / DISPLAY_RATES.EUR, "en", "EUR"),
     rub: money(value / DISPLAY_RATES.RUB, "ru", "RUB"),
   };
 };

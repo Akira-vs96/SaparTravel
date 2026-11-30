@@ -1,0 +1,10 @@
+{
+  "captured_at_utc": "2026-11-27T07:22:59.882519Z",
+  "source": "https://github.com/users/Akira-vs96/projects/2",
+  "source_method": "Authenticated, read-only GitHub Project API via gh project view",
+  "finding": "The project uses WBS increments rather than calendar GitHub Iterations; the team is to confirm actual sprint dates separately. The two October report windows therefore cannot be represented as confirmed sprints.",
+  "source_excerpts": [
+    "Кандидаты по WBS для первого инкремента: ST-01–ST-04 и ST-07. Это предложение для обсуждения, не запись о фактически проведённом планировании. Объём спринта подтверждается командой с учётом доступности и WIP; никакие задачи не переводятся в In progress до реального старта.",
+    "В текстовом поле `Iteration` доски указан инкремент WBS, поскольку в проекте пока не настроены календарные GitHub Iterations: Инкремент 1 — недели 1–4 (28.09–25.10.2026), Инкремент 2 — недели 5–8 (26.10–22.11.2026), После MVP — вне текущего 12-недельного объёма. Конкретные даты спринтов команда подтверждает отдельно."
+  ]
+}

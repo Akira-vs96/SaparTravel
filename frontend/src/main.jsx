@@ -18,6 +18,7 @@ import Password from "./pages/Password";
 import Recommendations from "./pages/Recommendations";
 import Assistant from "./pages/Assistant";
 import "./styles.css";
+import "./nomad-theme.css";
 
 function About() {
   const { t } = useApp();

@@ -2,10 +2,11 @@ import React, { useEffect, useRef, useState } from "react";
 import { LoaderCircle, RotateCcw, Send, Sparkles } from "lucide-react";
 import { api } from "../api";
 import { useApp } from "../context";
-import { PageHeading } from "../components/common";
 import TourCard from "../components/TourCard";
+import MountainTerrain3D from "../components/MountainTerrain3D";
 
 const suggestions = [
+  "assistantPromptKz",
   "assistantPromptBudget",
   "assistantPromptNature",
   "assistantPromptBeach",
@@ -40,7 +41,10 @@ export default function Assistant() {
     if (filters.duration_max) values.push(`${t("assistantFilterDuration")}: ${filters.duration_max}`);
     if (filters.travelers) values.push(`${t("assistantFilterTravelers")}: ${filters.travelers}`);
     if (filters.destination_slug) {
-      const destination = filters.destination_slug.split("-").map((word) => word === "usa" ? "USA" : word).join(" ");
+      const destination = filters.destination_slug
+        .split("-")
+        .map((word) => (word === "usa" ? "USA" : word))
+        .join(" ");
       values.push(`${t("assistantFilterDestination")}: ${destination}`);
     }
     if (filters.date_from || filters.date_to) {
@@ -64,9 +68,12 @@ export default function Assistant() {
       { role: "user", content },
     ].slice(-10);
     while (history[0]?.role === "assistant") history.shift();
-    const currentFilters = [...messages].reverse().find(
-      (message) => message.role === "assistant" && !message.welcome && message.filters,
-    )?.filters;
+    const currentFilters = [...messages]
+      .reverse()
+      .find(
+        (message) =>
+          message.role === "assistant" && !message.welcome && message.filters,
+      )?.filters;
     setMessages((current) => [...current, userMessage]);
     setDraft("");
     setBusy(true);
@@ -103,68 +110,100 @@ export default function Assistant() {
 
   return (
     <div className="page-container assistant-page">
-      <PageHeading
-        eyebrow="SAPAR / GEMINI"
-        title={t("assistantTitle")}
-        text={t("assistantIntro")}
-      />
+      <section className="assistant-hero-3d">
+        <MountainTerrain3D className="assistant-hero-terrain" />
+        <div className="assistant-hero-copy">
+          <p className="eyebrow ai-3d-eyebrow">
+            <Sparkles size={14} /> SAPAR / GEMINI API
+          </p>
+          <h1>{t("assistantTitle")}</h1>
+          <p>{t("assistantIntro")}</p>
+        </div>
+      </section>
+
       <p className="assistant-disclosure">{t("assistantPrivacy")}</p>
 
       <section className="surface assistant-panel" aria-label={t("assistantTitle")}>
         <div className="assistant-panel-heading">
           <div className="assistant-identity">
-            <span className="assistant-mark"><Sparkles size={19} /></span>
+            <span className="assistant-mark">
+              <Sparkles size={19} />
+            </span>
             <div>
               <strong>{t("assistantNav")}</strong>
-              <small>Gemini · SaparTravel</small>
+              <small>Google Gemini API · SaparTravel</small>
             </div>
           </div>
-          <button className="button secondary small" type="button" onClick={reset} disabled={busy}>
+          <button
+            className="button secondary small"
+            type="button"
+            onClick={reset}
+            disabled={busy}
+          >
             <RotateCcw size={15} /> {t("assistantNewChat")}
           </button>
         </div>
 
-        <div className="assistant-messages" aria-live="polite" aria-relevant="additions text">
+        <div
+          className="assistant-messages"
+          aria-live="polite"
+          aria-relevant="additions text"
+        >
           {messages.map((message) => (
             <div className={`assistant-turn ${message.role}`} key={message.id}>
               {message.welcome ? (
                 <div className="assistant-bubble">{t("assistantWelcome")}</div>
               ) : (
                 <>
-                  <div className={`assistant-bubble${message.error ? " is-error" : ""}`}>
+                  <div
+                    className={`assistant-bubble${message.error ? " is-error" : ""}`}
+                  >
                     {message.content}
                   </div>
-                  {!message.error && message.filters && (() => {
-                    const summary = filterSummary(message.filters);
-                    return (
-                      <div className="assistant-applied-filters">
-                        <strong>{t("assistantAppliedFiltersTitle")}</strong>
-                        {summary.length ? (
-                          <ul>{summary.map((value) => <li key={value}>{value}</li>)}</ul>
-                        ) : <p>{t("assistantNoFilters")}</p>}
-                        <small>{t("assistantAppliedFiltersHint")}</small>
-                      </div>
-                    );
-                  })()}
+                  {!message.error &&
+                    message.filters &&
+                    (() => {
+                      const summary = filterSummary(message.filters);
+                      return (
+                        <div className="assistant-applied-filters">
+                          <strong>{t("assistantAppliedFiltersTitle")}</strong>
+                          {summary.length ? (
+                            <ul>
+                              {summary.map((value) => (
+                                <li key={value}>{value}</li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <p>{t("assistantNoFilters")}</p>
+                          )}
+                          <small>{t("assistantAppliedFiltersHint")}</small>
+                        </div>
+                      );
+                    })()}
                   {message.items?.length > 0 && (
                     <div className="assistant-results">
                       <h2>{t("assistantToursFound")}</h2>
                       <div className="tour-grid">
-                        {message.items.map((tour) => <TourCard key={tour.id} tour={tour} />)}
+                        {message.items.map((tour) => (
+                          <TourCard key={tour.id} tour={tour} />
+                        ))}
                       </div>
                     </div>
                   )}
                   {message.search && message.items?.length === 0 && (
-                    <p className="assistant-no-matches">{t("assistantNoMatches")}</p>
+                    <p className="assistant-no-matches">
+                      {t("assistantNoMatches")}
+                    </p>
                   )}
                 </>
               )}
             </div>
           ))}
           {busy && (
-            <div className="assistant-turn assistant" role="status">
+            <div className="assistant-turn assistant">
               <div className="assistant-bubble assistant-loading">
-                <LoaderCircle className="spin" size={17} /> {t("assistantThinking")}
+                <LoaderCircle size={17} className="spin" />{" "}
+                {t("assistantThinking")}
               </div>
             </div>
           )}
@@ -172,9 +211,15 @@ export default function Assistant() {
         </div>
 
         {messages.length === 1 && (
-          <div className="assistant-suggestions" aria-label={t("assistantTitle")}>
+          <div className="assistant-suggestions">
             {suggestions.map((key) => (
-              <button key={key} type="button" onClick={() => send(t(key))} disabled={busy}>
+              <button
+                type="button"
+                key={key}
+                className="assistant-chip"
+                onClick={() => send(t(key))}
+                disabled={busy}
+              >
                 {t(key)}
               </button>
             ))}
@@ -188,17 +233,20 @@ export default function Assistant() {
             send();
           }}
         >
-          <textarea
+          <input
             ref={inputRef}
-            value={draft}
-            onChange={(event) => setDraft(event.target.value.slice(0, 1200))}
+            aria-label={t("assistantInputLabel")}
             placeholder={t("assistantPlaceholder")}
-            maxLength={1200}
-            rows={2}
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            maxLength={400}
             disabled={busy}
-            aria-label={t("assistantPlaceholder")}
           />
-          <button className="button primary" type="submit" disabled={busy || !draft.trim()}>
+          <button
+            className="button primary"
+            type="submit"
+            disabled={busy || !draft.trim()}
+          >
             <Send size={17} /> {t("assistantSend")}
           </button>
         </form>

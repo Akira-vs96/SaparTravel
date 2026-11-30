@@ -74,13 +74,19 @@ def generate(messages, *, model=None, max_tokens=300, response_schema=None):
                       headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
                       method="POST")
     started = time.monotonic()
-    try:
-        with urlopen(request, timeout=90) as response:
-            value = json.loads(response.read(1_000_000).decode("utf-8"))
-    except HTTPError as exc:
-        raise RuntimeError(f"Gemini API request failed with HTTP {exc.code}; no report was certified") from None
-    except (URLError, TimeoutError, OSError, UnicodeDecodeError, json.JSONDecodeError):
-        raise RuntimeError("Gemini API request failed due to a network or response error; no report was certified") from None
+    value = None
+    for attempt in range(4):
+        try:
+            with urlopen(request, timeout=90) as response:
+                value = json.loads(response.read(1_000_000).decode("utf-8"))
+            break
+        except HTTPError as exc:
+            if exc.code == 429 and attempt < 3:
+                time.sleep(2 ** (attempt + 1))
+                continue
+            raise RuntimeError(f"Gemini API request failed with HTTP {exc.code}; no report was certified") from None
+        except (URLError, TimeoutError, OSError, UnicodeDecodeError, json.JSONDecodeError):
+            raise RuntimeError("Gemini API request failed due to a network or response error; no report was certified") from None
 
     try:
         text = value["candidates"][0]["content"]["parts"][0]["text"]

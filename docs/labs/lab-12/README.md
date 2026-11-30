@@ -66,8 +66,6 @@ Gemini usage metadata измерил в среднем 1,184 input + 106 output 
 
 ```bash
 .venv/bin/python -m scripts.course.practice --check
-.venv/bin/python -m scripts.course.local_model --directory /tmp/sapar-model --serve
-# Второй терминал:
 .venv/bin/python -m scripts.course.ai --dataset evals/pm-routing/dataset.jsonl --output-directory test-results/evals
 .venv/bin/python -m scripts.course.travel_assistant_eval
 ```

@@ -32,6 +32,29 @@ export function AppProvider({ children }) {
     const stored = readStorage("sapar-language", "ru");
     return LANGUAGES.includes(stored) ? stored : "ru";
   });
+  const [theme, setThemeState] = useState(() => {
+    const stored = readStorage("sapar-theme", "light");
+    return stored === "dark" ? "dark" : "light";
+  });
+  const [displayCurrency, setDisplayCurrencyState] = useState(() => {
+    const stored = readStorage("sapar-currency", "KZT");
+    return ["KZT", "USD", "EUR"].includes(stored) ? stored : "KZT";
+  });
+  const toggleTheme = useCallback(() => {
+    setThemeState((current) => {
+      const next = current === "dark" ? "light" : "dark";
+      writeStorage("sapar-theme", next);
+      return next;
+    });
+  }, []);
+  const setDisplayCurrency = useCallback((value) => {
+    if (!["KZT", "USD", "EUR"].includes(value)) return;
+    setDisplayCurrencyState(value);
+    writeStorage("sapar-currency", value);
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
   const [token, setToken] = useState(() => readStorage("sapar-token"));
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(Boolean(token));
@@ -260,6 +283,14 @@ export function AppProvider({ children }) {
       value={{
         lang,
         setLang,
+        theme,
+        toggleTheme,
+        displayCurrency,
+        setDisplayCurrency,
+        clearCompare: () => {
+          setComparison([]);
+          writeStorage("sapar-compare", "[]");
+        },
         t,
         token,
         user,

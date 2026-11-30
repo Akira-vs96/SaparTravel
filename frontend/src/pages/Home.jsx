@@ -7,20 +7,33 @@ import {
   Mountain,
   Search,
   ShieldCheck,
+  Sparkles,
   UsersRound,
   Utensils,
   Waves,
   Building2,
   Landmark,
   Globe2,
+  MapPin,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useApp } from "../context";
 import { CATEGORIES } from "../i18n";
 import { Photo, ResourceState, useResource } from "../components/common";
 import TourCard from "../components/TourCard";
+import TravelGlobe3D from "../components/TravelGlobe3D";
+import MountainTerrain3D from "../components/MountainTerrain3D";
 
 const categoryIcons = [Mountain, Landmark, Compass, Utensils, Waves, Building2];
+
+const QUICK_HUBS = [
+  { slug: "kazakhstan", label: "Almaty · KZ" },
+  { slug: "georgia", label: "Tbilisi · GE" },
+  { slug: "japan", label: "Kyoto · JP" },
+  { slug: "indonesia", label: "Bali · ID" },
+  { slug: "italy", label: "Tuscany · IT" },
+];
+
 export default function Home() {
   const { lang, t } = useApp();
   const navigate = useNavigate();
@@ -31,41 +44,66 @@ export default function Home() {
     `/experiences?lang=${lang}&page_size=6&sort=recommended`,
   );
   const destinations = useResource(`/destinations?lang=${lang}`);
+
+  const moodFilters = [
+    { key: "moodKazakhstan", to: "/explore?destination=kazakhstan" },
+    { key: "moodBudget", to: "/explore?max_price=250000" },
+    { key: "moodWeekend", to: "/explore?duration_max=5" },
+    { key: "moodMountains", to: "/explore?category=Nature" },
+    { key: "moodOcean", to: "/explore?category=Beach" },
+    { key: "moodGastro", to: "/explore?category=Food" },
+  ];
+
   return (
     <>
-      <section className="journey-hero">
-        <Photo
-          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=90"
-          alt={t("heroLocation")}
-          loading="eager"
-          fetchPriority="high"
-        />
-        <div className="journey-overlay" />
-        <div className="journey-content">
-          <p className="hero-eyebrow">
-            <span /> {t("journeyLabel")}
-          </p>
-          <h1>
-            {t("journeyTitle")}
-            <br />
-            <em>{t("journeyAccent")}</em>
-          </h1>
-          <p>{t("journeyText")}</p>
-          <Link to="/explore" className="button primary">
-            {t("findTrip")} <ArrowUpRight size={19} />
-          </Link>
-        </div>
-        <div className="hero-location">
-          <MapPinIcon />{" "}
-          <span>
-            {t("heroLocation")}
-            <small>{t("demoShort")}</small>
-          </span>
-        </div>
-        <div className="hero-index">
-          <span>01</span> / 24
+      <section className="journey-hero nomad-hero">
+        <div className="nomad-hero-bg-glow" aria-hidden="true" />
+        <div className="nomad-hero-grid">
+          <div className="journey-content nomad-hero-copy">
+            <p className="hero-eyebrow">
+              <span /> {t("heroHubBadge")}
+            </p>
+            <h1>
+              {t("journeyTitle")}
+              <br />
+              <em>{t("journeyAccent")}</em>
+            </h1>
+            <p className="hero-lead">{t("journeyText")}</p>
+            <div className="hero-cta-row">
+              <Link to="/explore" className="button primary">
+                {t("findTrip")} <ArrowUpRight size={19} />
+              </Link>
+              <Link to="/assistant" className="button hero-glass-btn">
+                <Sparkles size={17} /> {t("heroAiCta")}
+              </Link>
+            </div>
+            <div className="hero-hub-pills" aria-label={t("destinations")}>
+              {QUICK_HUBS.map((hub) => (
+                <Link
+                  key={hub.slug}
+                  to={`/explore?destination=${hub.slug}`}
+                  className="hero-hub-pill"
+                >
+                  <MapPin size={13} />
+                  {hub.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="nomad-hero-stage">
+            <TravelGlobe3D />
+            <div className="globe-hud-card">
+              <span className="globe-hud-dot" />
+              <div>
+                <strong>43.22° N · 76.85° E</strong>
+                <small>{t("heroGlobeHint")}</small>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
+
       <div className="journey-search-wrap">
         <form
           className="journey-search"
@@ -122,7 +160,15 @@ export default function Home() {
             {t("search")}
           </button>
         </form>
+        <div className="mood-filter-strip">
+          {moodFilters.map((chip) => (
+            <Link key={chip.key} to={chip.to} className="mood-chip">
+              {t(chip.key)}
+            </Link>
+          ))}
+        </div>
       </div>
+
       <section className="section category-section">
         <div className="section-heading">
           <div>
@@ -139,7 +185,7 @@ export default function Home() {
             return (
               <Link key={category} to={`/explore?category=${category}`}>
                 <span className="category-icon">
-                  <Icon size={26} strokeWidth={1.5} />
+                  <Icon size={25} strokeWidth={1.6} />
                 </span>
                 <span>{t(category)}</span>
                 <ArrowUpRight size={16} />
@@ -148,6 +194,7 @@ export default function Home() {
           })}
         </div>
       </section>
+
       <section className="section home-trips">
         <div className="section-heading">
           <div>
@@ -169,6 +216,32 @@ export default function Home() {
           )}
         </ResourceState>
       </section>
+
+      <section className="section ai-3d-spotlight">
+        <div className="ai-3d-card">
+          <MountainTerrain3D className="ai-3d-backdrop" />
+          <div className="ai-3d-content">
+            <p className="eyebrow ai-3d-eyebrow">
+              <Sparkles size={14} /> {t("aiBannerEyebrow")}
+            </p>
+            <h2>{t("aiBannerTitle")}</h2>
+            <p>{t("aiBannerText")}</p>
+            <div className="ai-3d-actions">
+              <Link to="/assistant" className="button primary">
+                <Sparkles size={17} /> {t("heroAiCta")}
+                <ArrowUpRight size={18} />
+              </Link>
+              <Link
+                className="button hero-glass-btn"
+                to="/recommendations?budget=500000&duration_max=7&travelers=1"
+              >
+                {t("findMatch")}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="section destinations-section" id="destinations">
         <div className="section-heading">
           <div>
@@ -184,7 +257,7 @@ export default function Home() {
             <div className="destination-grid">
               {data.items
                 .filter((item) => item.tour_count > 0)
-                .slice(0, 4)
+                .slice(0, 6)
                 .map((destination) => (
                   <Link
                     className="destination-card"
@@ -206,20 +279,7 @@ export default function Home() {
           )}
         </ResourceState>
       </section>
-      <section className="section recommendation-teaser">
-        <div>
-          <p className="eyebrow">{t("yourPace")}</p>
-          <h2>{t("recommendations")}</h2>
-          <p>{t("recommendationsText")}</p>
-        </div>
-        <Link
-          className="button dark"
-          to="/recommendations?budget=500000&duration_max=7&travelers=1"
-        >
-          {t("findMatch")}
-          <ArrowUpRight size={19} />
-        </Link>
-      </section>
+
       <section className="how-section">
         <div className="how-intro">
           <span className="tiny-star">✳</span>
@@ -242,20 +302,5 @@ export default function Home() {
         </div>
       </section>
     </>
-  );
-}
-function MapPinIcon() {
-  return (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-    >
-      <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
-      <circle cx="12" cy="10" r="2.5" />
-    </svg>
   );
 }

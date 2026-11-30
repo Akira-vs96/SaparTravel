@@ -4,22 +4,41 @@ import {
   Compass,
   Heart,
   Menu,
+  Moon,
+  Sun,
   UserRound,
   X,
   GitCompareArrows,
   Bell,
+  Sparkles,
 } from "lucide-react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useApp } from "../context";
 
 export default function Layout() {
-  const { user, lang, setLang, t, logout, comparison } = useApp();
+  const {
+    user,
+    lang,
+    setLang,
+    theme,
+    toggleTheme,
+    displayCurrency,
+    setDisplayCurrency,
+    t,
+    logout,
+    comparison,
+    clearCompare,
+  } = useApp();
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
   useEffect(() => {
     setMenuOpen(false);
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [location.pathname]);
+
+  const showFloatingCompare =
+    comparison.length > 0 && location.pathname !== "/compare";
+
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">
@@ -29,19 +48,31 @@ export default function Layout() {
         <div className="header-inner">
           <Link className="brand" to="/" aria-label="SaparTravel">
             <span className="brand-mark">
-              <Compass size={23} strokeWidth={1.7} />
+              <Compass size={22} strokeWidth={1.8} />
             </span>
             sapar<span className="brand-light">travel</span>
             <span className="brand-dot">.</span>
           </Link>
           <nav className="desktop-nav" aria-label={t("menu")}>
             <NavLink to="/explore">{t("explore")}</NavLink>
-            <NavLink to="/assistant">{t("assistantNav")}</NavLink>
+            <NavLink to="/assistant" className="nav-ai-pill">
+              <Sparkles size={14} /> {t("assistantNav")}
+            </NavLink>
             <a href="/#destinations">{t("destinations")}</a>
             <NavLink to="/about">{t("about")}</NavLink>
             <NavLink to="/support">{t("support")}</NavLink>
           </nav>
           <div className="header-actions">
+            <select
+              className="language-select currency-select desktop-only"
+              value={displayCurrency}
+              onChange={(event) => setDisplayCurrency(event.target.value)}
+              aria-label="Currency"
+            >
+              <option value="KZT">₸ KZT</option>
+              <option value="USD">$ USD</option>
+              <option value="EUR">€ EUR</option>
+            </select>
             <select
               className="language-select"
               value={lang}
@@ -52,6 +83,15 @@ export default function Layout() {
               <option value="kk">ҚАЗ</option>
               <option value="en">EN</option>
             </select>
+            <button
+              type="button"
+              className="icon-button theme-toggle"
+              onClick={toggleTheme}
+              aria-label={t(theme === "dark" ? "themeLight" : "themeDark")}
+              title={t(theme === "dark" ? "themeLight" : "themeDark")}
+            >
+              {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
+            </button>
             <Link
               className="icon-button desktop-only"
               to="/compare"
@@ -121,6 +161,31 @@ export default function Layout() {
       <main id="main-content">
         <Outlet />
       </main>
+      {showFloatingCompare && (
+        <aside className="floating-compare-bar" aria-label={t("compare")}>
+          <div className="floating-compare-info">
+            <GitCompareArrows size={18} />
+            <strong>
+              {t("compareBarSelected")}: {comparison.length}/3
+            </strong>
+            <span className="floating-compare-titles">
+              {comparison.map((item) => item.title).join(" · ")}
+            </span>
+          </div>
+          <div className="floating-compare-actions">
+            <button
+              type="button"
+              className="button small secondary"
+              onClick={clearCompare}
+            >
+              {t("compareBarClear")}
+            </button>
+            <Link to="/compare" className="button small primary">
+              {t("compareBarOpen")} <ArrowUpRight size={15} />
+            </Link>
+          </div>
+        </aside>
+      )}
       <footer className="site-footer">
         <div className="footer-main">
           <div>
@@ -133,6 +198,9 @@ export default function Layout() {
           <nav>
             <Link to="/explore">
               {t("explore")} <ArrowUpRight size={14} />
+            </Link>
+            <Link to="/assistant">
+              {t("assistantNav")} <ArrowUpRight size={14} />
             </Link>
             <Link to="/bookings">
               {t("bookings")} <ArrowUpRight size={14} />
@@ -149,9 +217,11 @@ export default function Layout() {
           </nav>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} SaparTravel</span>
+          <span>© {new Date().getFullYear()} SaparTravel · Nomad Horizon</span>
           <span>{t("footerText")}</span>
-          <span>KZT · {lang.toUpperCase()}</span>
+          <span>
+            {displayCurrency} · {lang.toUpperCase()}
+          </span>
         </div>
       </footer>
     </div>
