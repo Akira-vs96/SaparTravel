@@ -64,7 +64,7 @@ export default function Layout() {
           </nav>
           <div className="header-actions">
             <select
-              className="language-select currency-select desktop-only"
+              className="currency-select desktop-only"
               value={displayCurrency}
               onChange={(event) => setDisplayCurrency(event.target.value)}
               aria-label="Currency"

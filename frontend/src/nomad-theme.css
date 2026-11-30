@@ -71,7 +71,16 @@ body {
 }
 
 .currency-select {
-  min-width: 76px;
+  min-width: 78px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .theme-toggle {
