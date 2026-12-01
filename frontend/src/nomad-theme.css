@@ -719,6 +719,19 @@ body {
 
 /* Responsive */
 @media (max-width: 960px) {
+  .header-inner {
+    padding: 0 16px !important;
+    gap: 10px !important;
+  }
+  .header-actions {
+    gap: 6px !important;
+  }
+  .header-actions .language-select,
+  .header-actions .currency-select {
+    min-width: 54px !important;
+    padding: 0 6px !important;
+    font-size: 12px !important;
+  }
   .nomad-hero-grid {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -736,18 +749,6 @@ body {
 }
 
 @media (max-width: 640px) {
-  .header-inner {
-    padding: 0 14px !important;
-    gap: 8px !important;
-  }
-  .header-actions {
-    gap: 6px !important;
-  }
-  .header-actions .language-select {
-    min-width: 54px !important;
-    padding: 0 6px !important;
-    font-size: 12px !important;
-  }
   .journey-hero.nomad-hero {
     padding: 36px 16px 80px !important;
   }
