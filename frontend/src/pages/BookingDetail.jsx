@@ -399,14 +399,6 @@ function Detail({ booking, reload, management }) {
             <div className="document-actions">
               <button
                 disabled={!paid}
-                className="button primary"
-                onClick={() => doc("ticket.pdf", `${booking.reference}-ticket.pdf`)}
-              >
-                <FileText size={16} />
-                {t("downloadPdfTicket")}
-              </button>
-              <button
-                disabled={!paid}
                 className="button secondary"
                 onClick={() => doc("confirmation", `${booking.reference}.html`)}
               >
@@ -420,6 +412,14 @@ function Detail({ booking, reload, management }) {
               >
                 <CalendarDays size={16} />
                 {t("addCalendar")}
+              </button>
+              <button
+                disabled={!paid}
+                className="button primary"
+                onClick={() => doc("ticket.pdf", `${booking.reference}-ticket.pdf`)}
+              >
+                <FileText size={16} />
+                {t("downloadPdfTicket")}
               </button>
               <Link
                 className="button secondary"
