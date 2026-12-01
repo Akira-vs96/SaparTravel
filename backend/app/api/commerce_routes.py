@@ -15,6 +15,7 @@ from app.core.security import Admin, CurrentUser, DbSession, Manager
 from app.domain.models import Booking, CategoryRecord, Experience, PaymentAttempt, PromoCode, Refund
 from app.services.catalog_service import booking_data, money, payment_data, refund_data
 from app.services import commerce_service as commerce
+from app.services.ticket_pdf import render_ticket_pdf
 
 router = APIRouter()
 
@@ -262,32 +263,34 @@ def confirmation(booking_id: str, user: CurrentUser, db: DbSession, lang: Langua
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SaparTravel · {escape(item.reference)}</title>
   <style>
-    :root {{ color-scheme: light; --ink:#173d35; --muted:#718078; --line:#dfe6df; --accent:#ed795d; --soft:#f3f6f1; }}
+    :root {{ color-scheme: light; --ink:#0f2942; --muted:#475569; --line:#e2e8f0; --accent:#0284c7; --gold:#c2822a; --soft:#f1f5f9; }}
     * {{ box-sizing:border-box; }}
-    body {{ margin:0; background:#eef2ed; color:var(--ink); font:14px/1.55 Arial, sans-serif; }}
-    .sheet {{ max-width:860px; margin:40px auto; padding:48px; background:#fff; box-shadow:0 12px 40px rgba(23,61,53,.12); }}
-    .top {{ display:flex; justify-content:space-between; gap:24px; align-items:flex-start; border-bottom:1px solid var(--line); padding-bottom:28px; }}
-    .brand {{ color:var(--ink); font-size:25px; font-weight:800; letter-spacing:-.04em; }}
-    .brand span {{ color:var(--accent); }}
-    .eyebrow {{ color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }}
-    h1 {{ margin:34px 0 8px; font-size:34px; letter-spacing:-.04em; }}
-    h2 {{ margin:0 0 8px; font-size:20px; }}
+    body {{ margin:0; background:#f8fafc; color:var(--ink); font:14px/1.55 "Plus Jakarta Sans", Arial, sans-serif; }}
+    .sheet {{ max-width:860px; margin:36px auto; padding:0 0 40px; background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 20px 56px rgba(15,41,66,.12); border:1px solid var(--line); }}
+    .top {{ display:flex; justify-content:space-between; gap:24px; align-items:flex-start; background:linear-gradient(135deg,#071526,#0f2942); color:#fff; padding:34px 44px; border-bottom:4px solid var(--accent); }}
+    .brand {{ color:#fff; font-size:26px; font-weight:800; letter-spacing:-.04em; }}
+    .brand span {{ color:#eab308; }}
+    .eyebrow {{ color:#7dd3fc; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }}
+    .sheet > *:not(.top) {{ margin-left:44px; margin-right:44px; }}
+    h1 {{ margin:30px 0 8px; font-size:30px; letter-spacing:-.03em; color:#0f172a; }}
+    h2 {{ margin:0 0 8px; font-size:19px; color:#0f2942; }}
     p {{ margin:6px 0; }}
     .reference {{ text-align:right; }}
-    .badge {{ display:inline-block; margin-top:10px; padding:6px 11px; border-radius:999px; background:#e4f2e8; color:#237044; font-size:12px; font-weight:700; }}
-    .hero {{ display:grid; grid-template-columns:1.4fr 1fr; gap:18px; margin:28px 0; }}
-    .card {{ border:1px solid var(--line); border-radius:14px; padding:20px; }}
+    .badge {{ display:inline-block; margin-top:10px; padding:6px 12px; border-radius:999px; background:#0284c7; color:#fff; font-size:11.5px; font-weight:700; }}
+    .hero {{ display:grid; grid-template-columns:1.4fr 1fr; gap:18px; margin-top:24px; margin-bottom:24px; }}
+    .card {{ border:1px solid var(--line); border-radius:14px; padding:20px; background:#f8fafc; }}
     .muted {{ color:var(--muted); }}
     .facts {{ display:grid; grid-template-columns:1fr 1fr; gap:14px 24px; margin-top:16px; }}
-    .fact strong {{ display:block; margin-top:2px; }}
+    .fact strong {{ display:block; margin-top:2px; color:#0f172a; }}
     table {{ width:100%; margin-top:14px; border-collapse:collapse; }}
     th,td {{ padding:12px 8px; border-bottom:1px solid var(--line); text-align:left; }}
     th {{ color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.08em; }}
     .number {{ text-align:right; white-space:nowrap; }}
-    .total {{ display:flex; justify-content:space-between; align-items:center; margin-top:18px; padding-top:18px; border-top:2px solid var(--ink); font-size:22px; font-weight:800; }}
-    .notice {{ margin-top:28px; padding:16px 18px; border-radius:12px; background:var(--soft); color:#53645c; }}
+    .total {{ display:flex; justify-content:space-between; align-items:center; margin-top:18px; padding-top:18px; border-top:2px solid var(--ink); font-size:21px; font-weight:800; color:#0f2942; }}
+    .notice {{ margin-top:24px; padding:16px 18px; border-radius:12px; background:#eff6ff; border:1px solid #bae6fd; color:#0369a1; }}
     ul {{ margin:8px 0 0; padding-left:20px; }}
-    footer {{ display:flex; justify-content:space-between; gap:20px; margin-top:36px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }}
+    footer {{ display:flex; justify-content:space-between; gap:20px; margin-top:32px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }}
+    @media print {{ body {{ background:#fff; }} .sheet {{ margin:0; box-shadow:none; border:0; }} }}
     @media (max-width:650px) {{ body {{ background:#fff; }} .sheet {{ margin:0; padding:24px; box-shadow:none; }} .top,.hero,footer {{ display:block; }} .reference {{ margin-top:18px; text-align:left; }} .facts {{ grid-template-columns:1fr; }} h1 {{ font-size:28px; }} }}
     @media print {{ body {{ background:#fff; }} .sheet {{ margin:0; max-width:none; padding:0; box-shadow:none; }} }}
   </style>
@@ -318,6 +321,22 @@ def confirmation(booking_id: str, user: CurrentUser, db: DbSession, lang: Langua
 </body>
 </html>'''
     return Response(document, media_type="text/html", headers={"Content-Disposition": f'attachment; filename="{item.reference}.html"', "Cache-Control": "no-store"})
+
+
+@router.get("/bookings/{booking_id}/ticket.pdf")
+def ticket_pdf(booking_id: str, user: CurrentUser, db: DbSession, lang: Language = "ru"):
+    item = commerce.lock_booking(db, booking_id, user)
+    if item.status not in ("confirmed", "completed"):
+        raise HTTPException(409, "Электронный PDF-билет доступен после оплаты.")
+    pdf_bytes = render_ticket_pdf(booking_data(item, lang), lang=lang)
+    return Response(
+        pdf_bytes,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="{item.reference}-ticket.pdf"',
+            "Cache-Control": "no-store",
+        },
+    )
 
 
 def ics_escape(value):

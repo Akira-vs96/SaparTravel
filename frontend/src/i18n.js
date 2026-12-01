@@ -1402,6 +1402,17 @@ Object.assign(strings, {
     "Google арқылы кіруді қосу үшін .env немесе Render ішінде GOOGLE_CLIENT_ID көрсетіңіз.",
     "Set GOOGLE_CLIENT_ID in .env or Render environment variables to enable Google Sign-In.",
   ],
+  downloadPdfTicket: [
+    "Скачать PDF-билет",
+    "PDF-билетті жүктеу",
+    "Download PDF ticket",
+  ],
+  shareTrip: ["Поделиться", "Бөлісу", "Share trip"],
+  linkCopied: [
+    "Ссылка на тур скопирована",
+    "Тур сілтемесі көшірілді",
+    "Trip link copied",
+  ],
 });
 export const LANGUAGES = ["ru", "kk", "en"];
 export const CONTINENTS = [

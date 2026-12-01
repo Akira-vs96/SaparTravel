@@ -11,6 +11,7 @@ import {
   X,
   GitCompareArrows,
   Images,
+  Share2,
 } from "lucide-react";
 import {
   Link,
@@ -43,7 +44,7 @@ export default function Trip() {
   );
 }
 function TripContent({ tour }) {
-  const { lang, t, user, comparison, toggleCompare } = useApp();
+  const { lang, t, user, comparison, toggleCompare, notify } = useApp();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [dateId, setDateId] = useState(params.get("departure") || "");
@@ -113,6 +114,18 @@ function TripContent({ tour }) {
           </div>
         </div>
         <div className="trip-heading-actions">
+          <button
+            type="button"
+            className="icon-button"
+            onClick={() => {
+              navigator.clipboard?.writeText(window.location.href).catch(() => {});
+              notify(t("linkCopied"));
+            }}
+            aria-label={t("shareTrip")}
+            title={t("shareTrip")}
+          >
+            <Share2 size={20} />
+          </button>
           <button
             className={`icon-button ${compared ? "selected" : ""}`}
             onClick={() => toggleCompare(tour)}

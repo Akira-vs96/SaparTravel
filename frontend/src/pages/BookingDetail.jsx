@@ -4,6 +4,7 @@ import {
   CalendarDays,
   CheckCircle2,
   Download,
+  FileText,
   UsersRound,
   Clock3,
   MessageCircle,
@@ -396,6 +397,14 @@ function Detail({ booking, reload, management }) {
           )}
           {!management && (
             <div className="document-actions">
+              <button
+                disabled={!paid}
+                className="button primary"
+                onClick={() => doc("ticket.pdf", `${booking.reference}-ticket.pdf`)}
+              >
+                <FileText size={16} />
+                {t("downloadPdfTicket")}
+              </button>
               <button
                 disabled={!paid}
                 className="button secondary"
