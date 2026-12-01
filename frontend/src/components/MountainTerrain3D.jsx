@@ -43,9 +43,9 @@ export default function MountainTerrain3D({ className = "" }) {
     const pos = planeGeo.attributes.position;
     const baseY = new Float32Array(pos.count);
     const colors = new Float32Array(pos.count * 3);
-    const lowColor = new THREE.Color(0x0b3948);
-    const midColor = new THREE.Color(0x14b8a6);
-    const peakColor = new THREE.Color(0xf59e0b);
+    const lowColor = new THREE.Color(0x0f2942);
+    const midColor = new THREE.Color(0x38bdf8);
+    const peakColor = new THREE.Color(0xeab308);
 
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i);

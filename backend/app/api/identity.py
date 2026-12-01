@@ -1,7 +1,11 @@
 """Authentication with server-side logout and one-use password recovery."""
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
+import json
 import secrets
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import EmailStr, Field
@@ -33,6 +37,76 @@ class ForgotPasswordInput(InputModel):
 class ResetPasswordInput(InputModel):
     token: str = Field(min_length=20, max_length=200)
     new_password: str = Field(min_length=10, max_length=128)
+
+
+class GoogleAuthInput(InputModel):
+    credential: str = Field(min_length=20, max_length=4096)
+
+
+def verify_google_id_token(credential: str, expected_client_id: str) -> dict:
+    """Verify a Google Identity Services ID token against Google's tokeninfo endpoint."""
+    url = "https://oauth2.googleapis.com/tokeninfo?" + urlencode({"id_token": credential})
+    req = Request(url, headers={"Accept": "application/json", "User-Agent": "SaparTravel/1.0"})
+    try:
+        with urlopen(req, timeout=10) as response:
+            payload = json.loads(response.read(65_536).decode("utf-8"))
+    except (HTTPError, URLError, TimeoutError, OSError, UnicodeDecodeError, json.JSONDecodeError):
+        raise HTTPException(401, "Не удалось подтвердить токен Google. Повторите вход.") from None
+    if payload.get("aud") != expected_client_id:
+        raise HTTPException(401, "Токен Google выдан для другого приложения.")
+    verified = payload.get("email_verified")
+    email = str(payload.get("email") or "").strip().casefold()
+    if verified not in (True, "true") or not email or "@" not in email:
+        raise HTTPException(401, "У Google-аккаунта не подтверждён адрес электронной почты.")
+    name = str(payload.get("name") or email.split("@", 1)[0]).strip()[:120]
+    if len(name) < 2:
+        name = "Sapar Traveler"
+    return {"email": email, "name": name}
+
+
+@router.get("/auth/providers")
+def auth_providers():
+    settings = get_settings()
+    client_id = (settings.google_client_id or "").strip()
+    return {
+        "google_enabled": bool(client_id),
+        "google_client_id": client_id,
+        "email_recovery_mode": settings.resolved_mail_mode,
+    }
+
+
+@router.post("/auth/google", dependencies=[Depends(check_auth_rate)])
+def login_with_google(data: GoogleAuthInput, db: DbSession):
+    client_id = (get_settings().google_client_id or "").strip()
+    if not client_id:
+        raise HTTPException(503, "Вход через Google не настроен. Укажите GOOGLE_CLIENT_ID на сервере.")
+    claims = verify_google_id_token(data.credential, client_id)
+    email = claims["email"]
+    user = db.scalar(select(User).where(User.email == email))
+    if user is not None:
+        if not user.is_active:
+            raise HTTPException(401, "Аккаунт деактивирован. Обратитесь в поддержку.")
+        audit(db, user.id, "account.login_google", "user", user.id)
+        db.commit()
+        return auth_response(user)
+    user = User(
+        name=claims["name"],
+        email=email,
+        password_hash=password_hash.hash(secrets.token_urlsafe(32)),
+        role="traveler",
+    )
+    db.add(user)
+    try:
+        db.flush()
+        audit(db, user.id, "account.register_google", "user", user.id)
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        existing = db.scalar(select(User).where(User.email == email))
+        if not existing or not existing.is_active:
+            raise HTTPException(401, "Не удалось выполнить вход через Google.") from None
+        return auth_response(existing)
+    return auth_response(user)
 
 
 def auth_response(user):

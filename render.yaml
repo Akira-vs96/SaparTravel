@@ -30,7 +30,19 @@ services:
       - key: DEMO_MAILBOX_ENABLED
         value: "false"
       - key: MAIL_DELIVERY_MODE
-        value: disabled
+        value: auto
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_FROM_EMAIL
+        sync: false
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
       - key: AUTH_RATE_LIMIT
         value: "20"
       - key: GEMINI_API_KEY

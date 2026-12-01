@@ -1,22 +1,42 @@
 /* ==========================================================================
-   SAPARTRAVEL — NOMAD HORIZON DESIGN SYSTEM (LIGHT + DARK + 3D SCENES)
-   Palette: Warm Silk Sand · Deep Kolsai Teal · Steppe Amber Gold · Obsidian
+   SAPARTRAVEL — CELESTIAL TIAN SHAN DESIGN SYSTEM (LIGHT + DARK + 3D)
+   Unified Harmonious Palette:
+   Light: Alabaster #F8FAFC · White #FFFFFF · Midnight Navy #0F2942 ·
+          Glacier Sky #0284C7 · Champagne Gold #C2822A · Slate #0F172A/#475569
+   Dark:  Deep Sky #060D17 · Elevated #0D1829 · Sky #38BDF8 · Gold #EAB308
    ========================================================================== */
 
+:root {
+  font-family: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
+  color: #0f172a;
+  background: #f8fafc;
+  --green: #0f2942;
+  --ink: #0f172a;
+  --muted: #475569;
+  --cream: #f8fafc;
+  --coral: #0284c7;
+  --line: #e2e8f0;
+  --teal: #0284c7;
+  --gold: #c2822a;
+  --surface: #ffffff;
+  --surface-soft: #f1f5f9;
+  --hero-bg: #071526;
+}
+
 [data-theme="dark"] {
-  color: #e8f1f3;
-  background: #07131a;
-  --green: #2dd4bf;
-  --ink: #edf5f7;
-  --muted: #93aeb6;
-  --cream: #07131a;
-  --coral: #f59e0b;
-  --line: rgba(148, 198, 208, 0.16);
-  --teal: #2dd4bf;
-  --gold: #f59e0b;
-  --surface: #0e202b;
-  --surface-soft: #132936;
-  --hero-bg: #040d13;
+  color: #f1f5f9;
+  background: #060d17;
+  --green: #38bdf8;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --cream: #060d17;
+  --coral: #38bdf8;
+  --line: rgba(148, 163, 184, 0.16);
+  --teal: #38bdf8;
+  --gold: #eab308;
+  --surface: #0d1829;
+  --surface-soft: #142338;
+  --hero-bg: #040911;
 }
 
 body {
@@ -26,26 +46,26 @@ body {
 }
 
 ::selection {
-  background: rgba(217, 138, 43, 0.28);
+  background: rgba(2, 132, 199, 0.22);
 }
 
 /* Header & Navigation */
 .site-header {
-  background: rgba(247, 243, 235, 0.86) !important;
+  background: rgba(248, 250, 252, 0.88) !important;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--line) !important;
 }
 
 [data-theme="dark"] .site-header {
-  background: rgba(7, 19, 26, 0.85) !important;
+  background: rgba(6, 13, 23, 0.88) !important;
 }
 
 .brand-mark {
-  background: linear-gradient(135deg, #0d4a57, #14b8a6) !important;
+  background: linear-gradient(135deg, #0f2942 0%, #0284c7 100%) !important;
   color: #ffffff !important;
   border-radius: 12px !important;
-  box-shadow: 0 6px 18px rgba(13, 74, 87, 0.24);
+  box-shadow: 0 6px 18px rgba(15, 41, 66, 0.22);
 }
 
 .brand-dot {
@@ -58,16 +78,16 @@ body {
   gap: 6px;
   padding: 6px 13px !important;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(13, 74, 87, 0.1), rgba(217, 138, 43, 0.14));
-  border: 1px solid rgba(13, 74, 87, 0.18);
-  color: var(--green) !important;
+  background: rgba(2, 132, 199, 0.09);
+  border: 1px solid rgba(2, 132, 199, 0.22);
+  color: #0369a1 !important;
   font-weight: 700 !important;
 }
 
 [data-theme="dark"] .nav-ai-pill {
-  background: linear-gradient(135deg, rgba(45, 212, 191, 0.14), rgba(245, 158, 11, 0.16));
-  border-color: rgba(45, 212, 191, 0.28);
-  color: #5eead4 !important;
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.3);
+  color: #7dd3fc !important;
 }
 
 .currency-select {
@@ -93,30 +113,30 @@ body {
 
 .theme-toggle:hover {
   transform: rotate(12deg);
-  border-color: var(--gold) !important;
+  border-color: var(--teal) !important;
 }
 
-/* Buttons */
+/* Unified Buttons */
 .button.primary {
-  background: linear-gradient(135deg, #d97724 0%, #c85a32 100%) !important;
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
   color: #ffffff !important;
-  box-shadow: 0 10px 26px rgba(200, 90, 50, 0.28);
+  box-shadow: 0 10px 24px rgba(2, 132, 199, 0.26);
   border: 0 !important;
 }
 
 .button.primary:hover {
-  filter: brightness(1.06);
+  filter: brightness(1.07);
   transform: translateY(-1px);
 }
 
 .button.dark {
-  background: linear-gradient(135deg, #0d4a57 0%, #093540 100%) !important;
+  background: linear-gradient(135deg, #0f2942 0%, #163a5f 100%) !important;
   color: #ffffff !important;
 }
 
 [data-theme="dark"] .button.dark {
-  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%) !important;
-  color: #05161d !important;
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%) !important;
+  color: #04101d !important;
 }
 
 .button.secondary {
@@ -131,29 +151,29 @@ body {
   gap: 8px;
   padding: 13px 22px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: #f3fbfc;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f8fafc;
   font-weight: 600;
   backdrop-filter: blur(12px);
   transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 
 .hero-glass-btn:hover {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(245, 158, 11, 0.65);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(56, 189, 248, 0.65);
   transform: translateY(-1px);
 }
 
 /* ==========================================================================
-   CINEMATIC 3D NOMAD HERO (HOME)
+   CINEMATIC 3D HERO (CELESTIAL TIAN SHAN)
    ========================================================================== */
 .journey-hero.nomad-hero {
   position: relative;
-  min-height: 620px;
+  min-height: 610px;
   height: auto !important;
   padding: 56px 24px 96px !important;
-  background: radial-gradient(circle at 75% 32%, #114354 0%, #092533 46%, #05131c 100%) !important;
+  background: radial-gradient(circle at 75% 30%, #13395d 0%, #0a1f36 48%, #050e1a 100%) !important;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -165,8 +185,8 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.2;
-  filter: saturate(1.15) contrast(1.05);
+  opacity: 0.16;
+  filter: saturate(1.1) contrast(1.06);
   pointer-events: none;
 }
 
@@ -174,8 +194,8 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 18% 22%, rgba(217, 138, 43, 0.16), transparent 42%),
-    radial-gradient(circle at 82% 70%, rgba(20, 184, 166, 0.2), transparent 46%);
+    radial-gradient(circle at 18% 24%, rgba(56, 189, 248, 0.16), transparent 44%),
+    radial-gradient(circle at 82% 70%, rgba(234, 179, 8, 0.12), transparent 46%);
   pointer-events: none;
 }
 
@@ -195,7 +215,7 @@ body {
   position: static !important;
   max-width: 600px !important;
   padding: 0 !important;
-  color: #f5f9fa;
+  color: #f8fafc;
 }
 
 .nomad-hero-copy .hero-eyebrow {
@@ -204,9 +224,9 @@ body {
   gap: 10px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(20, 184, 166, 0.14);
-  border: 1px solid rgba(45, 212, 191, 0.3);
-  color: #5eead4;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  color: #7dd3fc;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -218,8 +238,8 @@ body {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #f59e0b;
-  box-shadow: 0 0 10px #f59e0b;
+  background: #eab308;
+  box-shadow: 0 0 10px #eab308;
 }
 
 .nomad-hero-copy h1 {
@@ -234,7 +254,7 @@ body {
   font-family: "Fraunces", Georgia, serif;
   font-style: italic;
   font-weight: 500;
-  background: linear-gradient(120deg, #fde68a 0%, #f59e0b 48%, #5eead4 100%);
+  background: linear-gradient(120deg, #bae6fd 0%, #38bdf8 52%, #fde047 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -242,7 +262,7 @@ body {
 
 .hero-lead {
   margin-top: 18px !important;
-  color: rgba(232, 244, 246, 0.84) !important;
+  color: rgba(226, 232, 240, 0.86) !important;
   font-size: 17px !important;
   max-width: 520px;
 }
@@ -269,15 +289,15 @@ body {
   border-radius: 999px;
   font-size: 12.5px;
   font-weight: 600;
-  color: #d6eef0;
+  color: #e2e8f0;
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.14);
   transition: all 0.2s ease;
 }
 
 .hero-hub-pill:hover {
-  background: rgba(45, 212, 191, 0.18);
-  border-color: rgba(45, 212, 191, 0.55);
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.55);
   color: #ffffff;
   transform: translateY(-1px);
 }
@@ -311,10 +331,10 @@ body {
   gap: 10px;
   padding: 10px 16px;
   border-radius: 16px;
-  background: rgba(6, 23, 33, 0.72);
-  border: 1px solid rgba(45, 212, 191, 0.28);
+  background: rgba(7, 21, 38, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.28);
   backdrop-filter: blur(14px);
-  color: #eef9fa;
+  color: #f8fafc;
   pointer-events: none;
 }
 
@@ -322,21 +342,21 @@ body {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #f59e0b;
-  box-shadow: 0 0 12px #f59e0b;
+  background: #eab308;
+  box-shadow: 0 0 12px #eab308;
 }
 
 .globe-hud-card strong {
   display: block;
   font-size: 12px;
   letter-spacing: 0.06em;
-  color: #fde68a;
+  color: #bae6fd;
 }
 
 .globe-hud-card small {
   display: block;
   font-size: 11.5px;
-  color: rgba(214, 238, 240, 0.78);
+  color: rgba(226, 232, 240, 0.78);
 }
 
 .globe-fallback {
@@ -351,8 +371,8 @@ body {
   width: 280px;
   height: 280px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #14b8a6 0%, #0d4a57 48%, #04131c 100%);
-  box-shadow: 0 0 60px rgba(20, 184, 166, 0.32);
+  background: radial-gradient(circle at 35% 30%, #38bdf8 0%, #0f2942 52%, #050e1a 100%);
+  box-shadow: 0 0 60px rgba(56, 189, 248, 0.3);
 }
 
 /* Search Bar + Mood Chips */
@@ -365,7 +385,7 @@ body {
 .journey-search {
   background: var(--surface) !important;
   border: 1px solid var(--line) !important;
-  box-shadow: 0 24px 56px rgba(9, 32, 42, 0.14) !important;
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.1) !important;
   border-radius: 24px !important;
 }
 
@@ -393,12 +413,10 @@ body {
   border-color: var(--teal);
   color: var(--teal);
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(13, 74, 87, 0.1);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.12);
 }
 
-/* ==========================================================================
-   3D MOUNTAIN TERRAIN SPOTLIGHT (HOME + ASSISTANT)
-   ========================================================================== */
+/* 3D Mountain Terrain Spotlight */
 .ai-3d-spotlight {
   padding-top: 12px;
 }
@@ -407,11 +425,11 @@ body {
   position: relative;
   border-radius: 28px;
   overflow: hidden;
-  background: linear-gradient(135deg, #071e29 0%, #0d3b49 60%, #122d3b 100%);
-  border: 1px solid rgba(45, 212, 191, 0.22);
+  background: linear-gradient(135deg, #071526 0%, #0f2942 58%, #10375c 100%);
+  border: 1px solid rgba(56, 189, 248, 0.24);
   padding: 48px 44px;
-  color: #f3fbfc;
-  box-shadow: 0 24px 60px rgba(7, 25, 35, 0.2);
+  color: #f8fafc;
+  box-shadow: 0 24px 60px rgba(7, 21, 38, 0.22);
 }
 
 .ai-3d-backdrop,
@@ -434,7 +452,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: #5eead4 !important;
+  color: #7dd3fc !important;
   font-weight: 700;
   letter-spacing: 0.1em;
   margin-bottom: 10px;
@@ -446,7 +464,7 @@ body {
 }
 
 .ai-3d-content p {
-  color: rgba(232, 244, 246, 0.85);
+  color: rgba(226, 232, 240, 0.86);
 }
 
 .ai-3d-actions {
@@ -461,11 +479,11 @@ body {
   position: relative;
   border-radius: 24px;
   overflow: hidden;
-  background: linear-gradient(135deg, #061822 0%, #0e3847 100%);
+  background: linear-gradient(135deg, #071526 0%, #0f2942 100%);
   padding: 36px 36px;
   margin-bottom: 20px;
   color: #ffffff;
-  border: 1px solid rgba(45, 212, 191, 0.25);
+  border: 1px solid rgba(56, 189, 248, 0.25);
 }
 
 .assistant-hero-copy {
@@ -481,7 +499,7 @@ body {
 }
 
 .assistant-hero-copy p {
-  color: rgba(230, 244, 246, 0.86);
+  color: rgba(226, 232, 240, 0.86);
 }
 
 /* Cards & Surfaces */
@@ -501,13 +519,13 @@ body {
 
 .tour-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 22px 44px rgba(13, 45, 56, 0.12) !important;
-  border-color: rgba(15, 118, 110, 0.34) !important;
+  box-shadow: 0 22px 44px rgba(15, 23, 42, 0.1) !important;
+  border-color: rgba(2, 132, 199, 0.38) !important;
 }
 
 .tour-card-image .image-label {
-  background: rgba(7, 25, 35, 0.78) !important;
-  color: #fde68a !important;
+  background: rgba(7, 21, 38, 0.82) !important;
+  color: #bae6fd !important;
   backdrop-filter: blur(8px);
 }
 
@@ -518,6 +536,60 @@ body {
 .destination-card {
   border-radius: 22px !important;
   overflow: hidden;
+}
+
+/* Google Auth Section */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 16px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.google-auth-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.google-gsi-slot {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.google-setup-hint {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.google-placeholder-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.google-setup-hint small {
+  color: var(--muted);
+  font-size: 11.5px;
+  text-align: center;
 }
 
 /* Floating Quick-Compare Bar */
@@ -534,10 +606,10 @@ body {
   gap: 16px;
   padding: 12px 18px;
   border-radius: 20px;
-  background: rgba(7, 25, 35, 0.92);
-  color: #f4fbfc;
-  border: 1px solid rgba(45, 212, 191, 0.35);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.32);
+  background: rgba(7, 21, 38, 0.94);
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.34);
   backdrop-filter: blur(16px);
 }
 
@@ -550,7 +622,7 @@ body {
 
 .floating-compare-titles {
   font-size: 13px;
-  color: rgba(214, 238, 240, 0.78);
+  color: rgba(226, 232, 240, 0.78);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -563,44 +635,44 @@ body {
   flex-shrink: 0;
 }
 
-/* Dark mode surface & form polish */
+/* Dark mode polish across all forms & sections */
 [data-theme="dark"] input,
 [data-theme="dark"] textarea,
 [data-theme="dark"] select {
-  background: #0c1d27 !important;
-  color: #edf5f7 !important;
-  border-color: rgba(148, 198, 208, 0.22) !important;
+  background: #0b1626 !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
 }
 
 [data-theme="dark"] .site-footer {
-  background: #040d13 !important;
+  background: #040911 !important;
   border-top: 1px solid var(--line);
 }
 
 [data-theme="dark"] .how-section {
-  background: #0b1c26 !important;
+  background: #0a1524 !important;
 }
 
 [data-theme="dark"] .assistant-bubble {
-  background: #122835 !important;
-  color: #edf5f7 !important;
+  background: #102035 !important;
+  color: #f1f5f9 !important;
   border-color: var(--line) !important;
 }
 
 [data-theme="dark"] .assistant-turn.user .assistant-bubble {
-  background: linear-gradient(135deg, #0d4a57, #0f766e) !important;
+  background: linear-gradient(135deg, #0284c7, #0369a1) !important;
   color: #ffffff !important;
 }
 
 [data-theme="dark"] .assistant-chip {
-  background: #122835 !important;
-  color: #d7eef0 !important;
-  border-color: rgba(45, 212, 191, 0.28) !important;
+  background: #102035 !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(56, 189, 248, 0.28) !important;
 }
 
 [data-theme="dark"] .info-note,
 [data-theme="dark"] .assistant-applied-filters {
-  background: #102531 !important;
+  background: #0f1d30 !important;
   border-color: var(--line) !important;
 }
 

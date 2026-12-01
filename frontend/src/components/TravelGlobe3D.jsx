@@ -70,22 +70,22 @@ export default function TravelGlobe3D({ className = "" }) {
 
     const radius = 1.72;
 
-    // 1. Deep sapphire core sphere
+    // 1. Deep midnight navy core sphere
     const coreGeo = new THREE.SphereGeometry(radius * 0.992, 48, 48);
     const coreMat = new THREE.MeshPhongMaterial({
-      color: 0x09222e,
-      emissive: 0x051822,
-      specular: 0x1e8a93,
-      shininess: 22,
+      color: 0x0a1f36,
+      emissive: 0x051121,
+      specular: 0x38bdf8,
+      shininess: 26,
       transparent: true,
-      opacity: 0.94,
+      opacity: 0.95,
     });
     globeGroup.add(new THREE.Mesh(coreGeo, coreMat));
 
     // 2. Wireframe geodesic meridian/parallel grid
     const gridGeo = new THREE.SphereGeometry(radius, 32, 20);
     const gridMat = new THREE.MeshBasicMaterial({
-      color: 0x1ea8a8,
+      color: 0x38bdf8,
       wireframe: true,
       transparent: true,
       opacity: 0.14,
@@ -96,8 +96,8 @@ export default function TravelGlobe3D({ className = "" }) {
     const dotCount = 1300;
     const dotPositions = new Float32Array(dotCount * 3);
     const dotColors = new Float32Array(dotCount * 3);
-    const tealColor = new THREE.Color(0x2dd4bf);
-    const goldColor = new THREE.Color(0xeab354);
+    const tealColor = new THREE.Color(0x38bdf8);
+    const goldColor = new THREE.Color(0xeab308);
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
     for (let i = 0; i < dotCount; i++) {
       const y = 1 - (i / (dotCount - 1)) * 2;

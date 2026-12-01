@@ -1386,6 +1386,17 @@ Object.assign(strings, {
     "Қазақстан бойынша екі адамға 3–5 күндік тау турларын көрсет",
     "Show mountain trips in Kazakhstan for 3–5 days for two",
   ],
+  authOr: ["или", "немесе", "or"],
+  googleContinue: [
+    "Продолжить через Google",
+    "Google арқылы жалғастыру",
+    "Continue with Google",
+  ],
+  googleSetupNote: [
+    "Для активации входа через Google укажите GOOGLE_CLIENT_ID в .env или Render.",
+    "Google арқылы кіруді қосу үшін .env немесе Render ішінде GOOGLE_CLIENT_ID көрсетіңіз.",
+    "Set GOOGLE_CLIENT_ID in .env or Render environment variables to enable Google Sign-In.",
+  ],
 });
 export const LANGUAGES = ["ru", "kk", "en"];
 export const CONTINENTS = [
