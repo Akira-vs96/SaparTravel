@@ -1382,9 +1382,14 @@ Object.assign(strings, {
   compareBarOpen: ["Сравнить туры", "Турларды салыстыру", "Compare trips"],
   compareBarClear: ["Очистить", "Тазалау", "Clear"],
   assistantPromptKz: [
-    "Покажи горные туры по Казахстану на 3–5 дней для двоих",
-    "Қазақстан бойынша екі адамға 3–5 күндік тау турларын көрсет",
-    "Show mountain trips in Kazakhstan for 3–5 days for two",
+    "Покажи природные туры по Казахстану на 3–5 дней для двоих",
+    "Қазақстан бойынша екі адамға 3–5 күндік табиғат турларын көрсет",
+    "Show nature trips in Kazakhstan for 3–5 days for two",
+  ],
+  assistantInputLabel: [
+    "Ваш запрос для ИИ-консультанта",
+    "ЖИ-кеңесшіге сұранысыңыз",
+    "Your message for the AI travel concierge",
   ],
   authOr: ["или", "немесе", "or"],
   googleContinue: [
