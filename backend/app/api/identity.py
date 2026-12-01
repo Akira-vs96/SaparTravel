@@ -5,7 +5,7 @@ import json
 import secrets
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+from urllib.request import Request as UrlRequest, urlopen
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import EmailStr, Field
@@ -46,7 +46,7 @@ class GoogleAuthInput(InputModel):
 def verify_google_id_token(credential: str, expected_client_id: str) -> dict:
     """Verify a Google Identity Services ID token against Google's tokeninfo endpoint."""
     url = "https://oauth2.googleapis.com/tokeninfo?" + urlencode({"id_token": credential})
-    req = Request(url, headers={"Accept": "application/json", "User-Agent": "SaparTravel/1.0"})
+    req = UrlRequest(url, headers={"Accept": "application/json", "User-Agent": "SaparTravel/1.0"})
     try:
         with urlopen(req, timeout=10) as response:
             payload = json.loads(response.read(65_536).decode("utf-8"))
