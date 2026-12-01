@@ -90,13 +90,17 @@ body {
   color: #7dd3fc !important;
 }
 
-.header-inner {
-  padding: 0 28px !important;
-  gap: 18px !important;
-}
-
-.desktop-nav {
-  gap: 20px !important;
+@media (min-width: 961px) {
+  .header-inner {
+    padding: 0 28px !important;
+    gap: 18px !important;
+  }
+  .desktop-nav {
+    gap: 20px !important;
+  }
+  .header-actions {
+    gap: 10px !important;
+  }
 }
 
 .desktop-nav a {
@@ -117,31 +121,22 @@ body {
   background: var(--surface-soft) !important;
 }
 
-.header-actions {
-  gap: 10px !important;
-}
-
 .header-actions .currency-select,
 .header-actions .language-select {
   width: auto !important;
-  min-width: 82px !important;
-  min-height: 38px !important;
-  height: 38px !important;
+  min-height: 36px !important;
+  height: 36px !important;
   line-height: 1.2 !important;
-  padding: 0 12px !important;
+  padding: 0 10px !important;
   margin: 0 !important;
   border-radius: 999px !important;
   border: 1px solid var(--line) !important;
   background: var(--surface) !important;
   color: var(--ink) !important;
-  font-size: 13px !important;
+  font-size: 12.5px !important;
   font-weight: 700 !important;
   flex-shrink: 0;
   cursor: pointer;
-}
-
-.header-actions .language-select {
-  min-width: 68px !important;
 }
 
 .theme-toggle {
@@ -719,18 +714,11 @@ body {
 
 /* Responsive */
 @media (max-width: 960px) {
-  .header-inner {
-    padding: 0 16px !important;
-    gap: 10px !important;
-  }
-  .header-actions {
-    gap: 6px !important;
-  }
-  .header-actions .language-select,
-  .header-actions .currency-select {
-    min-width: 54px !important;
-    padding: 0 6px !important;
-    font-size: 12px !important;
+  .header-actions .language-select {
+    padding: 0 4px !important;
+    font-size: 11.5px !important;
+    border-color: transparent !important;
+    background: transparent !important;
   }
   .nomad-hero-grid {
     grid-template-columns: 1fr;
