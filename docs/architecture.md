@@ -1,34 +1,50 @@
 # Архитектура продукта и материалов курса
 
-Версия 30.11.2026. Точки входа: [продукт](../README.md),
-[15 лабораторных](labs/README.md), [проверки релиза](verification-results.md).
+Версия 03.12.2026. Точки входа: [продукт](../README.md), [оглавление документации](README.md),
+[таблица реализации 15 ЛЗ](LABS_IMPLEMENTATION_TABLE.md), [15 лабораторных](labs/README.md), [проверки релиза](verification-results.md).
 
 ## Границы
 
 ```mermaid
 flowchart LR
-  Visitor[Турист / поставщик / администратор] --> Web[React 19 + Three.js 3D: Nomad Horizon UI]
+  Visitor[Турист / поставщик / администратор] --> Web[React 19 + Three.js 3D: Celestial Tian Shan UI]
   Web --> Proxy[Nginx / Vite proxy / Render]
-  Proxy --> API[FastAPI: авторизация и HTTP-контракт]
-  API --> Services[Catalog / Commerce / Engagement / Support / Gemini Concierge]
-  Services --> DB[(PostgreSQL 17 / Neon: транзакции и миграции)]
-  Services --> Gemini[Google Gemini API: подбор туров]
-  Worker[Worker: резервы и сверка операций] --> Services
-  API --> Mail[Mail delivery: транзакционная очередь]
+  Proxy --> API[FastAPI: JWT + Google OAuth2 + RBAC]
+  API --> Services[Catalog / Commerce / PDF Ticket / Engagement / Gemini Concierge]
+  Services --> DB[(PostgreSQL 17 / Neon: ACID + FOR UPDATE + 7 Alembic)]
+  Services --> Gemini[Google Gemini API: подбор туров без галлюцинаций]
+  Services --> GoogleAuth[Google tokeninfo OAuth2]
+  Worker[Worker: 15-мин резервы и Outbox SMTP] --> Services
+  API --> Mail[Mail delivery: outbound_emails Outbox]
   Mail --> DB
   Worker --> Mail
-  Mail --> SMTP[Настроенный SMTP-сервис]
-  Ops[Внешние probes и backup/restore] --> Proxy
+  Mail --> SMTP[Gmail SMTP: smtp.gmail.com:587 STARTTLS]
+  Ops[CI/CD GitHub Actions + Playwright + backup/restore] --> Proxy
   Ops --> DB
   Course[Инструменты курса] --> GitHub[GitHub: задачи, переходы, CI, deployments]
   Course --> GeminiCourse[Google Gemini API: evals ЛЗ12 и PM-черновики ЛЗ13]
   Course --> Evidence[Снимки фактов и расчёты ЛЗ]
-  Evidence --> Reports[15 отчётов и отдельный дашборд]
+  Evidence --> Reports[15 отчётов, презентации и дашборд]
 ```
 
 Модульный монолит сохраняет одну транзакционную границу бронирования, оплаты
-и мест. Отдельные микросервисы для лабораторных не требуются. Расчёты курса
+и мест (`SELECT ... FOR UPDATE`). Отдельные микросервисы для лабораторных не требуются. Расчёты курса
 не импортируются приложением и не имеют доступа к рабочей БД.
+
+## Структура репозитория
+
+| Каталог | Назначение |
+|---|---|
+| `backend/app/` | Модульный монолит FastAPI: `api/` (REST, Google OAuth2, Gemini), `services/` (цены KZT, `ticket_pdf.py`, `mail_service.py`), `domain/` (SQLAlchemy 2), `adapters/`, `worker.py` |
+| `backend/migrations/` | 7 последовательных миграций Alembic PostgreSQL 17 (`0001` .. `0007_realistic_kzt_prices`) |
+| `backend/tests/` | 246+ автотестов pytest (бронирования, `test_concurrency.py`, Google Auth, PDF, SMTP, RBAC) |
+| `frontend/src/` | React 19 + Router 7 + Vite 8 + Three.js (`TravelGlobe3D.jsx`, `MountainTerrain3D.jsx`), Light/Dark (`nomad-theme.css`), `ru/kk/en`, `KZT/USD/EUR` |
+| `tests/` | Браузерные E2E и визуальные проверки Playwright (`360/768/1440px × ru/kk/en`) |
+| `docs/` | Единая документация ([оглавление](README.md)): `labs/`, `adr/`, `requirements/`, `plan/`, `security/`, `qa/`, `ops/`, `projects/`, `portfolio/`, `archive/` |
+| `scripts/` | Скрипты эксплуатации, деплоя, генерации презентаций и `scripts/course/` (инструменты 15 ЛЗ) |
+| `notebooks/`, `evals/`, `data/` | Воспроизводимые расчёты Монте-Карло (ЛЗ 6), наборы evals (ЛЗ 12) и исходные данные |
+| `.github/workflows/` | CI/CD (`ci.yml`, `deploy-public.yml`, `service-level-acceptance.yml`, `weekly-status.yml`) |
+| `Dockerfile.public`, `docker-compose.yml`, `render.yaml` | Контейнеризация для локального запуска и продакшена Render + Neon |
 
 | Слой | Основной каталог | Ответственность |
 |---|---|---|
