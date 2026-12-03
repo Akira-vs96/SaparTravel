@@ -16,7 +16,7 @@ PostgreSQL 17, Docker Compose и Nginx. Интерфейс: **ru / kk / en**.
 турами и клиентами. Администратор управляет каталогом, ролями, модерацией,
 платежами, возвратами и обращениями.
 
-Курс: [все 15 лабораторных](docs/labs/README.md), [README для защиты Owner / Fullstack / Backend](docs/OWNER_FULLSTACK_BACKEND_DEFENSE.md) (+ [личная презентация PDF](docs/labs/lab-15/owner-fullstack-backend-defense.pdf) / [PPTX](docs/labs/lab-15/owner-fullstack-backend-defense.pptx)), [полный отчёт и карта документов 15 ЛЗ](docs/FULL_LABS_REPORT_MAP.md), [шпаргалка по терминам и формулам](docs/CHEATSHEET_15_LABS.md), [архитектура сайта и документов](docs/architecture.md), [портфолио](docs/portfolio/final-portfolio.md). Каждая ЛЗ имеет собственный отчёт и ссылки на доказательства; подготовленный документ не означает проведённое интервью или внешнюю приёмку.
+Курс: [все 15 лабораторных](docs/labs/README.md), [полная таблица реализации ЛЗ 1–15 и кода](docs/LABS_IMPLEMENTATION_TABLE.md), [README для защиты Owner / Fullstack / Backend](docs/OWNER_FULLSTACK_BACKEND_DEFENSE.md) (+ [личная презентация PDF](docs/labs/lab-15/owner-fullstack-backend-defense.pdf) / [PPTX](docs/labs/lab-15/owner-fullstack-backend-defense.pptx)), [полный отчёт и карта документов 15 ЛЗ](docs/FULL_LABS_REPORT_MAP.md), [шпаргалка по терминам и формулам](docs/CHEATSHEET_15_LABS.md), [архитектура сайта и документов](docs/architecture.md), [портфолио](docs/portfolio/final-portfolio.md). Каждая ЛЗ имеет собственный отчёт и ссылки на доказательства; подготовленный документ не означает проведённое интервью или внешнюю приёмку.
 
 Учёт функций и работ: [GitHub Project](https://github.com/users/Akira-vs96/projects/2),
 [поля, представления и обновление](docs/projects/README.md),
