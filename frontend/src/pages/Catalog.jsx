@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Search, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, ArrowRight, Compass, Search, SlidersHorizontal } from "lucide-react";
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import { api } from "../api";
 import { useApp } from "../context";
@@ -47,6 +47,15 @@ export default function Catalog() {
     <div className="page-container">
       <PageHeading eyebrow={t("catalogLabel")} title={t("catalogTitle")} />
       <p className="catalog-intro">{t("handpickedText")}</p>
+      <div className="catalog-planner-banner surface">
+        <div>
+          <strong>{t("plannerTitle")}</strong>
+          <span>{t("plannerLead")}</span>
+        </div>
+        <Link to="/planner" className="button secondary small">
+          <Compass size={16} /> {t("plannerNav")}
+        </Link>
+      </div>
       <form
         className="catalog-search"
         onSubmit={(event) => {

@@ -15,6 +15,8 @@ import {
   Landmark,
   Globe2,
   MapPin,
+  Plane,
+  WifiOff,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useApp } from "../context";
@@ -47,6 +49,7 @@ export default function Home() {
 
   const moodFilters = [
     { key: "moodKazakhstan", to: "/explore?destination=kazakhstan" },
+    { key: "moodVisaFree", to: "/planner" },
     { key: "moodBudget", to: "/explore?max_price=450000" },
     { key: "moodWeekend", to: "/explore?duration_max=5" },
     { key: "moodMountains", to: "/explore?category=Nature" },
@@ -285,6 +288,34 @@ export default function Home() {
             </div>
           )}
         </ResourceState>
+      </section>
+
+      <section className="section usp-section">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">{t("uspEyebrow")}</p>
+            <h2>{t("uspTitle")}</h2>
+          </div>
+          <Link className="text-link" to="/planner">
+            {t("plannerNav")} <ArrowUpRight size={17} />
+          </Link>
+        </div>
+        <div className="usp-grid">
+          {[
+            { Icon: Plane, title: t("usp1Title"), text: t("usp1Text") },
+            { Icon: WifiOff, title: t("usp2Title"), text: t("usp2Text") },
+            { Icon: Sparkles, title: t("usp3Title"), text: t("usp3Text") },
+            { Icon: UsersRound, title: t("usp4Title"), text: t("usp4Text") },
+          ].map(({ Icon, title, text }, idx) => (
+            <article className="surface usp-card" key={idx}>
+              <span className="usp-icon">
+                <Icon size={22} />
+              </span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="how-section">

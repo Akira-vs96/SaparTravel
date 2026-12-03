@@ -17,6 +17,7 @@ import Support, { SupportDetail } from "./pages/Support";
 import Password from "./pages/Password";
 import Recommendations from "./pages/Recommendations";
 import Assistant from "./pages/Assistant";
+import ExpeditionPlanner from "./pages/ExpeditionPlanner";
 import "./styles.css";
 import "./nomad-theme.css";
 
@@ -86,6 +87,7 @@ function App() {
           <Route element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="explore" element={<Catalog />} />
+            <Route path="planner" element={<ExpeditionPlanner />} />
             <Route path="recommendations" element={<Recommendations />} />
             <Route path="assistant" element={<Assistant />} />
             <Route path="trips/:slug" element={<Trip />} />

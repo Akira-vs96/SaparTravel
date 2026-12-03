@@ -55,6 +55,7 @@ export default function Layout() {
           </Link>
           <nav className="desktop-nav" aria-label={t("menu")}>
             <NavLink to="/explore">{t("explore")}</NavLink>
+            <NavLink to="/planner">{t("plannerNav")}</NavLink>
             <NavLink to="/assistant" className="nav-ai-pill">
               <Sparkles size={14} /> {t("assistantNav")}
             </NavLink>
@@ -141,6 +142,7 @@ export default function Layout() {
             onClick={() => setMenuOpen(false)}
           >
             <Link to="/explore">{t("explore")}</Link>
+            <Link to="/planner">{t("plannerNav")}</Link>
             <Link to="/assistant">{t("assistantNav")}</Link>
             <Link to="/favorites">{t("favorites")}</Link>
             <Link to="/bookings">{t("bookings")}</Link>
@@ -198,6 +200,9 @@ export default function Layout() {
           <nav>
             <Link to="/explore">
               {t("explore")} <ArrowUpRight size={14} />
+            </Link>
+            <Link to="/planner">
+              {t("plannerNav")} <ArrowUpRight size={14} />
             </Link>
             <Link to="/assistant">
               {t("assistantNav")} <ArrowUpRight size={14} />

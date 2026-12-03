@@ -31,6 +31,7 @@ import {
 import Reviews from "../components/Reviews";
 import CancellationPolicy from "../components/CancellationPolicy";
 import PriceDisplay from "../components/PriceDisplay";
+import RoutePassport from "../components/RoutePassport";
 export default function Trip() {
   const { slug } = useParams();
   const { lang } = useApp();
@@ -254,6 +255,7 @@ function TripContent({ tour }) {
             <h3 className="policy-heading">{t("cancellationPolicy")}</h3>
             <CancellationPolicy policy={tour.cancellation_policy} />
           </section>
+          <RoutePassport tour={tour} />
           <Reviews experienceId={tour.id} />
         </div>
         <aside className="booking-sidebar">
