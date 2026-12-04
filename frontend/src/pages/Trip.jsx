@@ -72,14 +72,22 @@ function TripContent({ tour }) {
       ].filter(Boolean),
     ),
   ];
+  const minTravelers = Number(tour.min_participants || 1);
   const maxTravelers = Math.min(
     selected?.available_seats || 0,
     tour.max_participants || 20,
   );
+  const parsedTravelers = Number(travelers);
+  const travelersValid =
+    travelers !== "" &&
+    Number.isInteger(parsedTravelers) &&
+    parsedTravelers >= minTravelers &&
+    parsedTravelers <= maxTravelers;
   const compared = comparison.some((item) => item.id === tour.id);
   const book = (e) => {
     e.preventDefault();
-    const next = `/checkout/${tour.slug}?departure=${selected.id}&travelers=${travelers}`;
+    if (!travelersValid) return;
+    const next = `/checkout/${tour.slug}?departure=${selected.id}&travelers=${parsedTravelers}`;
     navigate(user ? next : `/login?next=${encodeURIComponent(next)}`);
   };
   return (
@@ -303,8 +311,9 @@ function TripContent({ tour }) {
                   <input
                     type="number"
                     required
-                    min={tour.min_participants || 1}
+                    min={minTravelers}
                     max={maxTravelers}
+                    aria-invalid={!travelersValid}
                     value={travelers}
                     onChange={(e) =>
                       setTravelers(
@@ -313,15 +322,25 @@ function TripContent({ tour }) {
                     }
                   />
                 </label>
-                <div className="booking-total">
-                  <span>
-                    {money(selected.price, lang)} × {travelers}
-                  </span>
-                  <strong>
-                    {money(Number(selected.price) * Number(travelers), lang)}
-                  </strong>
-                </div>
-                <button className="button primary full-width">
+                {!travelersValid && (
+                  <p className="form-error" role="alert">
+                    {t("travelersRangeError")} ({minTravelers}–{maxTravelers})
+                  </p>
+                )}
+                {travelersValid && (
+                  <div className="booking-total">
+                    <span>
+                      {money(selected.price, lang)} × {parsedTravelers}
+                    </span>
+                    <strong>
+                      {money(Number(selected.price) * parsedTravelers, lang)}
+                    </strong>
+                  </div>
+                )}
+                <button
+                  className="button primary full-width"
+                  disabled={!travelersValid}
+                >
                   {t(user ? "book" : "loginToBook")}
                   <ArrowRight size={17} />
                 </button>
