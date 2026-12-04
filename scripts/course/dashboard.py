@@ -91,11 +91,22 @@ def render():
     cards = "".join(f'<section class="panel" data-audience="{audience}"><h2>{escape(title)}</h2><p>{audience}</p><pre>{escape(json.dumps(data,ensure_ascii=False,indent=2).replace("null", "\"нет данных\""))}</pre></section>' for title, audience, data in panels)
     dora_tiles = "".join(f'<article class="dora-card"><p>{escape(label)}</p><strong>{escape(value)}</strong><p>{escape(goal)}</p></article>'
                          for label, value, goal in dora_cards(dora))
+    drill_tiles = "".join(f'<article class="dora-card"><p>{escape(label)}</p><strong>{escape(value)}</strong><p>{escape(goal)}</p></article>'
+                          for label, value, goal in dora_cards(drill)) if drill.get("deployment_count") else ""
+    drill_summary = (
+        f'<section class="dora-summary"><h2>DORA · проверка восстановления (все 4 метрики измерены)</h2>'
+        f'<p>{escape(drill.get("environment") or "lab10-recovery-drill")} · '
+        f'{drill.get("deployment_count", 0)} попыток · '
+        f'{escape((drill.get("start_utc") or "")[:10])} — {escape((drill.get("end_utc") or "")[:10])}</p>'
+        f'<div class="dora-tiles">{drill_tiles}</div>'
+        '<p>Контролируемые отказы и восстановление по наблюдаемому реестру инцидентов; короткая выборка не определяет уровень команды.</p></section>'
+    ) if drill_tiles else ""
     dora_summary = (f'<section class="dora-summary"><h2>DORA · основной сайт</h2><p>{escape(dora.get("environment") or "Среда не измерена")} · '
                     f'{dora.get("deployment_count", 0)} завершённых попыток · '
                     f'{escape((dora.get("start_utc") or "")[:10])} — {escape((dora.get("end_utc") or "")[:10])}</p>'
                     f'<div class="dora-tiles">{dora_tiles}</div><p>Числа крупным шрифтом — измерения. Цели — план следующего цикла. '
-                    'Изолированная проверка восстановления приведена отдельно; её отказы не относятся к основному сайту.</p></section>')
+                    'Изолированная проверка восстановления приведена ниже; её отказы не относятся к основному сайту.</p></section>'
+                    f'{drill_summary}')
     labs = "".join(f'<a href="lab-{i:02d}/README.md">ЛЗ {i:02d}</a>' for i in range(1,16))
     project_url = project.get("project", {}).get("url", "https://github.com/users/Akira-vs96/projects/2")
     views = "".join(f'<a href="{escape(project_url)}/views/{row["number"]}">{escape(row["name"])}</a>' for row in project.get("views", []))
