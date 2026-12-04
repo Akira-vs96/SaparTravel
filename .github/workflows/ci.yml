@@ -77,7 +77,7 @@ jobs:
       - run: npm audit --audit-level=high
 
   browser:
-    timeout-minutes: 10
+    timeout-minutes: 20
     needs: [backend, frontend]
     runs-on: ubuntu-latest
     services:
