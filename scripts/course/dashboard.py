@@ -33,7 +33,7 @@ def render():
     project_audit = project.get("audit", {})
     audit = read("docs/labs/evidence/audit.json") or {}
     flow = read("docs/labs/lab-09/evidence/flow.json") or {}
-    dora = first_snapshot("docs/labs/lab-10/evidence/dora-current.json", "docs/labs/lab-10/evidence/dora.json")
+    dora = first_snapshot("docs/labs/lab-10/evidence/dora-public.json", "docs/labs/lab-10/evidence/dora-current.json", "docs/labs/lab-10/evidence/dora.json")
     drill = read("docs/labs/lab-10/evidence/drill-dora.json") or {}
     ci = read("docs/labs/lab-10/evidence/remote-ci-current.json") or {}
     security = read("docs/labs/lab-07/evidence/2026-10-31/summary.json") or {}
