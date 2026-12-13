@@ -110,7 +110,7 @@ PACKING_TEMPLATES: dict[str, list[dict[str, Any]]] = {
     "culture": [
         {"id": "offline-pdf", "category": "docs", "essential": True,
          "ru": "PDF-билет SaparTravel, загранпаспорт и копия брони",
-         "kk": "SaparTravel PDF-билеті, төлқұжат және бронь көшірмесі",
+         "kk": "SaparTravel PDF-билеті, төлқұжат және брондау көшірмесі",
          "en": "SaparTravel PDF ticket, passport & booking backup"},
         {"id": "walk-shoes", "category": "clothing", "essential": True,
          "ru": "Удобная обувь для 12–15 тыс. шагов по брусчатке",

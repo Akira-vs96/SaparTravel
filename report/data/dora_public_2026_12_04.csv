@@ -1,0 +1,5 @@
+metric,value,note
+Deployment Frequency,15 / апта,"15 deploy, 27.11–04.12"
+Lead Time (медиана),6.4 мин,commit → сәтті deploy
+Change Failure Rate,0%,0 инцидент (журнал толық)
+Recovery (MTTR),"54,3 с","recovery drill, оқшау стенд"

@@ -256,7 +256,8 @@ def run(base_url: str) -> None:
             assert tour["max_participants"] == 8 and tour["services"][0]["price"] == "7500.00"
             assert tour["cancellation_rules"][0]["days_before"] == 10
             tour_title_ru = tour_values["ru"]["title"]
-            card = page.locator(".manage-tour-card").filter(has_text=tour_title_ru)
+            # Management cards show the title in the interface language (English here).
+            card = page.locator(".manage-tour-card").filter(has_text=tour_values["en"]["title"])
             expect(card.get_by_text("Draft", exact=True)).to_be_visible()
 
             card.get_by_role("button", name="Departures", exact=True).click()
@@ -304,8 +305,10 @@ def run(base_url: str) -> None:
             expect(dialog.locator(".service-editor-row").get_by_label("Name · EN", exact=True)).to_have_value("Coastal transfer")
             expect(dialog.get_by_label("Days before departure", exact=True).first).to_have_value("10")
             dialog.get_by_role("button", name="Russian", exact=True).click()
-            edited_title = f"{tour_title_ru} — обновлено"
-            dialog.get_by_label("Title (Russian)", exact=True).fill(edited_title)
+            dialog.get_by_label("Title (Russian)", exact=True).fill(f"{tour_title_ru} — обновлено")
+            dialog.get_by_role("button", name="English", exact=True).click()
+            edited_title = f"{tour_values['en']['title']} — updated"
+            dialog.get_by_label("Title (English)", exact=True).fill(edited_title)
             save_dialog(page, dialog, f"/manage/experiences/{tour['id']}", "PATCH")
             card = page.locator(".manage-tour-card").filter(has_text=edited_title)
             expect(card).to_be_visible()

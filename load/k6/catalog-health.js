@@ -5,9 +5,9 @@ export const options = {
   scenarios: {
     catalog: {
       executor: "constant-arrival-rate",
-      rate: Number(__ENV.K6_RATE || 20),
+      rate: Number(__ENV.LOAD_RATE || 20),
       timeUnit: "1s",
-      duration: __ENV.K6_DURATION || "30s",
+      duration: __ENV.LOAD_DURATION || "30s",
       preAllocatedVUs: 10,
       maxVUs: 50,
     },

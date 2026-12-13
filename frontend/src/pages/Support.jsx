@@ -63,8 +63,8 @@ export default function Support({ embedded = false }) {
                   <MessageCircle size={25} />
                   <div>
                     <h2>{ticket.subject}</h2>
-                    <small>{ticket.priority} · {t(`priority${ticket.priority}`)}</small>
                     <small>
+                      {ticket.priority} · {t(`priority${ticket.priority}`)} ·{" "}
                       {formatTime(ticket.updated_at || ticket.created_at, lang)}
                     </small>
                   </div>

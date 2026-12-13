@@ -157,8 +157,8 @@ def seed_scenarios(db, accounts):
             booking = commerce.create_booking(db, user, BookingInput(
                 departure_id=departure.id, travelers_count=2,
                 contact_name=user.name, contact_email=user.email,
-                participants=[{"name": user.name}, {"name": "Демо участник"}],
-                notes="Синтетическая история демонстрационного аккаунта"))
+                participants=[{"name": user.name}, {"name": "Демо қатысушы"}],
+                notes="Демонстрациялық аккаунттың синтетикалық тарихы"))
             booking.reference = reference
             db.flush()
             if kind != "pending":
@@ -169,32 +169,32 @@ def seed_scenarios(db, accounts):
             commerce.complete_booking(db, db.get(User, tour.vendor_id), booking.id)
             completed.append(booking)
         elif kind == "refunded":
-            commerce.cancel_booking(db, user, booking.id, "Демонстрация отмены с полным возвратом")
+            commerce.cancel_booking(db, user, booking.id, "Толық қайтарыммен бас тартудың демонстрациясы")
     for index, booking in enumerate(completed):
         if not db.scalar(select(Review.id).where(Review.booking_id == booking.id)):
             experience_id = booking.departure.experience_id
             db.add(Review(booking_id=booking.id, user_id=user.id, experience_id=experience_id,
-                          rating=5 if index != 1 else 4, title="Демонстрационный отзыв о поездке",
-                          text="Синтетический отзыв: удобная программа и внимательный организатор. Используется только для демонстрации сервиса.",
+                          rating=5 if index != 1 else 4, title="Сапар туралы демонстрациялық пікір",
+                          text="Синтетикалық пікір: бағдарлама ыңғайлы, туроператор мұқият болды. Тек сервисті көрсету үшін қолданылады.",
                           status="approved", moderated_by=admin.id, moderated_at=current))
             refresh_review_rating(db, experience_id)
     if not db.get(SavedSearch, demo_id("saved-search")):
-        db.add(SavedSearch(id=demo_id("saved-search"), user_id=user.id, name="Природа до 300 000 ₸",
+        db.add(SavedSearch(id=demo_id("saved-search"), user_id=user.id, name="Табиғат, 300 000 ₸ дейін",
                            filters={"category": "Nature", "max_price": "300000", "sort": "price_asc"}))
     if completed and not db.get(SupportTicket, demo_id("ticket")):
         booking = completed[0]
         vendor_id = booking.departure.experience.vendor_id
         ticket = SupportTicket(id=demo_id("ticket"), user_id=user.id, vendor_id=vendor_id,
-                               booking_id=booking.id, subject="Документы после поездки", status="resolved")
+                               booking_id=booking.id, subject="Сапардан кейінгі құжаттар", status="resolved")
         db.add(ticket)
         db.flush()
         db.add(SupportMessage(ticket_id=ticket.id, author_id=user.id, author_role="traveler",
-                              body="Где скачать подтверждение поездки?"))
+                              body="Сапар растауын қайдан жүктеп алуға болады?"))
         db.add(SupportMessage(ticket_id=ticket.id, author_id=vendor_id, author_role="vendor",
-                              body="Подтверждение доступно на странице бронирования. Спасибо за путешествие!"))
+                              body="Растау брондау бетінде қолжетімді. Бізбен саяхаттағаныңызға рахмет!"))
         emit_event(db, user.id, "support.reply", "Ответ поддержки", "Организатор ответил на ваше обращение.",
                    booking_id=booking.id, title_en="Support replied", title_kk="Қолдау жауабы",
-                   body_en="Your organizer has replied to your support request.", body_kk="Ұйымдастырушы өтінішіңізге жауап берді.")
+                   body_en="Your organizer has replied to your support request.", body_kk="Туроператор өтінішіңізге жауап берді.")
 
 
 if __name__ == "__main__":

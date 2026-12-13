@@ -115,7 +115,7 @@ export function Analytics() {
 }
 export function Moderation({ readonly = false }) {
   const { t, token, lang, notify, errorText } = useApp();
-  const resource = useResource("/manage/reviews", { auth: true });
+  const resource = useResource(`/manage/reviews?lang=${lang}`, { auth: true });
   const [busy, setBusy] = useState("");
   return (
     <ResourceState resource={resource}>

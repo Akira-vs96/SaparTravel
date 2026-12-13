@@ -253,7 +253,7 @@ function CompareColumn({ item }) {
                 <dt>{t("restrictions")}</dt>
                 <dd>
                   {tour.min_participants || 1}–{tour.max_participants || 20}{" "}
-                  {t("travelers").toLowerCase()}
+                  {t("travelersShort")}
                 </dd>
               </div>
             </dl>

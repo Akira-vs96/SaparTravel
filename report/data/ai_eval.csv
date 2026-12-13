@@ -1,0 +1,4 @@
+variant,exact_record_match,macro_f1_slots
+Ережелер (baseline),1.0,1.0
+Gemini zero-shot,1.0,1.0
+Gemini few-shot,0.9705882352941176,0.9945054945054945

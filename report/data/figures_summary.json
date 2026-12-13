@@ -1,0 +1,22 @@
+{
+ "commit_authors": {
+  "Нұрасыл (Akira-vs96)": 84,
+  "Бибінұр (Bibinurb)": 2,
+  "Әмір (Amir)": 7,
+  "Copilot (бот)": 2,
+  "Елнара (aidarrnara)": 1
+ },
+ "monte_carlo": {
+  "50": 9,
+  "70": 11,
+  "85": 13,
+  "95": 16
+ },
+ "raid_emv_hours": 62.0,
+ "raid_risks": 20,
+ "dora_public": {
+  "deployment_count": 15,
+  "lead_time_median_hours": 0.1063888888888889,
+  "change_failure_rate_percent": 0.0
+ }
+}

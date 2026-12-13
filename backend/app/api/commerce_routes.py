@@ -241,7 +241,7 @@ def confirmation(booking_id: str, user: CurrentUser, db: DbSession, lang: Langua
     if item.status not in ("confirmed", "completed"):
         raise HTTPException(409, "Подтверждение доступно после оплаты.")
     data = booking_data(item, lang)
-    title = {"ru": "Подтверждение бронирования", "en": "Booking confirmation", "kk": "Броньды растау"}[lang]
+    title = {"ru": "Подтверждение бронирования", "en": "Booking confirmation", "kk": "Брондауды растау"}[lang]
     notice = {"ru": "Демонстрационное подтверждение. Тестовая оплата. Деньги не списываются.",
               "en": "Demonstration confirmation. Test payment. No money is charged.",
               "kk": "Демонстрациялық растау. Сынақ төлемі. Ақша алынбайды."}[lang]

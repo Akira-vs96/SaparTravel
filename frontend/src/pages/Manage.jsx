@@ -34,6 +34,9 @@ import {
 import Support from "./Support";
 import MailDelivery from "./MailDelivery";
 
+// Manage API returns the base (ru) title for editing; show the localized one in lists.
+const localTitle = (tour, lang) => (lang !== "ru" && tour[`title_${lang}`]) || tour.title;
+
 export default function Manage() {
   const { user, lang, t, token, notify, errorText } = useApp();
   const [tab, setTab] = useState("tours");
@@ -77,7 +80,7 @@ export default function Manage() {
             className={tab === "bookings" ? "active" : ""}
             onClick={() => setTab("bookings")}
           >
-            {t("bookings")}
+            {t("manageBookings")}
           </button>
           {user.role === "admin" && (
             <button
@@ -138,7 +141,7 @@ export default function Manage() {
               <div className="manage-tour-list">
                 {data.items.map((tour) => (
                   <article className="manage-tour-card" key={tour.id}>
-                    <Photo src={tour.image_url} alt={tour.title} />
+                    <Photo src={tour.image_url} alt={localTitle(tour, lang)} />
                     <div className="manage-tour-info">
                       <span
                         className={`status-badge ${tour.is_published ? "confirmed" : "pending"}`}
@@ -148,7 +151,7 @@ export default function Manage() {
                             (tour.is_published ? "published" : "draft"),
                         )}
                       </span>
-                      <h2>{tour.title}</h2>
+                      <h2>{localTitle(tour, lang)}</h2>
                       <p>
                         {tour.destination} · {tour.duration_days} {t("days")} ·{" "}
                         {money(tour.price_from, lang)}
@@ -1025,7 +1028,7 @@ function DepartureEditor({ tour, onClose, onSaved }) {
         if (!busy) onClose();
       }}
     >
-      <h3>{tour.title}</h3>
+      <h3>{localTitle(tour, lang)}</h3>
       {departures.length ? (
         <div className="departure-list">
           {departures.map((item) => (

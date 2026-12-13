@@ -160,7 +160,7 @@ export default function Home() {
             >
               {[1, 2, 3, 4, 5, 6, 8, 10].map((n) => (
                 <option key={n} value={n}>
-                  {n} {t("travelers").toLowerCase()}
+                  {n} {t("travelersShort")}
                 </option>
               ))}
             </select>

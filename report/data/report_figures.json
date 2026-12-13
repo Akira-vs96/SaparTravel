@@ -1,0 +1,332 @@
+{
+ "figures": [
+  {
+   "n": 1,
+   "rel": "artifacts/project-management/01-zhoba-uakyt-shkalasy.png",
+   "title": "Жобаның күндер бойынша жолы"
+  },
+  {
+   "n": 2,
+   "rel": "artifacts/project-management/06-kuzyretter-kartasy.png",
+   "title": "Жоба менеджері вакансияларындағы құзыреттердің жиілігі (10 вакансия)"
+  },
+  {
+   "n": 3,
+   "rel": "pages/desktop/01-bas-bet-1.png",
+   "title": "SaparTravel басты беті (қазақ тілі, 1440×900)"
+  },
+  {
+   "n": 4,
+   "rel": "pages/desktop/03-turler-katalogy-1.png",
+   "title": "Турлар каталогы: іздеу және сүзгілер"
+  },
+  {
+   "n": 5,
+   "rel": "pages/desktop/04-tur-sipattamasy-1.png",
+   "title": "Тур сипаттамасы беті (Алматы өңірінің көлдері мен шатқалдары)"
+  },
+  {
+   "n": 6,
+   "rel": "artifacts/github/01-repozitoriy.png",
+   "title": "SaparTravel GitHub репозиторийі"
+  },
+  {
+   "n": 9,
+   "rel": "artifacts/project-management/05-story-map.png",
+   "title": "Пайдаланушы тарихшаларының картасы (story map) және MVP шекарасы"
+  },
+  {
+   "n": 10,
+   "rel": "artifacts/architecture/01-zhuie-arkhitekturasy.png",
+   "title": "SaparTravel жүйесінің архитектурасы"
+  },
+  {
+   "n": 11,
+   "rel": "artifacts/architecture/03-derekqor-er-sxemasy.png",
+   "title": "Деректер қорының негізгі ER-сызбасы"
+  },
+  {
+   "n": 12,
+   "rel": "artifacts/analytics/01-tco-roi.png",
+   "title": "Жинақталған TCO мен пайданың салыстыруы"
+  },
+  {
+   "n": 13,
+   "rel": "artifacts/analytics/02-sezimtaldyq.png",
+   "title": "ROI сезімталдық талдауы"
+  },
+  {
+   "n": 14,
+   "rel": "artifacts/analytics/03-byudzhet-12-ai.png",
+   "title": "12 айлық бюджет пен табыс"
+  },
+  {
+   "n": 15,
+   "rel": "artifacts/analytics/04-ornalastyru-nuskalary.png",
+   "title": "Орналастыру нұсқаларының 36 айлық TCO салыстыруы"
+  },
+  {
+   "n": 16,
+   "rel": "artifacts/analytics/07-raid-zhylu-kartasy.png",
+   "title": "RAID тәуекелдерінің жылу картасы (ықтималдық × әсер)"
+  },
+  {
+   "n": 17,
+   "rel": "pages/desktop/10-kupiyalylyk.png",
+   "title": "Құпиялылық саясаты беті"
+  },
+  {
+   "n": 18,
+   "rel": "artifacts/architecture/02-ci-cd-qubyrzholy.png",
+   "title": "CI/CD құбыржолының сызбасы"
+  },
+  {
+   "n": 19,
+   "rel": "artifacts/github/02-actions-zhumys-agyndary.png",
+   "title": "GitHub Actions: жұмыс ағындарының тізімі"
+  },
+  {
+   "n": 20,
+   "rel": "artifacts/github/03b-ci-run-zhobtary.png",
+   "title": "CI іске қосылуы 47298233804: барлық 6 job сәтті (04.12.2026)"
+  },
+  {
+   "n": 22,
+   "rel": "pages/desktop/14-tolem-resimdeu-1.png",
+   "title": "Төлемді рәсімдеу беті (демо-режим)"
+  },
+  {
+   "n": 23,
+   "rel": "pages/desktop/17-bron-tolyk-1.png",
+   "title": "Брондау туралы толық ақпарат беті"
+  },
+  {
+   "n": 24,
+   "rel": "artifacts/testing/06-pdf-bilet-kk.png",
+   "title": "Жүйе жасаған қазақша PDF-билет (демо-брондау)"
+  },
+  {
+   "n": 25,
+   "rel": "pages/desktop/22-admin-turler.png",
+   "title": "Әкімші кабинеті: турларды басқару"
+  },
+  {
+   "n": 26,
+   "rel": "pages/desktop/23-admin-analitika.png",
+   "title": "Әкімші кабинеті: аналитика"
+  },
+  {
+   "n": 27,
+   "rel": "pages/desktop/27-zhetkizushi-kabineti.png",
+   "title": "Туроператор кабинеті"
+  },
+  {
+   "n": 28,
+   "rel": "pages/mobile/m01-bas-bet.png, pages/mobile/m02-turler-katalogy.png, pages/mobile/m04-brondaularym.png",
+   "title": "Мобильді нұсқа (390×844): басты бет, каталог, брондауларым"
+  },
+  {
+   "n": 29,
+   "rel": "artifacts/project-management/03-wbs-qurylymy.png",
+   "title": "WBS құрылымы (1–2 деңгей, сағат)"
+  },
+  {
+   "n": 30,
+   "rel": "artifacts/project-management/04-reliz-zhospary-gantt.png",
+   "title": "Инкременттер мен белестер бойынша релиз жоспары"
+  },
+  {
+   "n": 31,
+   "rel": "artifacts/analytics/05-monte-karlo-gistogramma.png",
+   "title": "Монте-Карло: аяқталу аптасының гистограммасы"
+  },
+  {
+   "n": 32,
+   "rel": "artifacts/analytics/06-monte-karlo-cdf.png",
+   "title": "Монте-Карло: жинақталған ықтималдық (CDF)"
+  },
+  {
+   "n": 33,
+   "rel": "artifacts/analytics/08-cfd-sprint-1.png",
+   "title": "Жинақталған ағын диаграммасы (CFD), 1-спринт (симуляция)"
+  },
+  {
+   "n": 34,
+   "rel": "artifacts/analytics/08-cfd-sprint-2.png",
+   "title": "Жинақталған ағын диаграммасы (CFD), 2-спринт (симуляция)"
+  },
+  {
+   "n": 36,
+   "rel": "artifacts/project-management/07-wsjf-reitingi.png",
+   "title": "Портфель бастамаларының WSJF рейтингі"
+  },
+  {
+   "n": 37,
+   "rel": "artifacts/project-management/02-aptalyk-kommitter.png",
+   "title": "Апталық коммиттер саны (origin/main)"
+  },
+  {
+   "n": 38,
+   "rel": "artifacts/analytics/09-dora-dashbordy.png",
+   "title": "DORA дашборды (жария демо, 27.11–04.12.2026)"
+  },
+  {
+   "n": 39,
+   "rel": "artifacts/testing/01-avtotestter.png",
+   "title": "Автотесттер жиынтықтары бойынша нәтиже"
+  },
+  {
+   "n": 40,
+   "rel": "artifacts/testing/02-uat-natizheleri.png",
+   "title": "UAT сценарийлерінің нәтижесі"
+  },
+  {
+   "n": 42,
+   "rel": "artifacts/testing/03-tolem-kadamy-kate-kk-768.png",
+   "title": "Локализация тесті: төлем қадамындағы қате хабарламасы (kk, 768 px)"
+  },
+  {
+   "n": 43,
+   "rel": "artifacts/testing/04-bron-rastaldy-kk-768.png",
+   "title": "Локализация тесті: брондау расталды (kk, 768 px)"
+  },
+  {
+   "n": 44,
+   "rel": "pages/desktop/06b-zhi-tandauy-natizhe-public.png",
+   "title": "ЖИ-кеңесші: қазақша сұраныс және танылған параметрлер (жария сайт, 12.12.2026, түзетулерге дейін)"
+  },
+  {
+   "n": 45,
+   "rel": "pages/desktop/06c-zhi-tandauy-katalog-public.png",
+   "title": "ЖИ-кеңесші ұсынған каталогтағы тур"
+  },
+  {
+   "n": 46,
+   "rel": "artifacts/analytics/10-zhi-eval.png",
+   "title": "ЖИ-кеңесшіні бағалау нәтижелері (34 мысал)"
+  },
+  {
+   "n": 47,
+   "rel": "artifacts/analytics/11-pm-assistent-qateleri.png",
+   "title": "PM-ассистент промпт нұсқалары бойынша мағыналық қателер"
+  },
+  {
+   "n": 48,
+   "rel": "presentation/slide-01.png",
+   "title": "Қорғау презентациясының титулдық слайды"
+  },
+  {
+   "n": 49,
+   "rel": "presentation/slide-13.png",
+   "title": "Қорғау презентациясының «Нәтижелер» слайды (қазақ тілінде)"
+  },
+  {
+   "n": 50,
+   "rel": "pages/desktop/12-tirkelu.png",
+   "title": "Тіркелу беті"
+  },
+  {
+   "n": 51,
+   "rel": "pages/desktop/16-brondaularym.png",
+   "title": "Жеке кабинет: брондауларым"
+  },
+  {
+   "n": 52,
+   "rel": "pages/desktop/24-admin-tolemder.png",
+   "title": "Әкімші кабинеті: төлемдер"
+  },
+  {
+   "n": 53,
+   "rel": "pages/desktop/08-salystyru.png",
+   "title": "Турларды салыстыру"
+  },
+  {
+   "n": 54,
+   "rel": "pages/desktop/28-karangy-tema.png",
+   "title": "Қараңғы тақырып"
+  },
+  {
+   "n": 55,
+   "rel": "artifacts/github/12-public-site-kk.png",
+   "title": "Жария сайт sapartravel.onrender.com (қазақ тілі)"
+  }
+ ],
+ "placeholders": [
+  {
+   "n": 7,
+   "title": "GitHub Project тақтасы (Kanban көрінісі, WIP-лимиттер)",
+   "need": "GitHub Project №2 тақтасының Board көрінісі: бағандар, карточкалар және WIP-лимиттер көрінетін скриншот",
+   "where": "github.com → Akira-vs96 → Projects → SaparTravel (иесінің аккаунтымен кіру қажет)",
+   "reason": "Тақта жеке; авторизациясыз ашқанда 404 қайтарылады",
+   "section": "3.3, 8.4"
+  },
+  {
+   "n": 8,
+   "title": "Сұхбат хаттамасы (INT-01 немесе INT-02)",
+   "need": "Нақты респондентпен өткізілген сұхбаттың хаттамасы немесе жазбасы (күні, рөлі, негізгі жауаптар; дербес деректер жасырылған)",
+   "where": "Команда сұхбатты өткізгеннен кейін docs/requirements/interviews.md толтырылып, скриншот алынады",
+   "reason": "Сұхбаттар өткізілмеген; тек сұрақтар нұсқаулығы бар",
+   "section": "4.1"
+  },
+  {
+   "n": 21,
+   "title": "main тармағын қорғау ережесі (GitHub Settings → Branches)",
+   "need": "Branch protection rule беті: міндетті 6 тексеру мен strict режимі көрінетін скриншот",
+   "where": "github.com/Akira-vs96/SaparTravel/settings/branches (репозиторий иесінің аккаунтымен)",
+   "reason": "Settings беті тек әкімшіге ашық; дәлел JSON түрінде ғана сақталған",
+   "section": "7.3"
+  },
+  {
+   "n": 35,
+   "title": "Команда ретроспективасының тақтасы",
+   "need": "Нақты өткізілген ретроспективаның тақтасы (Жақсы / Жақсартуға болады / Әрекеттер) немесе хаттама скриншоты, күні мен қатысушылары көрсетілген",
+   "where": "Miro/FigJam/GitHub Discussion немесе кездесу фотосы; ретро өткізілгеннен кейін түсіріледі",
+   "reason": "Репозиторийде тек симуляцияланған хаттама бар",
+   "section": "8.6"
+  },
+  {
+   "n": 41,
+   "title": "Тапсырыс беруші қол қойған UAT хаттамасы",
+   "need": "UAT-01…UAT-10 сценарийлері бойынша тапсырыс берушінің (немесе PO-ның) қолы мен күні бар хаттама беті",
+   "where": "Қабылдау кездесуінен кейін қол қойылған PDF/сканер; docs/qa қалтасына қосу",
+   "reason": "Сценарийлер тек автоматты түрде орындалған, сыртқы қабылдау өткізілмеген",
+   "section": "9.3"
+  }
+ ],
+ "tables": {
+  "labmap": 1,
+  "numbers": 2,
+  "card": 3,
+  "case": 4,
+  "team": 5,
+  "models": 6,
+  "stake": 7,
+  "comm": 8,
+  "raci": 9,
+  "stories": 10,
+  "nfr": 11,
+  "tco": 12,
+  "alts": 13,
+  "sla": 14,
+  "unit": 15,
+  "raidtop": 16,
+  "stride": 17,
+  "stack": 18,
+  "capacity": 19,
+  "mc": 20,
+  "options": 21,
+  "dora": 22,
+  "tests": 23,
+  "defects": 24,
+  "aicost": 25,
+  "planfact": 26,
+  "control": 27,
+  "contrib": 28,
+  "lessons": 29,
+  "artifacts": 30,
+  "nfrfull": 31,
+  "raidfull": 32,
+  "wbsfull": 33,
+  "missing": 34
+ }
+}

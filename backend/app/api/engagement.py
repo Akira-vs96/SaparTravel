@@ -12,7 +12,7 @@ from app.api.schemas import InputModel, Language, Name, Role
 from app.core.security import Admin, CurrentUser, DbSession, Manager
 from app.domain.engagement import AuditLog, Notification, PasswordReset, Review, SavedSearch, SupportMessage, SupportTicket, UserAccessBoundary
 from app.domain.models import Booking, CategoryRecord, Departure, Experience, User, utc_now
-from app.services.catalog_service import user_data
+from app.services.catalog_service import localized, user_data
 from app.services.engagement_service import audit, emit_event, refresh_review_rating
 from app.services import support_service
 
@@ -341,11 +341,14 @@ def update_ticket_status(ticket_id: str, data: TicketStatusInput, user: CurrentU
     return ticket_data(item)
 
 
-def review_data(item, private=False):
+def review_data(item, private=False, db=None, lang="ru"):
     result = {**columns(item, ("id", "rating", "title", "text", "created_at")),
               "author_name": item.author.name, "verified_trip": True}
     if private:
         result.update(columns(item, ("booking_id", "experience_id", "status", "moderated_at")))
+        experience = db.get(Experience, item.experience_id) if db is not None else None
+        if experience is not None:
+            result["experience_title"] = localized(experience, "title", lang)
     return result
 
 
@@ -388,14 +391,14 @@ def create_review(data: ReviewInput, user: CurrentUser, db: DbSession):
 
 
 @router.get("/manage/reviews")
-def manage_reviews(user: Manager, db: DbSession, status: Literal["pending", "approved", "rejected"] | None = None, limit: int = Query(default=50, ge=1, le=100), offset: int = Query(default=0, ge=0, le=1000000)):
+def manage_reviews(user: Manager, db: DbSession, status: Literal["pending", "approved", "rejected"] | None = None, lang: Language = "ru", limit: int = Query(default=50, ge=1, le=100), offset: int = Query(default=0, ge=0, le=1000000)):
     query = select(Review).join(Experience, Experience.id == Review.experience_id)
     if user.role != "admin":
         query = query.where(Experience.vendor_id == user.id)
     if status:
         query = query.where(Review.status == status)
     items = db.scalars(query.order_by(Review.created_at.desc(), Review.id).offset(offset).limit(limit))
-    return {"items": [review_data(item, True) for item in items]}
+    return {"items": [review_data(item, True, db, lang) for item in items]}
 
 
 @router.patch("/admin/reviews/{review_id}")

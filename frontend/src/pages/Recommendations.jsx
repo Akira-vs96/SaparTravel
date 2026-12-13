@@ -29,7 +29,7 @@ export default function Recommendations() {
   return (
     <div className="page-container recommendation-page">
       <PageHeading
-        eyebrow="SAPAR / DISCOVER"
+        eyebrow={t("recommendationsEyebrow")}
         title={t("recommendations")}
         text={t("recommendationsText")}
       />

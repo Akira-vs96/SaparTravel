@@ -31,7 +31,7 @@ def cancellation_policy(experience=None, lang="ru") -> dict:
     rules = sorted(rules, key=lambda rule: rule["days_before"], reverse=True)
     descriptions = {"ru": "; ".join(f"От {r['days_before']} дн. до начала — {r['refund_percent']}%" for r in rules) + ". При отмене поставщиком — 100%. Учебная политика, не требование закона.",
                     "en": "; ".join(f"At least {r['days_before']} days before — {r['refund_percent']}%" for r in rules) + ". Vendor cancellation: 100%. Educational policy, not a statement of law.",
-                    "kk": "; ".join(f"Басталуға {r['days_before']} күн қалғанда — {r['refund_percent']}%" for r in rules) + ". Жеткізуші тоқтатса — 100%. Оқу саясаты, заң талабы емес."}
+                    "kk": "; ".join(f"Басталуға {r['days_before']} күн қалғанда — {r['refund_percent']}%" for r in rules) + ". Туроператор тоқтатса — 100%. Оқу саясаты, заң талабы емес."}
     return {"version": "demo-v1", "name": {"ru":"Учебные условия отмены","en":"Demo cancellation policy","kk":"Демо тоқтату шарттары"}[lang],
             "educational": True, "rules": rules, "description": descriptions[lang], "translations": descriptions}
 
@@ -145,8 +145,8 @@ def history_reason(reason, lang):
         "Места зарезервированы на время оплаты": ("Places reserved while awaiting payment", "Төлемді күту кезінде орындар сақталды"),
         "Время резерва мест истекло": ("The place reservation expired", "Орындарды сақтау мерзімі аяқталды"),
         "Подтверждено после успешной оплаты": ("Confirmed after successful payment", "Сәтті төлемнен кейін расталды"),
-        "Резерв закрыт до получения оплаты": ("The reservation closed before payment was received", "Төлем түскенге дейін бронь жабылды"),
-        "Отмена поставщиком или администратором": ("Cancelled by the organizer or administrator", "Ұйымдастырушы немесе әкімші тоқтатты"),
+        "Резерв закрыт до получения оплаты": ("The reservation closed before payment was received", "Төлем түскенге дейін брондау жабылды"),
+        "Отмена поставщиком или администратором": ("Cancelled by the organizer or administrator", "Туроператор немесе әкімші тоқтатты"),
         "Отмена путешественником": ("Cancelled by the traveler", "Саяхатшы бас тартты"),
         "Поездка завершена": ("The trip was completed", "Сапар аяқталды"),
     }

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { LoaderCircle, RotateCcw, Send, Sparkles } from "lucide-react";
 import { api } from "../api";
 import { useApp } from "../context";
+import { formatNumber } from "../i18n";
 import TourCard from "../components/TourCard";
 import MountainTerrain3D from "../components/MountainTerrain3D";
 
@@ -34,8 +35,7 @@ export default function Assistant() {
 
   const filterSummary = (filters = {}) => {
     const values = [];
-    const locale = lang === "en" ? "en-US" : lang === "kk" ? "kk-KZ" : "ru-KZ";
-    const amount = new Intl.NumberFormat(locale).format(filters.budget || 0);
+    const amount = formatNumber(filters.budget || 0, lang);
     if (filters.budget) values.push(`${t("assistantFilterBudget")}: ${amount} ₸`);
     if (filters.category) values.push(`${t("assistantFilterCategory")}: ${t(filters.category)}`);
     if (filters.duration_max) values.push(`${t("assistantFilterDuration")}: ${filters.duration_max}`);

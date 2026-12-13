@@ -47,18 +47,18 @@ def rounded(value):
 def emit(db, booking, event, title, body, actor=None):
     from app.services.engagement_service import emit_event, audit
     translations = {
-        "booking.created": ("Seats reserved", "Your booking is awaiting payment.", "Орындар сақталды", "Бронь төлемді күтуде."),
+        "booking.created": ("Seats reserved", "Your booking is awaiting payment.", "Орындар сақталды", "Брондау төлемді күтуде."),
         "booking.expired": ("Reservation expired", "The payment deadline passed and the seats are available again.", "Резерв мерзімі аяқталды", "Төлем мерзімі аяқталды, орындар қайта қолжетімді."),
-        "booking.cancelled": ("Booking cancelled", "Your booking was cancelled and the seats were released.", "Бронь тоқтатылды", "Бронь тоқтатылып, орындар босатылды."),
+        "booking.cancelled": ("Booking cancelled", "Your booking was cancelled and the seats were released.", "Брондау тоқтатылды", "Брондау тоқтатылып, орындар босатылды."),
         "booking.completed": ("Trip completed", "Thank you for travelling. You can now leave a review.", "Сапар аяқталды", "Саяхат үшін рақмет. Енді пікір қалдыруға болады."),
         "payment.failed": ("Payment declined", "The payment did not complete. You may try another allowed test card.", "Төлем қабылданбады", "Төлем аяқталмады. Басқа рұқсат етілген тест картасын қолданып көріңіз."),
         "payment.pending": ("Payment outcome pending", "The provider result is unknown. Check its status before retrying.", "Төлем нәтижесі күтілуде", "Провайдер нәтижесі белгісіз. Қайталаудан бұрын күйін тексеріңіз."),
-        "payment.succeeded": ("Payment received", "Your booking is confirmed.", "Төлем алынды", "Бронь расталды."),
-        "payment.late": ("Late payment", "Your reservation had closed. A full compensation refund was created.", "Кешіккен төлем", "Резерв жабылған. Толық өтемақы қайтарымы жасалды."),
+        "payment.succeeded": ("Payment received", "Your booking is confirmed.", "Төлем алынды", "Брондау расталды."),
+        "payment.late": ("Late payment", "Your reservation had closed. A full compensation refund was created.", "Кешіккен төлем", "Брондау жабылған. Толық өтемақы қайтарымы жасалды."),
         "refund.succeeded": ("Refund completed", "The demo provider confirmed your refund.", "Қаражат қайтарылды", "Демо провайдер қаражат қайтарымын растады."),
         "refund.failed": ("Refund needs another attempt", "The provider could not complete the refund. It can be retried.", "Қайтарымды қайталау қажет", "Провайдер қайтарымды аяқтай алмады. Қайталап көріңіз."),
     }
-    en, en_body, kk, kk_body = translations.get(event, ("Booking update", body, "Бронь жаңартылды", body))
+    en, en_body, kk, kk_body = translations.get(event, ("Booking update", body, "Брондау жаңартылды", body))
     emit_event(db, booking.user_id, event, title, body, booking_id=booking.id,
                title_en=en, title_kk=kk, body_en=en_body, body_kk=kk_body)
     audit(db, actor.id if hasattr(actor, "id") else actor, event, "booking", booking.id, {"reference": booking.reference})
@@ -191,7 +191,7 @@ def quote_booking(db, user, data, lang="ru"):
     return {"subtotal_amount": money(subtotal), "discount_amount": money(discount), "total_amount": money(subtotal-discount),
             "currency": "KZT", "items": items, "cancellation_policy": cancellation_policy(experience, lang),
             "available_seats": departure.capacity - reserved_seats(db, departure.id, now()),
-            "notice": {"ru": "Расчёт действителен на момент запроса. Цена и места будут проверены при создании бронирования.", "en": "This quote is valid at request time. Price and availability are checked again when booking.", "kk": "Есеп сұрау сәтіне жарамды. Баға мен орындар бронь жасау кезінде қайта тексеріледі."}[lang]}
+            "notice": {"ru": "Расчёт действителен на момент запроса. Цена и места будут проверены при создании бронирования.", "en": "This quote is valid at request time. Price and availability are checked again when booking.", "kk": "Есеп сұрау сәтіне жарамды. Баға мен орындар брондау жасау кезінде қайта тексеріледі."}[lang]}
 
 def require_demo():
     if not get_settings().payment_demo_enabled:

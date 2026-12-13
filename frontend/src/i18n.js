@@ -23,7 +23,7 @@ const strings = {
   ],
   duplicateDate: [
     "На выбранную дату уже есть выезд.",
-    "Таңдалған күнге шығу бар.",
+    "Таңдалған күнге шығу күні бұрыннан бар.",
     "A departure already exists on this date.",
   ],
   lastAdmin: [
@@ -33,7 +33,7 @@ const strings = {
   ],
   duplicateSlug: [
     "Направление с таким адресом уже существует.",
-    "Мұндай мекенжайы бар бағыт бар.",
+    "Осындай мекенжайы бар бағыт бұрыннан бар.",
     "A destination with this address already exists.",
   ],
   seatsChanged: [
@@ -81,7 +81,7 @@ const strings = {
   about: ["О проекте", "Жоба туралы", "About"],
   privacy: ["Конфиденциальность", "Құпиялылық", "Privacy"],
   favorites: ["Избранное", "Таңдаулылар", "Saved trips"],
-  bookings: ["Мои бронирования", "Брондауларым", "My bookings"],
+  bookings: ["Мои бронирования", "Менің брондауларым", "My bookings"],
   account: ["Личный кабинет", "Жеке кабинет", "My account"],
   manage: ["Управление", "Басқару", "Manage"],
   login: ["Войти", "Кіру", "Log in"],
@@ -91,7 +91,7 @@ const strings = {
   close: ["Закрыть", "Жабу", "Close"],
   tagline: [
     "Мир полон ваших историй.",
-    "Әлем сіздің хикаяларыңызға толы.",
+    "Әлем жаңа әсерлерге толы.",
     "A world of stories. Yours to find.",
   ],
   footerText: [
@@ -155,7 +155,7 @@ const strings = {
   viewAll: ["Смотреть все", "Барлығын көру", "View all"],
   curatedLabel: [
     "ДЛЯ ВАШЕЙ СЛЕДУЮЩЕЙ ИСТОРИИ",
-    "КЕЛЕСІ ХИКАЯҢЫЗ ҮШІН",
+    "КЕЛЕСІ САПАРЫҢЫЗ ҮШІН",
     "FOR YOUR NEXT CHAPTER",
   ],
   curatedTitle: [
@@ -200,7 +200,7 @@ const strings = {
   price_desc: ["Сначала дороже", "Алдымен қымбаты", "Price: high to low"],
   rating: ["По рейтингу", "Рейтинг бойынша", "Highest rated"],
   results: ["маршрутов найдено", "бағыт табылды", "trips found"],
-  noResults: ["Здесь пока тихо", "Әзірге бос", "A little quiet here"],
+  noResults: ["Здесь пока тихо", "Ештеңе табылмады", "A little quiet here"],
   noResultsText: [
     "Попробуйте изменить поиск или сбросить фильтры.",
     "Іздеуді өзгертіп немесе сүзгілерді тазалап көріңіз.",
@@ -243,11 +243,11 @@ const strings = {
     "The server returned an invalid response. Please try again.",
   ],
   backCatalog: ["Все маршруты", "Барлық бағыттар", "All trips"],
-  hostedBy: ["Организатор", "Ұйымдастырушы", "Hosted by"],
+  hostedBy: ["Организатор", "Туроператор", "Hosted by"],
   overview: ["О путешествии", "Саяхат туралы", "The experience"],
   itinerary: [
     "Каждый день — новая история",
-    "Әр күн — жаңа хикая",
+    "Күн сайынғы бағдарлама",
     "A new story every day",
   ],
   day: ["День", "Күн", "Day"],
@@ -263,7 +263,7 @@ const strings = {
   ],
   noDatesText: [
     "Сохраните маршрут, чтобы вернуться к нему позже.",
-    "Кейін оралу үшін бағытты сақтаңыз.",
+    "Бағытты таңдаулыларға сақтап, кейінірек оралыңыз.",
     "Save this trip to return to it later.",
   ],
   travelers: ["Количество путешественников", "Саяхатшылар саны", "Travelers"],
@@ -335,7 +335,7 @@ const strings = {
   ],
   save: ["Сохранить", "Сақтау", "Save changes"],
   traveler: ["Путешественник", "Саяхатшы", "Traveler"],
-  vendor: ["Организатор", "Ұйымдастырушы", "Host"],
+  vendor: ["Организатор", "Туроператор", "Host"],
   admin: ["Администратор", "Әкімші", "Administrator"],
   favoritesTitle: [
     "Сохраните любопытство",
@@ -354,7 +354,7 @@ const strings = {
   ],
   bookingsTitle: [
     "Ваши будущие истории",
-    "Болашақ хикаяларыңыз",
+    "Алдағы сапарларыңыз",
     "Your next stories",
   ],
   bookingsEmpty: [
@@ -389,12 +389,12 @@ const strings = {
   cancel: ["Отмена", "Бас тарту", "Cancel"],
   dashboard: [
     "Кабинет организатора",
-    "Ұйымдастырушы кабинеті",
+    "Туроператор кабинеті",
     "Host workspace",
   ],
   adminDashboard: [
     "Управление сервисом",
-    "Сервисті басқару",
+    "Басқару панелі",
     "Service workspace",
   ],
   yourTours: ["Ваши маршруты", "Бағыттарыңыз", "Your trips"],
@@ -403,7 +403,7 @@ const strings = {
   editTour: ["Редактирование маршрута", "Бағытты өңдеу", "Edit trip"],
   edit: ["Редактировать", "Өңдеу", "Edit"],
   published: ["Опубликован", "Жарияланған", "Published"],
-  draft: ["Черновик", "Жоба", "Draft"],
+  draft: ["Черновик", "Қаралама", "Draft"],
   publish: ["Опубликовать", "Жариялау", "Publish"],
   unpublish: ["Снять с публикации", "Жариялауды тоқтату", "Unpublish"],
   title: ["Название", "Атауы", "Title"],
@@ -478,7 +478,7 @@ const strings = {
   ],
   forbidden: [
     "Этот раздел доступен организаторам и администраторам.",
-    "Бұл бөлім ұйымдастырушылар мен әкімшілерге қолжетімді.",
+    "Бұл бөлім туроператорлар мен әкімшілерге қолжетімді.",
     "This area is for hosts and administrators.",
   ],
   sessionExpired: [
@@ -499,12 +499,12 @@ const strings = {
   ],
   aboutText: [
     "SaparTravel объединяет маршруты по всему миру в одном пространстве: выбирайте страну, знакомьтесь с программой и отправляйте заявку организатору.",
-    "SaparTravel бүкіл әлемдегі бағыттарды бір жерге жинайды: елді таңдаңыз, бағдарламамен танысыңыз және ұйымдастырушыға өтінім жіберіңіз.",
+    "SaparTravel бүкіл әлемдегі бағыттарды бір жерге жинайды: елді таңдаңыз, бағдарламамен танысыңыз және туроператорға өтінім жіберіңіз.",
     "SaparTravel brings journeys around the world together: choose a country, discover an itinerary, and send a request to your host.",
   ],
   aboutHonest: [
     "Этот проект — демонстрационный туристический сервис. Каталог и организаторы используются для знакомства с возможностями платформы. Настоящие туристические услуги и платежи через сайт не предоставляются.",
-    "Бұл жоба — демонстрациялық туристік сервис. Каталог пен ұйымдастырушылар платформаның мүмкіндіктерімен танысуға арналған. Сайт арқылы нақты туристік қызметтер мен төлемдер көрсетілмейді.",
+    "Бұл жоба — демонстрациялық туристік сервис. Каталог пен туроператорлар платформаның мүмкіндіктерімен танысуға арналған. Сайт арқылы нақты туристік қызметтер мен төлемдер көрсетілмейді.",
     "This is a demonstration travel service. Its catalog and hosts illustrate the platform’s features. Real travel services and payments are not provided through this website.",
   ],
   privacyTitle: [
@@ -529,7 +529,7 @@ const strings = {
   ],
   privacyUseText: [
     "Данные аккаунта нужны для входа в сервис, а сведения заявки — для её отображения и обработки организатором в рамках демонстрационного сценария. Доступ к функциям управления ограничен ролями.",
-    "Аккаунт деректері сервиске кіру үшін, ал өтінім мәліметтері демонстрациялық сценарийде оны көрсету және ұйымдастырушының өңдеуі үшін қажет. Басқару функцияларына қолжетімділік рөлдермен шектеледі.",
+    "Аккаунт деректері сервиске кіру үшін, ал өтінім мәліметтері демонстрациялық сценарийде оны көрсету және туроператордың өңдеуі үшін қажет. Басқару функцияларына қолжетімділік рөлдермен шектеледі.",
     "Account data supports sign-in. Request details are shown and handled by the host within the demonstration flow. Management features are restricted by user role.",
   ],
   privacyRetentionTitle: [
@@ -561,7 +561,7 @@ const strings = {
   Oceania: ["Океания", "Океания", "Oceania"],
   Nature: ["Природа", "Табиғат", "Nature"],
   Culture: ["Культура", "Мәдениет", "Culture"],
-  Adventure: ["Приключения", "Шытырман", "Adventure"],
+  Adventure: ["Приключения", "Шытырман оқиға", "Adventure"],
   Food: ["Гастрономия", "Гастрономия", "Food"],
   Beach: ["Пляжи", "Жағажай", "Beach"],
   City: ["Города", "Қалалар", "City"],
@@ -603,7 +603,7 @@ Object.assign(strings, {
   ],
   "Резерв закрыт до получения оплаты": [
     "Резерв закрыт до получения оплаты",
-    "Төлем алынғанға дейін бронь жабылды",
+    "Төлем алынғанға дейін брондау жабылды",
     "The reservation closed before payment arrived",
   ],
   "Поездка завершена": [
@@ -618,7 +618,7 @@ Object.assign(strings, {
   ],
   "Отмена поставщиком": [
     "Отмена поставщиком",
-    "Жеткізуші тоқтатты",
+    "Туроператор бас тартты",
     "Cancelled by the vendor",
   ],
   "Создана демонстрационная попытка": [
@@ -679,7 +679,7 @@ Object.assign(strings, {
     "Load earlier messages",
   ],
   actions: ["Действия", "Әрекеттер", "Actions"],
-  booking: ["Бронь", "Бронь", "Booking"],
+  booking: ["Бронь", "Брондау", "Booking"],
   status: ["Состояние", "Күйі", "Status"],
   tour: ["Тур", "Тур", "Trip"],
   closeTicket: ["Закрыть обращение", "Өтінішті жабу", "Close request"],
@@ -726,12 +726,12 @@ Object.assign(strings, {
   ],
   documentsAfterConfirmation: [
     "Документы доступны после подтверждения брони.",
-    "Құжаттар бронь расталғаннан кейін қолжетімді.",
+    "Құжаттар брондау расталғаннан кейін қолжетімді.",
     "Documents are available once the booking is confirmed.",
   ],
   legacyBookingText: [
     "Подтверждённая историческая бронь. Сведения о финансовых операциях отражены отдельно в истории.",
-    "Расталған тарихи бронь. Қаржы операцияларының мәліметтері тарихта бөлек көрсетіледі.",
+    "Расталған тарихи брондау. Қаржы операцияларының мәліметтері тарихта бөлек көрсетіледі.",
     "A confirmed historical booking. Financial operations are listed separately in the history.",
   ],
   price: ["Цена, KZT", "Бағасы, KZT", "Price, KZT"],
@@ -764,20 +764,20 @@ Object.assign(strings, {
   ],
   privacyCollectedText: [
     "Аккаунт и бронь используют имя, адрес почты, состав участников и сведения о поездке. Полный номер карты и CVC не сохраняются. Для проверки оплаты используйте только тестовые инструменты.",
-    "Аккаунт пен бронь аты-жөнді, поштаны, қатысушыларды және сапар деректерін пайдаланады. Толық карта нөмірі мен CVC сақталмайды. Төлемді тек сынақ құралдарымен тексеріңіз.",
+    "Аккаунт пен брондау аты-жөнді, поштаны, қатысушыларды және сапар деректерін пайдаланады. Толық карта нөмірі мен CVC сақталмайды. Төлемді тек сынақ құралдарымен тексеріңіз.",
     "Accounts and bookings use a name, email, travelers, and trip details. Full card numbers and CVC are not stored. Only use test instruments to try payments.",
   ],
   privacyDemoText: [
     "Каталог и поставщики — демонстрационные. Бронирование, платёжные состояния, отмены и возвраты сохраняются в приложении. Реальные деньги и туристические услуги не предоставляются.",
-    "Каталог пен жеткізушілер демонстрациялық. Бронь, төлем күйі, бас тарту және қайтарым қолданбада сақталады. Нақты ақша операциялары мен туристік қызметтер ұсынылмайды.",
+    "Каталог пен туроператорлар демонстрациялық. Брондау, төлем күйі, бас тарту және қайтарым қолданбада сақталады. Нақты ақша операциялары мен туристік қызметтер ұсынылмайды.",
     "The catalog and vendors are for demonstration. Bookings, payment states, cancellations, and refunds are saved in the application. No real money or travel services are provided.",
   ],
   periodFrom: ["Период с", "Басталу мерзімі", "Period from"],
   periodTo: ["Период до", "Аяқталу мерзімі", "Period until"],
-  bookingCount: ["Бронирования", "Бронь саны", "Bookings"],
+  bookingCount: ["Бронирования", "Брондау саны", "Bookings"],
   turnover: [
     "Оборот подтверждённых броней",
-    "Расталған броньдар айналымы",
+    "Расталған брондаулар айналымы",
     "Confirmed booking turnover",
   ],
   successfulPayments: [
@@ -792,12 +792,12 @@ Object.assign(strings, {
   ],
   occupiedSeats: [
     "Занятые места и резервы",
-    "Алынған орындар мен броньдар",
+    "Алынған және сақталған орындар",
     "Booked and reserved places",
   ],
   analyticsNote: [
     "Суммы в KZT. Платежи, оборот и возвраты считаются отдельно по данным приложения. Доход платформы не рассчитывается: комиссия не предусмотрена. Период относится к датам создания броней и операций, вместимость — к датам выездов. Часовой пояс: Asia/Almaty.",
-    "Сомалар KZT-де. Төлемдер, айналым және қайтарымдар қолданба деректері бойынша бөлек есептеледі. Платформа кірісі есептелмейді: комиссия қарастырылмаған. Мерзім бронь мен операция жасалған күнге, сыйымдылық шығу күніне қатысты. Уақыт белдеуі: Asia/Almaty.",
+    "Сомалар KZT-де. Төлемдер, айналым және қайтарымдар қолданба деректері бойынша бөлек есептеледі. Платформа кірісі есептелмейді: комиссия қарастырылмаған. Мерзім брондау мен операция жасалған күнге, сыйымдылық шығу күніне қатысты. Уақыт белдеуі: Asia/Almaty.",
     "Amounts in KZT. Payments, turnover, and refunds are calculated separately from application records. Platform revenue is not calculated: no commission is modeled. The period applies to booking and operation creation; capacity uses departure dates. Time zone: Asia/Almaty.",
   ],
   newRefund: ["Создать возврат", "Қайтарым жасау", "Create refund"],
@@ -827,7 +827,7 @@ Object.assign(strings, {
   ],
   active: ["Активен", "Белсенді", "Active"],
   inactive: ["Неактивен", "Белсенді емес", "Inactive"],
-  vendors: ["Поставщики", "Жеткізушілер", "Vendors"],
+  vendors: ["Поставщики", "Туроператорлар", "Vendors"],
   categories: ["Категории", "Санаттар", "Categories"],
   tourCount: ["Количество туров", "Тур саны", "Trip count"],
   newCategory: ["Новая категория", "Жаңа санат", "New category"],
@@ -841,7 +841,7 @@ Object.assign(strings, {
   cancelDeparture: ["Отменить выезд", "Шығуды тоқтату", "Cancel departure"],
   cancelDepartureText: [
     "Все связанные брони будут отменены. По оплаченным броням будет запущен полный возврат. Продолжить?",
-    "Барлық байланысты броньдар жойылады. Төленген броньдар бойынша толық қайтарым басталады. Жалғастыру керек пе?",
+    "Барлық байланысты брондаулар жойылады. Төленген брондаулар бойынша толық қайтарым басталады. Жалғастыру керек пе?",
     "All associated bookings will be cancelled. Paid bookings will receive a full refund. Continue?",
   ],
   scheduled: ["Запланирован", "Жоспарланған", "Scheduled"],
@@ -900,7 +900,7 @@ Object.assign(strings, {
     "Растау тоқтатылды.",
     "Verification was cancelled.",
   ],
-  created: ["Бронь создана", "Бронь жасалды", "Booking created"],
+  created: ["Бронь создана", "Брондау жасалды", "Booking created"],
   payment_succeeded: ["Оплата принята", "Төлем қабылданды", "Payment received"],
   traveler_request: [
     "По запросу путешественника",
@@ -939,12 +939,12 @@ Object.assign(strings, {
   secureExpired: ["Срок истёк", "Мерзімі өтті", "Expire"],
   reserveExpiredText: [
     "Места снова доступны в каталоге. Выберите выезд, чтобы создать новый резерв.",
-    "Орындар каталогта қайта қолжетімді. Жаңа бронь жасау үшін шығуды таңдаңыз.",
+    "Орындар каталогта қайта қолжетімді. Жаңа брондау жасау үшін шығуды таңдаңыз.",
     "Places have returned to the catalog. Choose a departure to make a new reservation.",
   ],
   refundNotice: [
     "После отмены сумма и состояние положенного возврата появятся в истории бронирования.",
-    "Бас тартқаннан кейін тиісті қайтарымның сомасы мен күйі бронь тарихында көрсетіледі.",
+    "Бас тартқаннан кейін тиісті қайтарымның сомасы мен күйі брондау тарихында көрсетіледі.",
     "After cancellation, the refund amount and status will appear in your booking history.",
   ],
   reopenTicket: ["Открыть снова", "Қайта ашу", "Reopen request"],
@@ -1017,8 +1017,8 @@ Object.assign(strings, {
     "Әзірге хабарлама жоқ",
     "All caught up",
   ],
-  markRead: ["Прочитано", "Оқылды", "Mark as read"],
-  markAllRead: ["Прочитать всё", "Барлығын оқу", "Mark all as read"],
+  markRead: ["Прочитано", "Оқылды деп белгілеу", "Mark as read"],
+  markAllRead: ["Прочитать всё", "Барлығын оқылды деп белгілеу", "Mark all as read"],
   support: ["Поддержка", "Қолдау", "Support"],
   supportTitle: [
     "Поможем с вашей поездкой",
@@ -1027,7 +1027,7 @@ Object.assign(strings, {
   ],
   supportText: [
     "Вопрос о бронировании или маршруте? Напишите нам. История переписки сохранится здесь.",
-    "Бронь немесе бағыт туралы сұрақ бар ма? Бізге жазыңыз. Хат алмасу осында сақталады.",
+    "Брондау немесе бағыт туралы сұрақ бар ма? Бізге жазыңыз. Хат алмасу осында сақталады.",
     "A question about a booking or route? Write to us. Your conversation stays here.",
   ],
   newTicket: ["Новое обращение", "Жаңа өтініш", "New request"],
@@ -1060,7 +1060,7 @@ Object.assign(strings, {
   promoCode: ["Промокод", "Промокод", "Promo code"],
   promoHint: [
     "Скидка проверяется при резервировании",
-    "Жеңілдік бронь кезінде тексеріледі",
+    "Жеңілдік брондау кезінде тексеріледі",
     "Your discount is verified when reserving",
   ],
   cancellationPolicy: [
@@ -1070,7 +1070,7 @@ Object.assign(strings, {
   ],
   policyText: [
     "Учебные условия: за 7 и более дней до выезда возвращается 100%, за 2–6 дней — 80%, позднее — 50%. Неоплаченная бронь отменяется без списания.",
-    "Оқу шарттары: шығуға кемінде 7 күн қалса 100%, 2–6 күн қалса 80%, одан кеш 50% қайтарылады. Төленбеген бронь ақысыз жойылады.",
+    "Оқу шарттары: шығуға кемінде 7 күн қалса 100%, 2–6 күн қалса 80%, одан кеш 50% қайтарылады. Төленбеген брондау ақысыз жойылады.",
     "Demo terms: a 100% refund at least 7 days before departure, 80% at 2–6 days, 50% later. Unpaid bookings can be cancelled without a charge.",
   ],
   acceptPolicy: [
@@ -1080,7 +1080,7 @@ Object.assign(strings, {
   ],
   reserveAndPay: [
     "Зарезервировать и перейти к оплате",
-    "Бронь жасап, төлемге өту",
+    "Брондау жасап, төлемге өту",
     "Reserve and continue to payment",
   ],
   reserveNote: [
@@ -1133,7 +1133,7 @@ Object.assign(strings, {
   ],
   paymentSuccessText: [
     "Оплата принята. Все детали и документы доступны в вашей брони.",
-    "Төлем қабылданды. Барлық мәліметтер мен құжаттар броньда қолжетімді.",
+    "Төлем қабылданды. Барлық мәліметтер мен құжаттар брондауда қолжетімді.",
     "Payment received. All trip details and documents are available in your booking.",
   ],
   paymentUnknown: [
@@ -1150,7 +1150,7 @@ Object.assign(strings, {
   retryPayment: ["Повторить оплату", "Төлемді қайталау", "Try payment again"],
   paymentFailed: ["Оплата не прошла", "Төлем өтпеді", "Payment unsuccessful"],
   paymentHistory: ["Попытки оплаты", "Төлем әрекеттері", "Payment attempts"],
-  history: ["История бронирования", "Бронь тарихы", "Booking history"],
+  history: ["История бронирования", "Брондау тарихы", "Booking history"],
   refund: ["Возврат", "Қайтарым", "Refund"],
   refunds: ["Возвраты", "Қайтарымдар", "Refunds"],
   succeeded: ["Успешно", "Сәтті", "Succeeded"],
@@ -1162,8 +1162,8 @@ Object.assign(strings, {
   ],
   unknown: ["Уточняется", "Тексерілуде", "Checking"],
   processing: ["Обрабатывается", "Өңделуде", "Processing"],
-  expired: ["Резерв истёк", "Бронь мерзімі өтті", "Reservation expired"],
-  reservationUntil: ["Резерв до", "Бронь мерзімі", "Reserved until"],
+  expired: ["Резерв истёк", "Брондау мерзімі өтті", "Reservation expired"],
+  reservationUntil: ["Резерв до", "Орын сақталатын уақыт", "Reserved until"],
   subtotal: ["Стоимость услуг", "Қызметтер құны", "Subtotal"],
   discount: ["Скидка", "Жеңілдік", "Discount"],
   downloadConfirmation: [
@@ -1288,7 +1288,7 @@ Object.assign(strings, {
   unpublished: ["Снят с публикации", "Жарияланымнан алынды", "Unpublished"],
   paymentNote: [
     "Бронирование и оплата работают в демонстрационном режиме. Реальные деньги не списываются.",
-    "Бронь мен төлем демонстрациялық режимде жұмыс істейді. Нақты ақша алынбайды.",
+    "Брондау мен төлем демонстрациялық режимде жұмыс істейді. Нақты ақша алынбайды.",
     "Booking and payments run in demo mode. No real money is charged.",
   ],
   noPayment: [
@@ -1303,7 +1303,7 @@ Object.assign(strings, {
   ],
 });
 Object.assign(strings, {
-  organizerCancellationFull: ["При отмене организатором положен полный возврат за вычетом уже выполненных или обрабатываемых возвратов.", "Ұйымдастырушы тоқтатса, орындалған немесе өңделіп жатқан қайтарымдар шегеріліп, толық сома қайтарылады.", "Organizer cancellation gives a full refund, less refunds already completed or in progress."],
+  organizerCancellationFull: ["При отмене организатором положен полный возврат за вычетом уже выполненных или обрабатываемых возвратов.", "Туроператор тоқтатса, орындалған немесе өңделіп жатқан қайтарымдар шегеріліп, толық сома қайтарылады.", "Organizer cancellation gives a full refund, less refunds already completed or in progress."],
   priority: ["Приоритет", "Басымдық", "Priority"],
   priorityP1: ["Критическая проблема", "Күрделі мәселе", "Critical issue"],
   priorityP2: ["Существенная проблема", "Маңызды мәселе", "Major issue"],
@@ -1314,7 +1314,7 @@ Object.assign(strings, {
   acknowledgeResponse: ["Подтверждаю приоритет и сообщаю следующий шаг (от 20 символов)", "Басымдықты растап, келесі қадамды хабарлаймын (кемінде 20 таңба)", "I confirm the priority and describe the next step (at least 20 characters)"],
 });
 Object.assign(strings, {
-  assistantNav: ["ИИ-подбор", "ИИ таңдауы", "AI trip finder"],
+  assistantNav: ["ИИ-подбор", "ЖИ-кеңесші", "AI trip finder"],
   assistantTitle: ["Подберём путешествие вместе", "Сапарды бірге таңдайық", "Let's find your next trip"],
   assistantIntro: [
     "Опишите, куда и когда хотите поехать, сколько вас будет и какой бюджет. Консультант найдёт подходящие варианты в каталоге.",
@@ -1355,7 +1355,7 @@ Object.assign(strings, {
   ],
   themeLight: ["Светлая тема", "Ашық тақырып", "Light theme"],
   themeDark: ["Тёмная тема", "Қараңғы тақырып", "Dark theme"],
-  heroAiCta: ["ИИ-подбор Gemini", "Gemini ЖИ таңдау", "Gemini AI Concierge"],
+  heroAiCta: ["ИИ-подбор Gemini", "Gemini ЖИ-кеңесші", "Gemini AI Concierge"],
   heroGlobeHint: [
     "Вращайте 3D-глобус · маршруты из Алматы",
     "3D-глобусты айналдырыңыз · Алматыдан бағыттар",
@@ -1484,7 +1484,7 @@ Object.assign(strings, {
   ],
   checklistEssential: ["Только обязательное", "Тек міндетті", "Essential only"],
   checklistAll: ["Весь список", "Барлық тізім", "All items"],
-  checklistReset: ["Сбросить", "Тазарту", "Reset"],
+  checklistReset: ["Сбросить", "Тазалау", "Reset"],
   checklistReady: ["Готовность к выезду", "Сапарға дайындық", "Trip readiness"],
   splitterTitle: [
     "Калькулятор бюджета на компанию",
@@ -1581,6 +1581,8 @@ Object.assign(strings, {
   moodVisaFree: ["Без визы из РК", "ҚР-ға визасыз", "Visa-free from KZ"],
   openTripPassport: ["Открыть тур и паспорт", "Тур мен паспортты ашу", "Open tour & passport"],
   travelersShort: ["чел.", "адам", "ppl"],
+  manageBookings: ["Бронирования", "Брондаулар", "Bookings"],
+  recommendationsEyebrow: ["SAPAR / ПОДБОР", "SAPAR / ІРІКТЕУ", "SAPAR / DISCOVER"],
 });
 export const LANGUAGES = ["ru", "kk", "en"];
 export const CONTINENTS = [
@@ -1604,34 +1606,85 @@ export function translate(lang, key) {
 }
 export const localeFor = (lang) =>
   ({ ru: "ru-RU", kk: "kk-KZ", en: "en-US" })[lang];
-export const money = (amount, lang = "ru", currency = "KZT") =>
-  new Intl.NumberFormat(localeFor(lang), {
+// Browsers often ship without kk-KZ number/date data (Chromium prints "₸249,000"
+// and "2026 M12 26"), so Kazakh formatting is built explicitly: "249 000 ₸",
+// "26 желтоқсан 2026 ж.".
+const KK_MONTHS = [
+  "қаңтар", "ақпан", "наурыз", "сәуір", "мамыр", "маусым",
+  "шілде", "тамыз", "қыркүйек", "қазан", "қараша", "желтоқсан",
+];
+const CURRENCY_SIGNS = { KZT: "₸", USD: "$", EUR: "€", RUB: "₽" };
+const kkNumber = (value, maxFraction = 2) =>
+  new Intl.NumberFormat("ru-RU", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: maxFraction,
+  })
+    .format(value)
+    .replace(/\u202f|\u00a0/g, "\u00a0");
+export const formatNumber = (value, lang = "ru") =>
+  lang === "kk"
+    ? kkNumber(Number(value || 0))
+    : new Intl.NumberFormat(localeFor(lang)).format(Number(value || 0));
+export const money = (amount, lang = "ru", currency = "KZT") => {
+  const value = Number(amount || 0);
+  if (lang === "kk") {
+    return `${kkNumber(value)}\u00a0${CURRENCY_SIGNS[currency] || currency}`;
+  }
+  return new Intl.NumberFormat(localeFor(lang), {
     style: "currency",
     currency,
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
     currencyDisplay: "narrowSymbol",
-  }).format(Number(amount || 0));
+  }).format(value);
+};
+const kkParts = (value, timeZone) => {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+      timeZone,
+    })
+      .formatToParts(new Date(value))
+      .map((part) => [part.type, part.value]),
+  );
+  return parts;
+};
+const kkDate = (value, timeZone) => {
+  const p = kkParts(value, timeZone);
+  return `${Number(p.day)} ${KK_MONTHS[Number(p.month) - 1]} ${p.year} ж.`;
+};
 const DISPLAY_RATES = { USD: 500, EUR: 545, RUB: 5.5 };
 export const priceBreakdown = (amount, lang = "ru") => {
   const value = Number(amount || 0);
   return {
     primary: money(value, lang, "KZT"),
-    usd: money(value / DISPLAY_RATES.USD, "en", "USD"),
-    eur: money(value / DISPLAY_RATES.EUR, "en", "EUR"),
+    usd: money(value / DISPLAY_RATES.USD, lang === "kk" ? "kk" : "en", "USD"),
+    eur: money(value / DISPLAY_RATES.EUR, lang === "kk" ? "kk" : "en", "EUR"),
     rub: money(value / DISPLAY_RATES.RUB, "ru", "RUB"),
   };
 };
-export const formatTime = (value, lang = "ru") =>
-  new Intl.DateTimeFormat(localeFor(lang), {
+export const formatTime = (value, lang = "ru") => {
+  if (lang === "kk") {
+    const p = kkParts(value, "Asia/Almaty");
+    return `${kkDate(value, "Asia/Almaty")}, ${p.hour}:${p.minute}`;
+  }
+  return new Intl.DateTimeFormat(localeFor(lang), {
     dateStyle: "medium",
     timeStyle: "short",
     timeZone: "Asia/Almaty",
   }).format(new Date(value));
+};
 export const formatDate = (value, lang = "ru") =>
-  new Intl.DateTimeFormat(localeFor(lang), {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(value));
+  lang === "kk"
+    ? kkDate(value, "UTC")
+    : new Intl.DateTimeFormat(localeFor(lang), {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      }).format(new Date(value));

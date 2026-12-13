@@ -1,0 +1,583 @@
+[
+ {
+  "name": "01-bas-bet",
+  "path": "/",
+  "who": "anon",
+  "lang": "kk",
+  "files": [
+   "desktop/01-bas-bet-1.png",
+   "desktop/01-bas-bet-2.png",
+   "desktop/01-bas-bet-3.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/"
+ },
+ {
+  "name": "02-bas-bet-tomengi",
+  "path": "/",
+  "who": "anon",
+  "lang": "kk",
+  "files": [
+   "desktop/02-bas-bet-tomengi.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/"
+ },
+ {
+  "name": "03-turler-katalogy",
+  "path": "/explore",
+  "who": "anon",
+  "lang": "kk",
+  "files": [
+   "desktop/03-turler-katalogy-1.png",
+   "desktop/03-turler-katalogy-2.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/explore"
+ },
+ {
+  "name": "04-tur-sipattamasy",
+  "path": "/trips/almaty-lakes-and-canyons",
+  "who": "anon",
+  "lang": "kk",
+  "files": [
+   "desktop/04-tur-sipattamasy-1.png",
+   "desktop/04-tur-sipattamasy-2.png",
+   "desktop/04-tur-sipattamasy-3.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/trips/almaty-lakes-and-canyons"
+ },
+ {
+  "name": "05-ekspediciya-zhospary",
+  "path": "/planner",
+  "who": "anon",
+  "lang": "kk",
+  "files": [
+   "desktop/05-ekspediciya-zhospary-1.png",
+   "desktop/05-ekspediciya-zhospary-2.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/planner"
+ },
+ {
+  "name": "06-zhi-tandauy",
+  "path": "/assistant",
+  "who": "anon",
+  "lang": "kk",
+  "files": [
+   "desktop/06-zhi-tandauy.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/assistant"
+ },
+ {
+  "name": "07-usynystar",
+  "path": "/recommendations",
+  "who": "anon",
+  "lang": "kk",
+  "files": [
+   "desktop/07-usynystar.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/recommendations"
+ },
+ {
+  "name": "08-salystyru",
+  "path": "/compare",
+  "who": "anon",
+  "lang": "kk",
+  "files": [
+   "desktop/08-salystyru.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/compare"
+ },
+ {
+  "name": "09-zhoba-turaly",
+  "path": "/about",
+  "who": "anon",
+  "lang": "kk",
+  "files": [
+   "desktop/09-zhoba-turaly.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/about"
+ },
+ {
+  "name": "10-kupiyalylyk",
+  "path": "/privacy",
+  "who": "anon",
+  "lang": "kk",
+  "files": [
+   "desktop/10-kupiyalylyk.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/privacy"
+ },
+ {
+  "name": "11-kiru",
+  "path": "/login",
+  "who": "anon",
+  "lang": "kk",
+  "files": [
+   "desktop/11-kiru.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/login"
+ },
+ {
+  "name": "12-tirkelu",
+  "path": "/register",
+  "who": "anon",
+  "lang": "kk",
+  "files": [
+   "desktop/12-tirkelu.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/register"
+ },
+ {
+  "name": "13-kupiya-sozdi-kalpyna-keltiru",
+  "path": "/forgot-password",
+  "who": "anon",
+  "lang": "kk",
+  "files": [
+   "desktop/13-kupiya-sozdi-kalpyna-keltiru.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/forgot-password"
+ },
+ {
+  "name": "14-tolem-resimdeu",
+  "path": "/checkout/almaty-lakes-and-canyons?departure=9ed9d149-4e1f-4c5b-98fa-82e821ad8693&travelers=2",
+  "who": "traveler",
+  "lang": "kk",
+  "files": [
+   "desktop/14-tolem-resimdeu-1.png",
+   "desktop/14-tolem-resimdeu-2.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/checkout/almaty-lakes-and-canyons?departure=9ed9d149-4e1f-4c5b-98fa-82e821ad8693&travelers=2"
+ },
+ {
+  "name": "15-zheke-kabinet",
+  "path": "/account",
+  "who": "traveler",
+  "lang": "kk",
+  "files": [
+   "desktop/15-zheke-kabinet.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/account"
+ },
+ {
+  "name": "16-brondaularym",
+  "path": "/bookings",
+  "who": "traveler",
+  "lang": "kk",
+  "files": [
+   "desktop/16-brondaularym.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/bookings"
+ },
+ {
+  "name": "17-bron-tolyk",
+  "path": "/bookings/509d02c1-765f-4256-9a7a-ba62a7c3371b",
+  "who": "traveler",
+  "lang": "kk",
+  "files": [
+   "desktop/17-bron-tolyk-1.png",
+   "desktop/17-bron-tolyk-2.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/bookings/509d02c1-765f-4256-9a7a-ba62a7c3371b"
+ },
+ {
+  "name": "18-tandaulylar",
+  "path": "/favorites",
+  "who": "traveler",
+  "lang": "kk",
+  "files": [
+   "desktop/18-tandaulylar.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/favorites"
+ },
+ {
+  "name": "19-habarlamalar",
+  "path": "/notifications",
+  "who": "traveler",
+  "lang": "kk",
+  "files": [
+   "desktop/19-habarlamalar.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/notifications"
+ },
+ {
+  "name": "20-koldau",
+  "path": "/support",
+  "who": "traveler",
+  "lang": "kk",
+  "files": [
+   "desktop/20-koldau.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/support"
+ },
+ {
+  "name": "21-saktalgan-izdeuler",
+  "path": "/saved-searches",
+  "who": "traveler",
+  "lang": "kk",
+  "files": [
+   "desktop/21-saktalgan-izdeuler.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/saved-searches"
+ },
+ {
+  "name": "22-admin-turler",
+  "path": "/manage",
+  "who": "admin",
+  "lang": "kk",
+  "files": [
+   "desktop/22-admin-turler.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/manage"
+ },
+ {
+  "name": "23-admin-analitika",
+  "path": "/manage",
+  "who": "admin",
+  "lang": "kk",
+  "files": [
+   "desktop/23-admin-analitika.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/manage"
+ },
+ {
+  "name": "24-admin-tolemder",
+  "path": "/manage",
+  "who": "admin",
+  "lang": "kk",
+  "files": [
+   "desktop/24-admin-tolemder.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/manage"
+ },
+ {
+  "name": "25-admin-pikirler-moderaciyasy",
+  "path": "/manage",
+  "who": "admin",
+  "lang": "kk",
+  "files": [
+   "desktop/25-admin-pikirler-moderaciyasy.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/manage"
+ },
+ {
+  "name": "26-admin-paidalanushylar",
+  "path": "/manage",
+  "who": "admin",
+  "lang": "kk",
+  "files": [
+   "desktop/26-admin-paidalanushylar.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/manage"
+ },
+ {
+  "name": "27-zhetkizushi-kabineti",
+  "path": "/manage",
+  "who": "vendor",
+  "lang": "kk",
+  "files": [
+   "desktop/27-zhetkizushi-kabineti.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/manage"
+ },
+ {
+  "name": "28-karangy-tema",
+  "path": "/",
+  "who": "anon",
+  "lang": "kk",
+  "files": [
+   "desktop/28-karangy-tema.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/"
+ },
+ {
+  "name": "29-404",
+  "path": "/zhok-bet",
+  "who": "anon",
+  "lang": "kk",
+  "files": [
+   "desktop/29-404.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/zhok-bet"
+ },
+ {
+  "name": "m01-bas-bet",
+  "path": "/",
+  "who": "anon",
+  "lang": "kk",
+  "files": [
+   "mobile/m01-bas-bet.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/"
+ },
+ {
+  "name": "m02-turler-katalogy",
+  "path": "/explore",
+  "who": "anon",
+  "lang": "kk",
+  "files": [
+   "mobile/m02-turler-katalogy.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/explore"
+ },
+ {
+  "name": "m03-tur-sipattamasy",
+  "path": "/trips/almaty-lakes-and-canyons",
+  "who": "anon",
+  "lang": "kk",
+  "files": [
+   "mobile/m03-tur-sipattamasy.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [
+    "A."
+   ],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/trips/almaty-lakes-and-canyons"
+ },
+ {
+  "name": "m04-brondaularym",
+  "path": "/bookings",
+  "who": "traveler",
+  "lang": "kk",
+  "files": [
+   "mobile/m04-brondaularym.png"
+  ],
+  "console_errors": [],
+  "overflow": {
+   "scroll_x": 0,
+   "offscreen": [],
+   "clipped": []
+  },
+  "http_errors": [],
+  "final_url": "/bookings"
+ },
+ {
+  "language_check": {
+   "before": "ru",
+   "after_switch": "kk",
+   "after_navigation": "kk",
+   "after_reload": "kk",
+   "localStorage": "kk",
+   "header_text": "sapar\ntravel\n.\nБағыттар\nЭкспедиция\nЖИ-кеңесші\nЕлдер\nЖоба туралы\nҚолдау\n₸ KZT\n$ USD\n€ EUR\nRU\nҚАЗ\nEN\nКіру"
+  }
+ }
+]

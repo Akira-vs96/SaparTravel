@@ -101,6 +101,6 @@ def recommend(db, *, budget: Decimal | None = None, category: str | None = None,
     notices = {
         "ru": "Подбор учитывает бюджет на всю группу, длительность, интересы и свободные места. Дополнительные услуги рассчитываются при оформлении.",
         "en": "Matches use your whole-group budget, duration, interests and available seats. Optional services are priced at checkout.",
-        "kk": "Таңдау бүкіл топтың бюджетіне, ұзақтығына, қызығушылықтарына және бос орындарға негізделген. Қосымша қызметтер бронь кезінде есептеледі.",
+        "kk": "Таңдау бүкіл топтың бюджетіне, ұзақтығына, қызығушылықтарына және бос орындарға негізделген. Қосымша қызметтер брондау кезінде есептеледі.",
     }
     return {"items": items, "total": len(items), "notice": notices[lang], "currency": "KZT", "budget_scope": "group_base_fare"}

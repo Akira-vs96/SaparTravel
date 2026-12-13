@@ -37,6 +37,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::Repository secret GEMINI_API_KEY is not set; see team_action_required/github_admin_tasks.md"
+            exit 1
+          fi
           python - <<'PY'
           from datetime import datetime, timedelta, timezone
           from pathlib import Path

@@ -11,15 +11,15 @@ from app.domain.models import Experience
 # Notifications are domain events. Translation stays in the delivery adapter so
 # commerce services do not need to know the viewer's language.
 EVENT_TRANSLATIONS = {
-    "booking.created": ("Booking reserved", "Your places are reserved. Complete the test payment before the reservation expires.", "Бронь жасалды", "Орындарыңыз сақталды. Бронь мерзімі біткенше тест төлемін аяқтаңыз."),
-    "booking.expired": ("Reservation expired", "The payment deadline passed. Your reserved places have been released.", "Бронь мерзімі аяқталды", "Төлем мерзімі өтті. Сақталған орындар босатылды."),
-    "booking.cancelled": ("Booking cancelled", "Your booking has been cancelled. Check the booking for the refund status and cancellation terms.", "Бронь жойылды", "Бронь жойылды. Қайтарым күйін және бас тарту шарттарын броньдан қараңыз."),
+    "booking.created": ("Booking reserved", "Your places are reserved. Complete the test payment before the reservation expires.", "Брондау жасалды", "Орындарыңыз сақталды. Брондау мерзімі біткенше тест төлемін аяқтаңыз."),
+    "booking.expired": ("Reservation expired", "The payment deadline passed. Your reserved places have been released.", "Брондау мерзімі аяқталды", "Төлем мерзімі өтті. Сақталған орындар босатылды."),
+    "booking.cancelled": ("Booking cancelled", "Your booking has been cancelled. Check the booking for the refund status and cancellation terms.", "Брондау жойылды", "Брондау жойылды. Қайтарым күйін және бас тарту шарттарын брондаудан қараңыз."),
     "booking.completed": ("Trip completed", "Your trip is complete. You can now leave a verified review.", "Сапар аяқталды", "Сапарыңыз аяқталды. Енді расталған пікір қалдыра аласыз."),
-    "payment.succeeded": ("Test payment successful", "Your test payment succeeded. Your booking is confirmed. No real money was charged.", "Тест төлемі сәтті өтті", "Тест төлемі сәтті өтті. Бронь расталды. Нақты ақша алынбады."),
-    "payment.late": ("Late test payment received", "A late payment result was recorded. Check your booking for confirmation or a compensation refund.", "Кешіккен тест төлемі тіркелді", "Төлемнің кешіккен нәтижесі тіркелді. Растау немесе өтем қайтарымын броньдан қараңыз."),
+    "payment.succeeded": ("Test payment successful", "Your test payment succeeded. Your booking is confirmed. No real money was charged.", "Тест төлемі сәтті өтті", "Тест төлемі сәтті өтті. Брондау расталды. Нақты ақша алынбады."),
+    "payment.late": ("Late test payment received", "A late payment result was recorded. Check your booking for confirmation or a compensation refund.", "Кешіккен тест төлемі тіркелді", "Төлемнің кешіккен нәтижесі тіркелді. Растау немесе өтем қайтарымын брондаудан қараңыз."),
     "refund.succeeded": ("Test refund completed", "Your test refund succeeded. No real bank operation was performed.", "Тест қайтарымы аяқталды", "Тест қайтарымы сәтті өтті. Нақты банк операциясы жасалмады."),
-    "refund.failed": ("Test refund needs attention", "The test refund failed. You can retry an eligible refund from the booking.", "Тест қайтарымына назар аударыңыз", "Тест қайтарымы орындалмады. Рұқсат етілген қайтарымды броньдан қайталауға болады."),
-    "refund.pending": ("Test refund pending", "Your test refund is being processed. The current status is available in your booking.", "Тест қайтарымы өңделуде", "Тест қайтарымы өңделуде. Ағымдағы күйін броньдан көре аласыз."),
+    "refund.failed": ("Test refund needs attention", "The test refund failed. You can retry an eligible refund from the booking.", "Тест қайтарымына назар аударыңыз", "Тест қайтарымы орындалмады. Рұқсат етілген қайтарымды брондаудан қайталауға болады."),
+    "refund.pending": ("Test refund pending", "Your test refund is being processed. The current status is available in your booking.", "Тест қайтарымы өңделуде", "Тест қайтарымы өңделуде. Ағымдағы күйін брондаудан көре аласыз."),
 }
 
 

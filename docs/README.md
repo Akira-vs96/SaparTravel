@@ -9,6 +9,8 @@
 |---|---|
 | [LABS_IMPLEMENTATION_TABLE.md](LABS_IMPLEMENTATION_TABLE.md) | **Полная таблица реализации всех 15 ЛЗ и кода**, План vs Факт и FAQ (23 вопроса комиссии) |
 | [OWNER_FULLSTACK_BACKEND_DEFENSE.md](OWNER_FULLSTACK_BACKEND_DEFENSE.md) | **Личный README для защиты Owner / Fullstack / Backend Developer** (термины + карта показа) |
+| [PM_DEFENSE.md](PM_DEFENSE.md) | **Гайд защиты IT Project Manager / Delivery Manager** (цифры, термины, вопросы, слабые места) |
+| [QA_DEFENSE.md](QA_DEFENSE.md) | **Гайд защиты QA Engineer** (прогоны, термины, разбор дефекта, вопросы) |
 | [labs/lab-15/owner-fullstack-backend-defense.pdf](labs/lab-15/owner-fullstack-backend-defense.pdf) | **Личная 10-слайдовая презентация Owner / Fullstack / Backend** ([PPTX](labs/lab-15/owner-fullstack-backend-defense.pptx)) |
 | [labs/lab-15/defense.pdf](labs/lab-15/defense.pdf) | **Командная 12-слайдовая презентация по 15 ЛЗ** ([PPTX](labs/lab-15/defense.pptx)) |
 | [FULL_LABS_REPORT_MAP.md](FULL_LABS_REPORT_MAP.md) | Подробный отчёт и карта всех файлов по ЛЗ 1–15 |

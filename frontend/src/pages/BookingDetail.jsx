@@ -146,7 +146,7 @@ function Detail({ booking, reload, management }) {
               </p>
               <p>
                 <UsersRound size={17} />
-                {booking.travelers_count} {t("travelers").toLowerCase()}
+                {booking.travelers_count} {t("travelersShort")}
               </p>
             </div>
           </section>

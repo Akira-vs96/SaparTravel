@@ -1,0 +1,6 @@
+{
+  "text": "{\"claims\": [{\"text\": \"Создано issues: 0.\", \"source_keys\": [\"issues_created\"]}, {\"text\": \"Успешных запусков CI: 2, неуспешных: 1.\", \"source_keys\": [\"ci_success\", \"ci_failure\"]}]}",
+  "model": "gemini-3.5-flash-lite",
+  "provider": "stub",
+  "seconds": 0
+}

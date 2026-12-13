@@ -40,7 +40,8 @@ def generate(messages, *, model=None, max_tokens=300, response_schema=None):
     if not api_key:
         raise RuntimeError("Set GEMINI_API_KEY in the environment, GitHub Actions secret, or ignored .env file")
 
-    model = model or os.environ.get("GEMINI_MODEL", DEFAULT_MODEL)
+    # GitHub passes an empty string for an undefined repository variable; treat it as unset.
+    model = (model or os.environ.get("GEMINI_MODEL", "")).strip() or DEFAULT_MODEL
     if not re.fullmatch(r"[A-Za-z0-9._-]+", model):
         raise ValueError("GEMINI_MODEL contains unsupported characters")
     if not isinstance(max_tokens, int) or not 1 <= max_tokens <= 8192:
