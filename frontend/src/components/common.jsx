@@ -194,7 +194,7 @@ export function SaveButton({ tour, className = "" }) {
 export function Protected({ children, roles }) {
   const { user, authLoading, authError, retryAuth, t } = useApp();
   const location = useLocation();
-  if (authLoading) return <Loading />;
+  if (authLoading && !user) return <Loading />;
   if (authError) return <ErrorState error={authError} retry={retryAuth} />;
   if (!user)
     return (
