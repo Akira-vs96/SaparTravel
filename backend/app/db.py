@@ -9,10 +9,12 @@ class Base(DeclarativeBase):
 
 
 settings = get_settings()
+is_sqlite = settings.database_url.startswith("sqlite")
 engine = create_engine(
     settings.database_url,
     pool_pre_ping=True,
-    connect_args={"check_same_thread": False} if settings.database_url.startswith("sqlite") else {},
+    connect_args={"check_same_thread": False} if is_sqlite else {},
+    **({} if is_sqlite else {"pool_size": 5, "max_overflow": 5, "pool_recycle": 300, "pool_timeout": 30}),
 )
 SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
 

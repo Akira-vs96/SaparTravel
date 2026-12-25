@@ -48,6 +48,7 @@ class Experience(Base):
         CheckConstraint("currency = 'KZT'", name="ck_experiences_currency"),
         CheckConstraint("publication_status IN ('draft','published','unpublished','archived') AND is_published = (publication_status = 'published')", name="ck_experiences_publication"),
         CheckConstraint("min_participants >= 1 AND max_participants <= 20 AND min_participants <= max_participants", name="ck_experiences_participants"),
+        Index("ix_experiences_published_monitoring", "is_published", "is_monitoring"),
     )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     slug: Mapped[str] = mapped_column(String(160), unique=True)
@@ -120,6 +121,7 @@ class Booking(Base):
         CheckConstraint("total_amount >= 1", name="ck_bookings_amount"),
         CheckConstraint("subtotal_amount >= total_amount AND discount_amount >= 0 AND subtotal_amount - discount_amount = total_amount", name="ck_bookings_totals"),
         Index("ix_bookings_departure_status", "departure_id", "status"),
+        Index("ix_bookings_created_at", "created_at"),
     )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     reference: Mapped[str] = mapped_column(String(20), unique=True)
@@ -326,7 +328,12 @@ class PaymentAttempt(Base):
     action_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
     events: Mapped[list["PaymentEvent"]] = relationship(lazy="selectin", order_by="PaymentEvent.created_at")
-    __table_args__ = (UniqueConstraint("user_id", "idempotency_key", name="uq_payment_idempotency"), CheckConstraint("status IN ('created','requires_action','unknown','succeeded','failed','cancelled') AND amount > 0", name="ck_payment_state_amount"), Index("uq_payment_succeeded_booking", "booking_id", unique=True, postgresql_where=__import__('sqlalchemy').text("status = 'succeeded'"), sqlite_where=__import__('sqlalchemy').text("status = 'succeeded'")))
+    __table_args__ = (
+        UniqueConstraint("user_id", "idempotency_key", name="uq_payment_idempotency"),
+        CheckConstraint("status IN ('created','requires_action','unknown','succeeded','failed','cancelled') AND amount > 0", name="ck_payment_state_amount"),
+        Index("uq_payment_succeeded_booking", "booking_id", unique=True, postgresql_where=__import__('sqlalchemy').text("status = 'succeeded'"), sqlite_where=__import__('sqlalchemy').text("status = 'succeeded'")),
+        Index("ix_payment_attempts_created_at", "created_at"),
+    )
 
 
 class PaymentEvent(Base):
@@ -352,7 +359,10 @@ class Refund(Base):
     actor_id: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
     events: Mapped[list["RefundEvent"]] = relationship(lazy="selectin", order_by="RefundEvent.created_at")
-    __table_args__ = (CheckConstraint("amount > 0 AND status IN ('pending','succeeded','failed')", name="ck_refund_amount_state"),)
+    __table_args__ = (
+        CheckConstraint("amount > 0 AND status IN ('pending','succeeded','failed')", name="ck_refund_amount_state"),
+        Index("ix_refunds_created_at", "created_at"),
+    )
 
 
 class RefundEvent(Base):

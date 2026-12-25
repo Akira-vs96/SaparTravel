@@ -96,6 +96,7 @@ class SupportTicket(Base):
         CheckConstraint("priority IN ('P1','P2','P3')", name="ck_support_priority"),
         CheckConstraint("response_working_seconds IS NULL OR response_working_seconds >= 0", name="ck_support_response_seconds"),
         Index("ix_support_response_due_priority", "response_due_at", "priority"),
+        Index("ix_support_tickets_status_updated", "status", "updated_at"),
     )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
@@ -147,6 +148,7 @@ class Review(Base):
 
 class AuditLog(Base):
     __tablename__ = "audit_logs"
+    __table_args__ = (Index("ix_audit_logs_action_created", "action", "created_at"),)
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     actor_id: Mapped[str | None] = mapped_column(ForeignKey("users.id"), nullable=True, index=True)
     action: Mapped[str] = mapped_column(String(100))
