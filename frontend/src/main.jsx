@@ -1,9 +1,11 @@
 import React, { Suspense, lazy } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+import { ArrowRight, Compass } from "lucide-react";
 import { AppProvider, useApp } from "./context";
 import Layout from "./components/Layout";
-import { EmptyState, Loading, PageHeading, Protected } from "./components/common";
+import ErrorBoundary from "./components/ErrorBoundary";
+import { Loading, PageHeading, Protected } from "./components/common";
 import Home from "./pages/Home";
 import "./styles.css";
 import "./nomad-theme.css";
@@ -95,7 +97,22 @@ function NotFound() {
   const { t } = useApp();
   return (
     <div className="page-container">
-      <EmptyState title={t("notFound")} text={t("notFoundText")} />
+      <section className="not-found-panel">
+        <div className="not-found-code" aria-hidden="true">
+          404
+        </div>
+        <h1>{t("notFound")}</h1>
+        <p>{t("notFoundText")}</p>
+        <div className="button-row">
+          <Link to="/explore" className="button primary">
+            {t("findTrip")} <ArrowRight size={17} />
+          </Link>
+          <Link to="/" className="button secondary">
+            <Compass size={17} />
+            {t("backHome")}
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }
@@ -103,8 +120,9 @@ function App() {
   return (
     <AppProvider>
       <BrowserRouter>
-        <Suspense fallback={<Loading />}>
-          <Routes>
+        <ErrorBoundary>
+          <Suspense fallback={<Loading />}>
+            <Routes>
           <Route element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="explore" element={<Catalog />} />
@@ -209,8 +227,9 @@ function App() {
             <Route path="privacy" element={<Privacy />} />
             <Route path="*" element={<NotFound />} />
           </Route>
-          </Routes>
-        </Suspense>
+            </Routes>
+          </Suspense>
+        </ErrorBoundary>
       </BrowserRouter>
     </AppProvider>
   );

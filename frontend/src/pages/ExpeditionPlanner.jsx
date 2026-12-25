@@ -12,7 +12,7 @@ import {
 import { Link } from "react-router-dom";
 import { useApp } from "../context";
 import { priceBreakdown } from "../i18n";
-import { PageHeading, Photo, ResourceState, useResource } from "../components/common";
+import { EmptyState, PageHeading, Photo, ResourceState, useResource } from "../components/common";
 
 const MONTH_OPTIONS = {
   ru: ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
@@ -59,8 +59,15 @@ export default function ExpeditionPlanner() {
   const activeItem =
     filtered.find((item) => item.slug === activeSlug) ||
     filtered[0] ||
-    (resource.data?.items || [])[0] ||
     null;
+
+  const resetFilters = () => {
+    setVisaFreeOnly(false);
+    setDirectOnly(false);
+    setShortFlightOnly(false);
+    setOfflineOnly(false);
+    setSelectedMonth("");
+  };
 
   const hubCoords = projectToSvg(43.222, 76.8512);
   const months = MONTH_OPTIONS[lang] || MONTH_OPTIONS.ru;
@@ -229,53 +236,71 @@ export default function ExpeditionPlanner() {
             </section>
 
             <section className="planner-results-grid">
-              {filtered.map((item) => (
-                <article
-                  key={item.slug}
-                  className={`surface planner-route-card ${activeItem?.slug === item.slug ? "selected" : ""}`}
-                  onClick={() => setActiveSlug(item.slug)}
-                >
-                  <div className="planner-card-top">
-                    <span className={`visa-pill ${item.visa_free_for_kz ? "visa-free" : "visa-needed"}`}>
-                      {item.visa_label[lang] || item.visa_label.ru}
-                    </span>
-                    <span className="nomad-score-chip">
-                      {item.nomad_uniqueness_score}/100
-                    </span>
-                  </div>
-                  <h3>{localizeField(item, "title")}</h3>
-                  <p className="planner-place">
-                    {localizeField(item, "destination")} · {localizeField(item, "country")}
-                  </p>
-                  <div className="planner-meta-row">
-                    <span>
-                      <Plane size={14} />{" "}
-                      {item.flight_hours_from_almaty === 0
-                        ? t("localDeparture")
-                        : `${item.flight_hours_from_almaty} ч`}
-                    </span>
-                    <span>
-                      <Mountain size={14} /> {item.max_altitude_m} м
-                    </span>
-                    {item.offline_signal_note && (
-                      <span>
-                        <WifiOff size={14} /> QR PDF
+              {filtered.length === 0 ? (
+                <div className="planner-empty-wrap">
+                  <EmptyState
+                    title={t("noResults")}
+                    text={t("noResultsText")}
+                    action={false}
+                  >
+                    <button
+                      type="button"
+                      className="button secondary"
+                      onClick={resetFilters}
+                    >
+                      {t("reset")}
+                    </button>
+                  </EmptyState>
+                </div>
+              ) : (
+                filtered.map((item) => (
+                  <article
+                    key={item.slug}
+                    className={`surface planner-route-card ${activeItem?.slug === item.slug ? "selected" : ""}`}
+                    onClick={() => setActiveSlug(item.slug)}
+                  >
+                    <div className="planner-card-top">
+                      <span className={`visa-pill ${item.visa_free_for_kz ? "visa-free" : "visa-needed"}`}>
+                        {item.visa_label[lang] || item.visa_label.ru}
                       </span>
-                    )}
-                  </div>
-                  <div className="planner-card-footer">
-                    <div>
-                      <strong>{formatAmount(item.price_from_kzt)}</strong>
-                      <small>
-                        {formatAmount(item.price_per_day_kzt)} / {t("days")}
-                      </small>
+                      <span className="nomad-score-chip">
+                        {item.nomad_uniqueness_score}/100
+                      </span>
                     </div>
-                    <Link to={`/trips/${item.slug}`} className="text-link">
-                      {t("tripDetails")} <ArrowRight size={15} />
-                    </Link>
-                  </div>
-                </article>
-              ))}
+                    <h3>{localizeField(item, "title")}</h3>
+                    <p className="planner-place">
+                      {localizeField(item, "destination")} · {localizeField(item, "country")}
+                    </p>
+                    <div className="planner-meta-row">
+                      <span>
+                        <Plane size={14} />{" "}
+                        {item.flight_hours_from_almaty === 0
+                          ? t("localDeparture")
+                          : `${item.flight_hours_from_almaty} ${t("flightHoursShort")}`}
+                      </span>
+                      <span>
+                        <Mountain size={14} /> {item.max_altitude_m} {t("altitudeUnit")}
+                      </span>
+                      {item.offline_signal_note && (
+                        <span>
+                          <WifiOff size={14} /> QR PDF
+                        </span>
+                      )}
+                    </div>
+                    <div className="planner-card-footer">
+                      <div>
+                        <strong>{formatAmount(item.price_from_kzt)}</strong>
+                        <small>
+                          {formatAmount(item.price_per_day_kzt)} / {t("days")}
+                        </small>
+                      </div>
+                      <Link to={`/trips/${item.slug}`} className="text-link">
+                        {t("tripDetails")} <ArrowRight size={15} />
+                      </Link>
+                    </div>
+                  </article>
+                ))
+              )}
             </section>
           </>
         )}

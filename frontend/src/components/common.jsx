@@ -62,13 +62,14 @@ export function ErrorState({ error, retry }) {
     </div>
   );
 }
-export function EmptyState({ title, text, action = true }) {
+export function EmptyState({ title, text, action = true, children }) {
   const { t } = useApp();
   return (
     <div className="state-panel">
       <Compass size={34} />
       <h3>{title}</h3>
       <p>{text}</p>
+      {children}
       {action && (
         <Link to="/explore" className="button primary">
           {t("findTrip")} <ArrowRight size={17} />

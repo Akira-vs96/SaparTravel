@@ -274,19 +274,18 @@ export default function Catalog() {
                   )}
                 </>
               ) : (
-                <>
-                  <EmptyState
-                    title={t("noResults")}
-                    text={t("noResultsText")}
-                    action={false}
-                  />
+                <EmptyState
+                  title={t("noResults")}
+                  text={t("noResultsText")}
+                  action={false}
+                >
                   <button
                     className="button secondary reset-empty"
                     onClick={reset}
                   >
                     {t("reset")}
                   </button>
-                </>
+                </EmptyState>
               )
             }
           </ResourceState>
