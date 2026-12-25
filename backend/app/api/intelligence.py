@@ -3,8 +3,9 @@
 from decimal import Decimal
 
 from fastapi import APIRouter, HTTPException, Query
-from pydantic import BaseModel, Field
+from pydantic import Field
 
+from app.api.schemas import InputModel
 from app.core.security import DbSession
 from app.services.travel_intelligence import (
     ALMATY_COORDS,
@@ -16,7 +17,7 @@ from app.services.travel_intelligence import (
 router = APIRouter(prefix="/travel-intelligence", tags=["travel-intelligence"])
 
 
-class SplitCalculatorRequest(BaseModel):
+class SplitCalculatorRequest(InputModel):
     slug: str = Field(min_length=1, max_length=120)
     travelers: int = Field(ge=1, le=20, default=2)
     extras_per_person_kzt: Decimal = Field(ge=0, le=5_000_000, default=Decimal("0"))

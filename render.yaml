@@ -9,7 +9,7 @@ services:
     dockerfilePath: ./Dockerfile.public
     dockerContext: .
     autoDeployTrigger: "off"
-    healthCheckPath: /api/v1/health
+    healthCheckPath: /health
     envVars:
       - key: DATABASE_URL
         sync: false

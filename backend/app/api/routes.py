@@ -6,6 +6,7 @@ from typing import Literal
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from fastapi.responses import JSONResponse
 from sqlalchemy import func, or_, select, text
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import lazyload
@@ -34,13 +35,36 @@ def missing(message: str = "Запись не найдена."):
     raise HTTPException(404, message)
 
 
-@router.get("/health")
-def health(db: DbSession) -> dict:
+@router.get("/health/live")
+def health_live():
+    return JSONResponse(
+        {"status": "ok", "service": "sapartravel-api"},
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@router.get("/health/ready")
+def health_ready(db: DbSession):
     try:
         db.execute(text("SELECT 1"))
     except SQLAlchemyError:
         raise HTTPException(503, "База данных временно недоступна.") from None
-    return {"status": "ok", "service": "sapartravel-api", "database": "ok"}
+    return JSONResponse(
+        {"status": "ok", "service": "sapartravel-api", "database": "ok"},
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@router.get("/health")
+def health(db: DbSession):
+    try:
+        db.execute(text("SELECT 1"))
+    except SQLAlchemyError:
+        raise HTTPException(503, "База данных временно недоступна.") from None
+    return JSONResponse(
+        {"status": "ok", "service": "sapartravel-api", "database": "ok"},
+        headers={"Cache-Control": "no-store"},
+    )
 
 
 @router.get("/destinations")
@@ -365,11 +389,17 @@ def create_departure(experience_id: str, data: DepartureInput, user: Manager, db
 
 
 @router.get("/manage/bookings")
-def manage_bookings(user: Manager, db: DbSession, lang: Language = "ru"):
+def manage_bookings(
+    user: Manager,
+    db: DbSession,
+    lang: Language = "ru",
+    limit: int = Query(default=200, ge=1, le=500),
+    offset: int = Query(default=0, ge=0, le=1000000),
+):
     query = select(Booking).join(Departure).join(Experience).order_by(Booking.created_at.desc())
     if user.role != "admin":
         query = query.where(Experience.vendor_id == user.id)
-    return {"items": [booking_data(item, lang) for item in db.scalars(query)]}
+    return {"items": [booking_data(item, lang) for item in db.scalars(query.offset(offset).limit(limit))]}
 
 
 

@@ -1,5 +1,6 @@
 """Public, rate-limited endpoint for the Gemini travel-search assistant."""
 from collections import deque
+import ipaddress
 from threading import Lock
 import time
 from typing import Literal
@@ -74,10 +75,17 @@ def _allowed(client: str) -> bool:
 
 
 def _client_key(request: Request) -> str:
-    forwarded = request.headers.get("x-real-ip", "").strip()
-    if forwarded and len(forwarded) <= 64:
-        return forwarded
-    return request.client.host if request.client else "unknown"
+    client_host = request.client.host if request.client else ""
+    if client_host:
+        try:
+            addr = ipaddress.ip_address(client_host)
+            if addr.is_loopback or addr.is_private:
+                forwarded = request.headers.get("x-real-ip", "").strip()
+                if forwarded and len(forwarded) <= 64:
+                    return forwarded
+        except ValueError:
+            pass
+    return client_host or "unknown"
 
 
 def _detail(lang: str, kind: str) -> str:

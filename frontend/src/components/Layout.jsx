@@ -10,6 +10,7 @@ import {
   X,
   GitCompareArrows,
   Bell,
+  LoaderCircle,
   Sparkles,
 } from "lucide-react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
@@ -28,6 +29,7 @@ export default function Layout() {
     logout,
     comparison,
     clearCompare,
+    serverWaking,
   } = useApp();
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
@@ -160,6 +162,19 @@ export default function Layout() {
           </nav>
         )}
       </header>
+      {serverWaking && (
+        <div
+          className="server-waking-banner"
+          role="status"
+          aria-live="polite"
+        >
+          <LoaderCircle className="spin" size={16} aria-hidden="true" />
+          <div>
+            <strong>{t("serverWakingTitle")}</strong>
+            <span>{t("serverWakingText")}</span>
+          </div>
+        </div>
+      )}
       <main id="main-content">
         <Outlet />
       </main>

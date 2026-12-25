@@ -341,12 +341,16 @@ def update_ticket_status(ticket_id: str, data: TicketStatusInput, user: CurrentU
     return ticket_data(item)
 
 
-def review_data(item, private=False, db=None, lang="ru"):
+def review_data(item, private=False, db=None, lang="ru", experiences_by_id=None):
     result = {**columns(item, ("id", "rating", "title", "text", "created_at")),
               "author_name": item.author.name, "verified_trip": True}
     if private:
         result.update(columns(item, ("booking_id", "experience_id", "status", "moderated_at")))
-        experience = db.get(Experience, item.experience_id) if db is not None else None
+        experience = (
+            experiences_by_id.get(item.experience_id)
+            if experiences_by_id is not None
+            else (db.get(Experience, item.experience_id) if db is not None else None)
+        )
         if experience is not None:
             result["experience_title"] = localized(experience, "title", lang)
     return result
@@ -397,8 +401,14 @@ def manage_reviews(user: Manager, db: DbSession, status: Literal["pending", "app
         query = query.where(Experience.vendor_id == user.id)
     if status:
         query = query.where(Review.status == status)
-    items = db.scalars(query.order_by(Review.created_at.desc(), Review.id).offset(offset).limit(limit))
-    return {"items": [review_data(item, True, db, lang) for item in items]}
+    items = db.scalars(query.order_by(Review.created_at.desc(), Review.id).offset(offset).limit(limit)).all()
+    exp_ids = {item.experience_id for item in items}
+    experiences_by_id = (
+        {exp.id: exp for exp in db.scalars(select(Experience).where(Experience.id.in_(exp_ids)))}
+        if exp_ids
+        else {}
+    )
+    return {"items": [review_data(item, True, db, lang, experiences_by_id=experiences_by_id) for item in items]}
 
 
 @router.patch("/admin/reviews/{review_id}")

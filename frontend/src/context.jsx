@@ -67,6 +67,12 @@ export function AppProvider({ children }) {
   const activeToken = useRef(token);
   activeToken.current = token;
   const [toast, setToast] = useState("");
+  const [serverWaking, setServerWaking] = useState(false);
+  useEffect(() => {
+    const onWaking = (event) => setServerWaking(Boolean(event.detail?.waking));
+    window.addEventListener("sapar:server-waking", onWaking);
+    return () => window.removeEventListener("sapar:server-waking", onWaking);
+  }, []);
   const [comparison, setComparison] = useState(() => {
     try {
       return JSON.parse(readStorage("sapar-compare", "[]")).slice(0, 3);
@@ -201,6 +207,7 @@ export function AppProvider({ children }) {
   }, [toast]);
   const errorText = useCallback(
     (error) => {
+      if (error?.code === "server_waking") return t("serverWakingError");
       if (error?.code === "network") return t("network");
       if (error?.code === "invalid_response") return t("invalidResponse");
       if (error?.code === "passwords_mismatch") return t("passwordsMismatch");
@@ -309,6 +316,7 @@ export function AppProvider({ children }) {
         toggleCompare,
         errorText,
         notify: setToast,
+        serverWaking,
       }}
     >
       {children}

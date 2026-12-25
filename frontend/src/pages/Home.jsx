@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { Suspense, lazy, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -23,8 +23,8 @@ import { useApp } from "../context";
 import { CATEGORIES } from "../i18n";
 import { Photo, ResourceState, useResource } from "../components/common";
 import TourCard from "../components/TourCard";
-import TravelGlobe3D from "../components/TravelGlobe3D";
-import MountainTerrain3D from "../components/MountainTerrain3D";
+const TravelGlobe3D = lazy(() => import("../components/TravelGlobe3D"));
+const MountainTerrain3D = lazy(() => import("../components/MountainTerrain3D"));
 
 const categoryIcons = [Mountain, Landmark, Compass, Utensils, Waves, Building2];
 
@@ -102,7 +102,15 @@ export default function Home() {
           </div>
 
           <div className="nomad-hero-stage">
-            <TravelGlobe3D />
+            <Suspense
+              fallback={
+                <div className="globe-fallback" aria-hidden="true">
+                  <div className="globe-fallback-orb" />
+                </div>
+              }
+            >
+              <TravelGlobe3D />
+            </Suspense>
             <div className="globe-hud-card">
               <span className="globe-hud-dot" />
               <div>
@@ -229,7 +237,9 @@ export default function Home() {
 
       <section className="section ai-3d-spotlight">
         <div className="ai-3d-card">
-          <MountainTerrain3D className="ai-3d-backdrop" />
+          <Suspense fallback={null}>
+            <MountainTerrain3D className="ai-3d-backdrop" />
+          </Suspense>
           <div className="ai-3d-content">
             <p className="eyebrow ai-3d-eyebrow">
               <Sparkles size={14} /> {t("aiBannerEyebrow")}

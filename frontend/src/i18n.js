@@ -1456,6 +1456,11 @@ Object.assign(strings, {
   ],
   seasonMonth: ["Сезон (месяц)", "Маусым (ай)", "Best month"],
   allMonths: ["Любой месяц", "Кез келген ай", "Any month"],
+  flightLabel: [
+    "Логистика из Алматы",
+    "Алматыдан логистика",
+    "Route from Almaty",
+  ],
   flightHoursShort: ["ч из Алматы", "сағ Алматыдан", "h from Almaty"],
   localDeparture: ["Выезд из Алматы", "Алматыдан шығу", "Almaty departure"],
   altitudeLabel: ["Макс. высота", "Макс. биіктік", "Max altitude"],
@@ -1583,6 +1588,34 @@ Object.assign(strings, {
   travelersShort: ["чел.", "адам", "ppl"],
   manageBookings: ["Бронирования", "Брондаулар", "Bookings"],
   recommendationsEyebrow: ["SAPAR / ПОДБОР", "SAPAR / ІРІКТЕУ", "SAPAR / DISCOVER"],
+  serverWakingTitle: [
+    "Пробуждаем сервер",
+    "Сервер оянуда",
+    "Waking up the server",
+  ],
+  serverWakingText: [
+    "Бесплатный сервер Render запускается после паузы — обычно это занимает 15–30 секунд.",
+    "Тегін Render сервері үзілістен кейін іске қосылуда — әдетте 15–30 секунд алады.",
+    "The free Render server is starting from sleep — this usually takes 15–30 seconds.",
+  ],
+  serverWakingError: [
+    "Сервер ещё запускается. Подождите несколько секунд и повторите попытку.",
+    "Сервер әлі іске қосылуда. Бірнеше секунд күтіп, қайталап көріңіз.",
+    "The server is still starting up. Wait a few seconds and try again.",
+  ],
+  unexpectedErrorTitle: [
+    "Что-то пошло не так",
+    "Бірдеңе дұрыс болмады",
+    "Something went wrong",
+  ],
+  unexpectedErrorText: [
+    "Интерфейс столкнулся с непредвиденной ошибкой. Обновите страницу или вернитесь на главную.",
+    "Интерфейсте күтпеген қате орын алды. Бетті жаңартыңыз немесе басты бетке оралыңыз.",
+    "The interface hit an unexpected error. Reload the page or return home.",
+  ],
+  reloadPage: ["Обновить страницу", "Бетті жаңарту", "Reload page"],
+  backHome: ["На главную", "Басты бетке", "Back to home"],
+  altitudeUnit: ["м", "м", "m"],
 });
 export const LANGUAGES = ["ru", "kk", "en"];
 export const CONTINENTS = [

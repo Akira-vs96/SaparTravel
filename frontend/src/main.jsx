@@ -1,25 +1,47 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+import { ArrowRight, Compass } from "lucide-react";
 import { AppProvider, useApp } from "./context";
 import Layout from "./components/Layout";
-import { EmptyState, PageHeading, Protected } from "./components/common";
+import ErrorBoundary from "./components/ErrorBoundary";
+import { Loading, PageHeading, Protected } from "./components/common";
 import Home from "./pages/Home";
-import Catalog from "./pages/Catalog";
-import Trip from "./pages/Trip";
-import Auth from "./pages/Auth";
-import { Bookings, Favorites, Profile } from "./pages/Account";
-import Manage from "./pages/Manage";
-import Checkout from "./pages/Checkout";
-import BookingDetail from "./pages/BookingDetail";
-import { Compare, Notifications, SavedSearches } from "./pages/TravelTools";
-import Support, { SupportDetail } from "./pages/Support";
-import Password from "./pages/Password";
-import Recommendations from "./pages/Recommendations";
-import Assistant from "./pages/Assistant";
-import ExpeditionPlanner from "./pages/ExpeditionPlanner";
 import "./styles.css";
 import "./nomad-theme.css";
+
+const Catalog = lazy(() => import("./pages/Catalog"));
+const Trip = lazy(() => import("./pages/Trip"));
+const Auth = lazy(() => import("./pages/Auth"));
+const Bookings = lazy(() =>
+  import("./pages/Account").then((m) => ({ default: m.Bookings })),
+);
+const Favorites = lazy(() =>
+  import("./pages/Account").then((m) => ({ default: m.Favorites })),
+);
+const Profile = lazy(() =>
+  import("./pages/Account").then((m) => ({ default: m.Profile })),
+);
+const Manage = lazy(() => import("./pages/Manage"));
+const Checkout = lazy(() => import("./pages/Checkout"));
+const BookingDetail = lazy(() => import("./pages/BookingDetail"));
+const Compare = lazy(() =>
+  import("./pages/TravelTools").then((m) => ({ default: m.Compare })),
+);
+const Notifications = lazy(() =>
+  import("./pages/TravelTools").then((m) => ({ default: m.Notifications })),
+);
+const SavedSearches = lazy(() =>
+  import("./pages/TravelTools").then((m) => ({ default: m.SavedSearches })),
+);
+const Support = lazy(() => import("./pages/Support"));
+const SupportDetail = lazy(() =>
+  import("./pages/Support").then((m) => ({ default: m.SupportDetail })),
+);
+const Password = lazy(() => import("./pages/Password"));
+const Recommendations = lazy(() => import("./pages/Recommendations"));
+const Assistant = lazy(() => import("./pages/Assistant"));
+const ExpeditionPlanner = lazy(() => import("./pages/ExpeditionPlanner"));
 
 function About() {
   const { t } = useApp();
@@ -75,7 +97,22 @@ function NotFound() {
   const { t } = useApp();
   return (
     <div className="page-container">
-      <EmptyState title={t("notFound")} text={t("notFoundText")} />
+      <section className="not-found-panel">
+        <div className="not-found-code" aria-hidden="true">
+          404
+        </div>
+        <h1>{t("notFound")}</h1>
+        <p>{t("notFoundText")}</p>
+        <div className="button-row">
+          <Link to="/explore" className="button primary">
+            {t("findTrip")} <ArrowRight size={17} />
+          </Link>
+          <Link to="/" className="button secondary">
+            <Compass size={17} />
+            {t("backHome")}
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }
@@ -83,7 +120,9 @@ function App() {
   return (
     <AppProvider>
       <BrowserRouter>
-        <Routes>
+        <ErrorBoundary>
+          <Suspense fallback={<Loading />}>
+            <Routes>
           <Route element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="explore" element={<Catalog />} />
@@ -188,7 +227,9 @@ function App() {
             <Route path="privacy" element={<Privacy />} />
             <Route path="*" element={<NotFound />} />
           </Route>
-        </Routes>
+            </Routes>
+          </Suspense>
+        </ErrorBoundary>
       </BrowserRouter>
     </AppProvider>
   );

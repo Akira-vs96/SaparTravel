@@ -155,7 +155,7 @@ export default function RoutePassport({ tour }) {
           <div className="passport-metric">
             <Plane size={18} />
             <div>
-              <small>{t("flightHoursShort")}</small>
+              <small>{t("flightLabel")}</small>
               <strong>
                 {card.flight_hours_from_almaty === 0
                   ? t("localDeparture")

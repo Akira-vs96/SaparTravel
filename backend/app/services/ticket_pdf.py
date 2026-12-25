@@ -3,6 +3,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from fpdf import FPDF
+from fpdf.enums import XPos, YPos
 
 FONTS_DIR = Path(__file__).resolve().parents[1] / "assets" / "fonts"
 
@@ -134,12 +135,12 @@ def render_ticket_pdf(booking_data: dict, lang: str = "ru") -> bytes:
     pdf.set_xy(16, 11)
     pdf.set_text_color(125, 211, 252)
     pdf.set_font("DejaVu", "B", 8.5)
-    pdf.cell(120, 5, loc["eyebrow"], ln=True)
+    pdf.cell(120, 5, loc["eyebrow"], new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
     pdf.set_x(16)
     pdf.set_text_color(255, 255, 255)
     pdf.set_font("DejaVu", "B", 22)
-    pdf.cell(120, 12, "sapartravel.", ln=True)
+    pdf.cell(120, 12, "sapartravel.", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
     # Status pill
     status_text = loc["status_completed"] if booking_data.get("status") == "completed" else loc["status_confirmed"]
@@ -153,11 +154,11 @@ def render_ticket_pdf(booking_data: dict, lang: str = "ru") -> bytes:
     pdf.set_xy(130, 12)
     pdf.set_text_color(186, 230, 253)
     pdf.set_font("DejaVu", "B", 8)
-    pdf.cell(64, 5, loc["reference"], align="R", ln=True)
+    pdf.cell(64, 5, loc["reference"], align="R", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.set_x(130)
     pdf.set_text_color(253, 230, 138)
     pdf.set_font("DejaVu", "B", 16)
-    pdf.cell(64, 10, ref, align="R", ln=True)
+    pdf.cell(64, 10, ref, align="R", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
     # 2. Tour Title & Boarding Summary Card
     pdf.set_xy(16, 58)
@@ -168,7 +169,7 @@ def render_ticket_pdf(booking_data: dict, lang: str = "ru") -> bytes:
     pdf.set_xy(22, 63)
     pdf.set_text_color(2, 132, 199)
     pdf.set_font("DejaVu", "B", 8.5)
-    pdf.cell(125, 5, f"{loc['destination']}: {str(exp.get('destination') or '').upper()}", ln=True)
+    pdf.cell(125, 5, f"{loc['destination']}: {str(exp.get('destination') or '').upper()}", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
     pdf.set_x(22)
     pdf.set_text_color(15, 23, 42)
@@ -181,19 +182,19 @@ def render_ticket_pdf(booking_data: dict, lang: str = "ru") -> bytes:
     pdf.set_text_color(71, 85, 105)
     pdf.set_font("DejaVu", "B", 7.5)
     pdf.cell(62, 4.5, loc["dates"])
-    pdf.cell(60, 4.5, loc["travelers"], ln=True)
+    pdf.cell(60, 4.5, loc["travelers"], new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
     pdf.set_x(22)
     pdf.set_text_color(15, 23, 42)
     pdf.set_font("DejaVu", "B", 10)
     dates_str = f"{booking_data.get('start_date', '')}  →  {booking_data.get('end_date', '')}"
     pdf.cell(62, 6, dates_str)
-    pdf.cell(60, 6, str(booking_data.get("travelers_count", 1)), ln=True)
+    pdf.cell(60, 6, str(booking_data.get("travelers_count", 1)), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
     pdf.set_xy(22, y_facts + 12)
     pdf.set_text_color(71, 85, 105)
     pdf.set_font("DejaVu", "B", 7.5)
-    pdf.cell(122, 4.5, loc["contact"], ln=True)
+    pdf.cell(122, 4.5, loc["contact"], new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.set_x(22)
     pdf.set_text_color(15, 23, 42)
     pdf.set_font("DejaVu", "", 9.5)
@@ -205,7 +206,7 @@ def render_ticket_pdf(booking_data: dict, lang: str = "ru") -> bytes:
     pdf.set_xy(150, 96)
     pdf.set_text_color(71, 85, 105)
     pdf.set_font("DejaVu", "B", 6.5)
-    pdf.cell(42, 4, loc["verify"], align="C", ln=True)
+    pdf.cell(42, 4, loc["verify"], align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.set_x(150)
     pdf.set_font("DejaVu", "", 6.5)
     pdf.multi_cell(42, 3.5, loc["verify_hint"], align="C")
@@ -220,21 +221,21 @@ def render_ticket_pdf(booking_data: dict, lang: str = "ru") -> bytes:
     pdf.set_xy(16, y_cursor)
     pdf.set_text_color(15, 41, 66)
     pdf.set_font("DejaVu", "B", 10)
-    pdf.cell(178, 6, loc["participants"], ln=True)
+    pdf.cell(178, 6, loc["participants"], new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
     participants = booking_data.get("participants") or []
     pdf.set_font("DejaVu", "", 9.5)
     pdf.set_text_color(15, 23, 42)
     for idx, person in enumerate(participants, start=1):
         pdf.set_x(20)
-        pdf.cell(170, 5.5, f"{idx}.  {person.get('name', '')}", ln=True)
+        pdf.cell(170, 5.5, f"{idx}.  {person.get('name', '')}", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
     # 4. Payment Breakdown Table
     pdf.ln(5)
     pdf.set_x(16)
     pdf.set_text_color(15, 41, 66)
     pdf.set_font("DejaVu", "B", 10)
-    pdf.cell(178, 6, loc["breakdown"], ln=True)
+    pdf.cell(178, 6, loc["breakdown"], new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.ln(1.5)
 
     # Table Header
@@ -244,7 +245,7 @@ def render_ticket_pdf(booking_data: dict, lang: str = "ru") -> bytes:
     pdf.set_font("DejaVu", "B", 8.5)
     pdf.cell(112, 7.5, f"  {loc['item']}", fill=True)
     pdf.cell(22, 7.5, loc["qty"], align="C", fill=True)
-    pdf.cell(44, 7.5, f"{loc['amount']}  ", align="R", fill=True, ln=True)
+    pdf.cell(44, 7.5, f"{loc['amount']}  ", align="R", fill=True, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
     # Table Rows
     pdf.set_font("DejaVu", "", 9.5)
@@ -259,7 +260,7 @@ def render_ticket_pdf(booking_data: dict, lang: str = "ru") -> bytes:
         pdf.cell(112, 7.5, f"  {item_name}", fill=True, border="B")
         pdf.cell(22, 7.5, str(entry.get("quantity", 1)), align="C", fill=True, border="B")
         pdf.cell(44, 7.5, f"{_fmt_money(entry.get('total_amount'), entry.get('currency', currency))}  ",
-                 align="R", fill=True, border="B", ln=True)
+                 align="R", fill=True, border="B", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
     discount = float(booking_data.get("discount_amount") or 0)
     if discount > 0:
@@ -267,7 +268,7 @@ def render_ticket_pdf(booking_data: dict, lang: str = "ru") -> bytes:
         pdf.set_text_color(2, 132, 199)
         pdf.set_font("DejaVu", "B", 9)
         pdf.cell(134, 7, f"  {loc['discount']}", border="B")
-        pdf.cell(44, 7, f"-{_fmt_money(discount, currency)}  ", align="R", border="B", ln=True)
+        pdf.cell(44, 7, f"-{_fmt_money(discount, currency)}  ", align="R", border="B", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
     # Total Bar
     pdf.ln(3)
@@ -277,7 +278,7 @@ def render_ticket_pdf(booking_data: dict, lang: str = "ru") -> bytes:
     pdf.set_text_color(15, 41, 66)
     pdf.set_font("DejaVu", "B", 11.5)
     pdf.cell(118, 10, f"  {loc['total']}", fill=True, border="TB")
-    pdf.cell(60, 10, f"{_fmt_money(booking_data.get('total_amount'), currency)}  ", align="R", fill=True, border="TB", ln=True)
+    pdf.cell(60, 10, f"{_fmt_money(booking_data.get('total_amount'), currency)}  ", align="R", fill=True, border="TB", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
     # 5. Notice Box & Footer
     pdf.ln(8)

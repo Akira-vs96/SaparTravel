@@ -3,10 +3,10 @@ import {
   CreditCard,
   ShieldCheck,
   CheckCircle2,
+  LoaderCircle,
   RefreshCw,
   TriangleAlert,
 } from "lucide-react";
-import { Alert, CircularProgress } from "@mui/material";
 import { api } from "../api";
 import { useApp } from "../context";
 import { money, formatTime } from "../i18n";
@@ -120,10 +120,10 @@ export default function PaymentForm({ booking, onChange }) {
         </div>
       )}
       {payment?.status === "succeeded" && (
-        <Alert severity="success" className="payment-status succeeded" role="status">
+        <div className="payment-status succeeded" role="status">
           <CheckCircle2 size={25} />
           {t("paymentSuccess")}
-        </Alert>
+        </div>
       )}
       {payment?.status === "unknown" && (
         <div className="payment-status unknown">
@@ -137,7 +137,7 @@ export default function PaymentForm({ booking, onChange }) {
               onClick={() => run(`/payments/${payment.id}/reconcile`)}
               aria-busy={busy}
             >
-              {busy && <CircularProgress size={16} aria-label={t("loading")} />}
+              {busy && <LoaderCircle className="spin" size={16} aria-label={t("loading")} />}
               {t(busy ? "loading" : "reconcile")}
             </button>
           </div>
@@ -284,7 +284,7 @@ export default function PaymentForm({ booking, onChange }) {
             disabled={busy}
             aria-busy={busy}
           >
-            {busy && <CircularProgress size={18} color="inherit" aria-label={t("loading")} />}
+            {busy && <LoaderCircle className="spin" size={18} aria-label={t("loading")} />}
             {t(
               busy
                 ? "sending"
