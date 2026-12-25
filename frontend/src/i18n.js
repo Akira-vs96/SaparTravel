@@ -1456,6 +1456,11 @@ Object.assign(strings, {
   ],
   seasonMonth: ["Сезон (месяц)", "Маусым (ай)", "Best month"],
   allMonths: ["Любой месяц", "Кез келген ай", "Any month"],
+  flightLabel: [
+    "Логистика из Алматы",
+    "Алматыдан логистика",
+    "Route from Almaty",
+  ],
   flightHoursShort: ["ч из Алматы", "сағ Алматыдан", "h from Almaty"],
   localDeparture: ["Выезд из Алматы", "Алматыдан шығу", "Almaty departure"],
   altitudeLabel: ["Макс. высота", "Макс. биіктік", "Max altitude"],
