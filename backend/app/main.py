@@ -94,7 +94,6 @@ async def request_logging(request: Request, call_next):
                 f"{settings.api_prefix}/catalog",
                 f"{settings.api_prefix}/travel-intelligence",
             }
-            or path.startswith(f"{settings.api_prefix}/experiences/")
             or path.startswith(f"{settings.api_prefix}/travel-intelligence/")
         )
     ):

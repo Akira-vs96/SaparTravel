@@ -40,6 +40,10 @@ def test_security_and_cache_control_headers(client, catalog):
     assert exp_list.status_code == 200
     assert exp_list.headers["cache-control"] == "public, max-age=60, stale-while-revalidate=120"
 
+    exp_detail = client.get(f"{API}/experiences/{catalog['tour'].slug}")
+    assert exp_detail.status_code == 200
+    assert "max-age" not in exp_detail.headers.get("cache-control", "")
+
     https_res = client.get(f"{API}/destinations", headers={"X-Forwarded-Proto": "https"})
     assert https_res.headers["strict-transport-security"] == "max-age=31536000; includeSubDomains"
 
