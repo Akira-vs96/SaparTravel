@@ -12,6 +12,14 @@ def public_client(tmp_path, monkeypatch):
     (tmp_path / "assets" / "index-12345678.js").write_text("console.log('loaded')")
     app = FastAPI()
 
+    @app.get("/health")
+    def root_health():
+        return {"status": "ok"}
+
+    @app.get("/health/ready")
+    def root_health_ready():
+        return {"status": "ok", "database": "ok"}
+
     @app.get("/api/v1/health")
     def health():
         return {"status": "ok"}
@@ -38,6 +46,8 @@ def test_missing_api_and_assets_are_not_spa_html(public_client, path):
 
 
 def test_assets_and_exact_release_proof(public_client):
+    assert public_client.get("/health").json() == {"status": "ok"}
+    assert public_client.get("/health/ready").json() == {"status": "ok", "database": "ok"}
     assert public_client.get("/api/v1/health").json() == {"status": "ok"}
     assert public_client.get("/api/v1/release").json() == {"commit": "a" * 40, "frontend": True}
     assert "/api/v1/release" not in public_client.get("/openapi.json").json()["paths"]
