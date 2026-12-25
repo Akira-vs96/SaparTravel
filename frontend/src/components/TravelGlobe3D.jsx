@@ -267,10 +267,32 @@ export default function TravelGlobe3D({ className = "" }) {
     dom.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("pointermove", onPointerMove);
     window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerUp);
+
+    let rafId = 0;
+    let isVisible = true;
+    let isTabActive = !document.hidden;
+    let contextLost = false;
+    const clock = new THREE.Clock();
+
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const onContextLost = (event) => {
+      event.preventDefault();
+      contextLost = true;
+      stopLoop();
+      setWebglFailed(true);
+    };
+    dom.addEventListener("webglcontextlost", onContextLost);
 
     const resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0];
-      if (!entry) return;
+      if (!entry || contextLost) return;
       const w = Math.max(240, entry.contentRect.width);
       const h = Math.max(240, entry.contentRect.height);
       camera.aspect = w / h;
@@ -279,10 +301,8 @@ export default function TravelGlobe3D({ className = "" }) {
     });
     resizeObserver.observe(container);
 
-    let rafId = 0;
-    const clock = new THREE.Clock();
-
     const renderFrame = () => {
+      if (contextLost) return;
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.elapsedTime;
 
@@ -304,19 +324,52 @@ export default function TravelGlobe3D({ className = "" }) {
       }
 
       renderer.render(scene, camera);
-      if (!reducedMotion) {
+      if (!reducedMotion && isVisible && isTabActive && !contextLost) {
         rafId = requestAnimationFrame(renderFrame);
+      } else {
+        rafId = 0;
       }
     };
+
+    const syncPlayback = () => {
+      if (reducedMotion || contextLost) return;
+      if (isVisible && isTabActive) {
+        if (!rafId) {
+          clock.getDelta();
+          rafId = requestAnimationFrame(renderFrame);
+        }
+      } else {
+        stopLoop();
+      }
+    };
+
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries.some((entry) => entry.isIntersecting);
+        syncPlayback();
+      },
+      { threshold: 0.01 },
+    );
+    visibilityObserver.observe(container);
+
+    const onVisibilityChange = () => {
+      isTabActive = !document.hidden;
+      syncPlayback();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     renderFrame();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
+      visibilityObserver.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       resizeObserver.disconnect();
+      dom.removeEventListener("webglcontextlost", onContextLost);
       dom.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
       coreGeo.dispose();
       coreMat.dispose();
       gridGeo.dispose();
@@ -339,6 +392,7 @@ export default function TravelGlobe3D({ className = "" }) {
       starMat.dispose();
       arcGeometries.forEach((g) => g.dispose());
       arcMaterials.forEach((m) => m.dispose());
+      scene.clear();
       renderer.dispose();
       if (dom.parentNode === container) {
         container.removeChild(dom);

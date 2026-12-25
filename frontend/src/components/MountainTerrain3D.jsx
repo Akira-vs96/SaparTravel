@@ -84,9 +84,32 @@ export default function MountainTerrain3D({ className = "" }) {
     };
     window.addEventListener("pointermove", onMove, { passive: true });
 
+    const dom = renderer.domElement;
+    let rafId = 0;
+    let isVisible = true;
+    let isTabActive = !document.hidden;
+    let contextLost = false;
+    let elapsed = 0;
+    const clock = new THREE.Clock();
+
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const onContextLost = (event) => {
+      event.preventDefault();
+      contextLost = true;
+      stopLoop();
+      setWebglFailed(true);
+    };
+    dom.addEventListener("webglcontextlost", onContextLost);
+
     const resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0];
-      if (!entry) return;
+      if (!entry || contextLost) return;
       const w = Math.max(240, entry.contentRect.width);
       const h = Math.max(120, entry.contentRect.height);
       camera.aspect = w / h;
@@ -95,11 +118,10 @@ export default function MountainTerrain3D({ className = "" }) {
     });
     resizeObserver.observe(container);
 
-    let rafId = 0;
-    const clock = new THREE.Clock();
-
     const animate = () => {
-      const elapsed = clock.elapsedTime;
+      if (contextLost) return;
+      const dt = Math.min(clock.getDelta(), 0.05);
+      elapsed += dt;
       if (!reducedMotion) {
         const attr = planeGeo.attributes.position;
         for (let i = 0; i < attr.count; i++) {
@@ -112,22 +134,55 @@ export default function MountainTerrain3D({ className = "" }) {
         camera.lookAt(0, 0.2, 0);
       }
       renderer.render(scene, camera);
-      if (!reducedMotion) {
+      if (!reducedMotion && isVisible && isTabActive && !contextLost) {
         rafId = requestAnimationFrame(animate);
+      } else {
+        rafId = 0;
       }
     };
+
+    const syncPlayback = () => {
+      if (reducedMotion || contextLost) return;
+      if (isVisible && isTabActive) {
+        if (!rafId) {
+          clock.getDelta();
+          rafId = requestAnimationFrame(animate);
+        }
+      } else {
+        stopLoop();
+      }
+    };
+
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries.some((entry) => entry.isIntersecting);
+        syncPlayback();
+      },
+      { threshold: 0.01 },
+    );
+    visibilityObserver.observe(container);
+
+    const onVisibilityChange = () => {
+      isTabActive = !document.hidden;
+      syncPlayback();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     animate();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
+      visibilityObserver.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       resizeObserver.disconnect();
+      dom.removeEventListener("webglcontextlost", onContextLost);
       window.removeEventListener("pointermove", onMove);
       planeGeo.dispose();
       wireMat.dispose();
+      scene.clear();
       renderer.dispose();
-      if (renderer.domElement.parentNode === container) {
-        container.removeChild(renderer.domElement);
+      if (dom.parentNode === container) {
+        container.removeChild(dom);
       }
     };
   }, []);
