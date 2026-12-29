@@ -33,7 +33,8 @@ def tour_body(catalog):
 
 
 def test_health_and_authentication(client, db):
-    assert client.get(f"{API}/health").json()["database"] == "ok"
+    assert client.get(f"{API}/health").json()["status"] == "ok"
+    assert client.get(f"{API}/health/ready").json()["database"] == "ok"
     payload = {"name": "Ada Lovelace", "email": "Ada@example.com", "password": "Strong-password-2026"}
     response = client.post(f"{API}/auth/register", json=payload)
     assert response.status_code == 201

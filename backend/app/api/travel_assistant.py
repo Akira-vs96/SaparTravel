@@ -1,5 +1,6 @@
 """Public, rate-limited endpoint for the Gemini travel-search assistant."""
 from collections import deque
+from datetime import datetime, timezone
 import ipaddress
 from threading import Lock
 import time
@@ -53,6 +54,30 @@ _requests: dict[str, deque[float]] = {}
 _rate_lock = Lock()
 _RATE_WINDOW_SECONDS = 60
 _RATE_LIMIT = 8
+_daily_date: str = ""
+_daily_count: int = 0
+
+
+def _reset_daily_budget_for_tests() -> None:
+    global _daily_date, _daily_count
+    with _rate_lock:
+        _daily_date = ""
+        _daily_count = 0
+
+
+def _consume_daily_budget(limit: int) -> bool:
+    global _daily_date, _daily_count
+    if limit <= 0:
+        return False
+    today = datetime.now(timezone.utc).date().isoformat()
+    with _rate_lock:
+        if _daily_date != today:
+            _daily_date = today
+            _daily_count = 0
+        if _daily_count >= limit:
+            return False
+        _daily_count += 1
+        return True
 
 
 def _allowed(client: str) -> bool:
@@ -115,6 +140,8 @@ def travel_assistant_chat(data: TravelAssistantInput, request: Request, db: DbSe
     if not settings.gemini_api_key:
         raise HTTPException(503, _detail(data.lang, "not_configured"))
     if not _allowed(_client_key(request)):
+        raise HTTPException(429, _detail(data.lang, "rate_limit"))
+    if not _consume_daily_budget(settings.gemini_daily_limit):
         raise HTTPException(429, _detail(data.lang, "rate_limit"))
     history = [{"role": message.role, "content": message.content} for message in data.messages]
     try:
