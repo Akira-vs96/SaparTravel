@@ -11,7 +11,7 @@ API = "/api/v1"
 
 def test_lightweight_liveness_probes_do_not_query_database(client):
     with patch("sqlalchemy.orm.Session.execute", side_effect=AssertionError("DB must not be queried")):
-        for path in ("/health", f"{API}/health/live"):
+        for path in ("/health", f"{API}/health", f"{API}/health/live"):
             response = client.get(path)
             assert response.status_code == 200
             assert response.json() == {"status": "ok", "service": "sapartravel-api"}
@@ -19,11 +19,22 @@ def test_lightweight_liveness_probes_do_not_query_database(client):
 
 
 def test_readiness_probes_check_database(client):
-    for path in ("/health/ready", f"{API}/health/ready", f"{API}/health"):
+    for path in ("/health/ready", f"{API}/health/ready"):
         response = client.get(path)
         assert response.status_code == 200
         assert response.json() == {"status": "ok", "service": "sapartravel-api", "database": "ok"}
         assert response.headers["cache-control"] == "no-store"
+
+
+def test_gemini_daily_budget_blocks_after_limit():
+    from app.api import travel_assistant
+
+    travel_assistant._reset_daily_budget_for_tests()
+    assert travel_assistant._consume_daily_budget(0) is False
+    assert travel_assistant._consume_daily_budget(2) is True
+    assert travel_assistant._consume_daily_budget(2) is True
+    assert travel_assistant._consume_daily_budget(2) is False
+    travel_assistant._reset_daily_budget_for_tests()
 
 
 def test_security_and_cache_control_headers(client, catalog):

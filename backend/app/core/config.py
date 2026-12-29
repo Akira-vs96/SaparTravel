@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr | None = None
     gemini_model: str = Field(default="gemini-3.5-flash-lite", min_length=1, max_length=100,
                               pattern=r"^[A-Za-z0-9._-]+$")
+    gemini_daily_limit: int = Field(default=100, ge=0, le=5000)
     google_client_id: str | None = None
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)

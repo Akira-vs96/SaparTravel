@@ -56,13 +56,10 @@ def health_ready(db: DbSession):
 
 
 @router.get("/health")
-def health(db: DbSession):
-    try:
-        db.execute(text("SELECT 1"))
-    except SQLAlchemyError:
-        raise HTTPException(503, "База данных временно недоступна.") from None
+def health():
+    """Lightweight liveness probe that never wakes the database."""
     return JSONResponse(
-        {"status": "ok", "service": "sapartravel-api", "database": "ok"},
+        {"status": "ok", "service": "sapartravel-api"},
         headers={"Cache-Control": "no-store"},
     )
 

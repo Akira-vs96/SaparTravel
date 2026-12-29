@@ -49,4 +49,8 @@ services:
         sync: false
       - key: GEMINI_MODEL
         value: gemini-3.5-flash-lite
+      - key: GEMINI_DAILY_LIMIT
+        value: "100"
+      - key: ENABLE_BACKGROUND_WORKER
+        value: "false"
 

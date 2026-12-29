@@ -56,10 +56,15 @@ def main():
     get_settings()
     subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], check=True)
     subprocess.run([sys.executable, "-m", "app.seed"], check=True)
-    raise SystemExit(supervise([
+    # Run one-shot cleanup on boot instead of waking Neon every 10 seconds while idle.
+    subprocess.run([sys.executable, "-m", "app.worker", "--once"], check=False)
+    commands = [
         [sys.executable, "-m", "uvicorn", "app.public:app", "--host", "0.0.0.0", "--port", str(port), "--no-access-log"],
-        [sys.executable, "-m", "app.worker", "--interval", "10"],
-    ]))
+    ]
+    if os.environ.get("ENABLE_BACKGROUND_WORKER", "false").strip().lower() == "true":
+        worker_interval = os.environ.get("WORKER_INTERVAL_SECONDS", "60").strip()
+        commands.append([sys.executable, "-m", "app.worker", "--interval", worker_interval])
+    raise SystemExit(supervise(commands))
 
 
 if __name__ == "__main__":
